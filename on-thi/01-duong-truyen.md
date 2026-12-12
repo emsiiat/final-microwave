@@ -37,8 +37,8 @@ Gọi $d$ là khoảng cách **tính từ tải về phía nguồn** ($d=0$ tạ
 | Điện áp, dòng dọc dây | $V(d)=V^+\left(e^{j\beta d}+\Gamma_Le^{-j\beta d}\right)$ <br> $I(d)=\frac{V^+}{Z_0}\left(e^{j\beta d}-\Gamma_Le^{-j\beta d}\right)$ | Tìm V, I tại **bất kỳ** điểm nào |
 | $\Gamma$ dọc dây | $\Gamma(d)=\Gamma_L e^{-j2\beta d}$ | Đi về nguồn thì $\Gamma$ quay **thuận chiều kim đồng hồ**, $\lambda/2$ là một vòng |
 | Trở kháng vào | $Z_{in}=Z_0\dfrac{Z_L+jZ_0\tan\beta l}{Z_0+jZ_L\tan\beta l}=Z_0\dfrac{1+\Gamma(l)}{1-\Gamma(l)}$ | Thay cả dây lẫn tải bằng **một** trở kháng |
-| VSWR | $S=\dfrac{V_{max}}{V_{min}}=\dfrac{1+|\Gamma_L|}{1-|\Gamma_L|}$ | $V_{max}=|V^+|(1+|\Gamma|)$, $V_{min}=|V^+|(1-|\Gamma|)$ |
-| Công suất | $P_{tới}=\dfrac{|V^+|^2}{2Z_0}$, $\;P_{px}=|\Gamma_L|^2P_{tới}$, $\;P_L=P_{tới}(1-|\Gamma_L|^2)$ | Dây không tổn hao: $P_{in}=P_L$ |
+| VSWR | $S=\dfrac{V_{max}}{V_{min}}=\dfrac{1+\vert{}\Gamma_L\vert{}}{1-\vert{}\Gamma_L\vert{}}$ | $V_{max}=\vert{}V^+\vert{}(1+\vert{}\Gamma\vert{})$, $V_{min}=\vert{}V^+\vert{}(1-\vert{}\Gamma\vert{})$ |
+| Công suất | $P_{tới}=\dfrac{\vert{}V^+\vert{}^2}{2Z_0}$, $\;P_{px}=\vert{}\Gamma_L\vert{}^2P_{tới}$, $\;P_L=P_{tới}(1-\vert{}\Gamma_L\vert{}^2)$ | Dây không tổn hao: $P_{in}=P_L$ |
 
 **Các trường hợp đặc biệt** (dây không tổn hao):
 
@@ -117,6 +117,8 @@ Hình cho thấy tải nằm đúng **bụng**, vì $\Gamma_L$ dương thực n�
 | 5 | **Đi ngược ra tải**: từ điện áp nút, dùng bước 5–6 cho từng đoạn | Mỗi đoạn có $V^+$ và $\Gamma_L$ **riêng** |
 
 **Bẫy:** $Z_{in}$ nhìn vào dây **chưa phải** trở kháng nguồn thấy. Nguồn thấy $Z_{in}$ **song song** với nhánh rẽ tại nút đó.
+
+👉 **Chưa hình dung được?** Đọc [01b-nhanh-re.md](01b-nhanh-re.md). Bài đó giảng từng bước bằng hình trên một mạch giống Question 2, kèm dạng hai đoạn dây của HK231.
 
 ## 7. Phần bổ sung theo đề cương (mức B/C)
 
@@ -210,4 +212,4 @@ $S=4$, $|\Gamma_L|=0{,}6$, $\theta_L=720^\circ\times0{,}08=57{,}6^\circ$, suy ra
 | 2.4 | Tính V, I tại tải và đầu vào; $P_{tới}$, $P_{px}$, $P_L$ (W và dBm) | ☐ |
 | 1.1–1.2 | Từ $R',L',G',C'$ tính $Z_0$, $\gamma$, $v_p$, $\lambda$ | ☐ |
 
-**Nguồn:** Review HK261 tr. PDF 2 (Ex1.4) và 5 (Question 2). Slide thầy Hiếu Ch1 (`lectures/Chapter 1_...pdf`): tr. PDF 7 (RLGC), 20–24 (V, I, Γ), 25–26 (vì sao có phản xạ), 27–28 (công suất, phối hợp), 29–31 (VSWR), 32 ($Z_{in}$), 33–35 (trường hợp đặc biệt), 43 (quan hệ công suất). Slide đầy đủ Ch1 (`lectures/common`): tr. PDF 45–47 (Quiz 3, cùng dạng Ex1.4), 49–51 (công suất), 53–55 (sóng đứng). Đề cương tr. PDF 3–5 (L.O.).
+**Nguồn:** Review HK261 tr. PDF 2 (Ex1.4) và 5 (Question 2). Slide thầy Hiếu Ch1 (`lectures/Chapter 1_...pdf`): tr. PDF 7 (RLGC), 20–24 (V, I, Γ), 25–26 (vì sao có phản xạ), 27–28 (công suất, phối hợp), 29–31 (VSWR), 32 ($Z_{in}$), 33–35 (dây ngắn mạch, hở mạch), 43 (quan hệ công suất). Slide đầy đủ Ch1 (`lectures/common`): tr. PDF 38–39 (dây $\lambda/4$), 45–47 (Quiz 3, cùng dạng Ex1.4), 49–51 (công suất), 53–55 (sóng đứng). Đề cương tr. PDF 3–5 (L.O.).

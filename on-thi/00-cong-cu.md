@@ -52,7 +52,7 @@ $$z=\frac{Z}{Z_0},\qquad y=\frac1z=\frac{Y}{Y_0}=Y\cdot Z_0$$
 | Đại lượng | Công thức | Nhớ nhanh |
 |---|---|---|
 | Tỉ số công suất | $10\log_{10}(P_2/P_1)$ | +3 dB ≈ ×2, +10 dB = ×10 |
-| Tỉ số biên độ ($|\Gamma|$, $|S_{21}|$…) | $20\log_{10}|x|$ | vì công suất ∝ biên độ² |
+| Tỉ số biên độ ($\vert{}\Gamma\vert{}$, $\vert{}S_{21}\vert{}$…) | $20\log_{10}\vert{}x\vert{}$ | vì công suất ∝ biên độ² |
 | Mức công suất tuyệt đối | $P[\mathrm{dBm}]=10\log_{10}\dfrac{P}{1\,\mathrm{mW}}$ | 0 dBm = 1 mW, 30 dBm = 1 W |
 
 - Ví dụ: $|S_{21}|=3{,}85\Rightarrow 20\log 3{,}85 = 11{,}71$ dB. $\;|S_{11}|=-10$ dB $\Rightarrow|\Gamma|=10^{-0{,}5}=0{,}316$, tức 10% công suất bị phản xạ.
