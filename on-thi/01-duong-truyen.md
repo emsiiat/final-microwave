@@ -98,9 +98,9 @@ $V^+=\dfrac{143{,}6\angle{-11{,}46^\circ}}{e^{j54^\circ}+0{,}2e^{-j54^\circ}}=15
 - $P_L=\tfrac12(180)(2{,}4)=\mathbf{216\ W}=P_{in}$. Dây không tổn hao nên không mất công suất dọc đường.
 
 **(e)** $P_g=\tfrac12\mathrm{Re}\{V_gI_i^*\}=\mathbf{477{,}8\ W}$. $\;P_{Z_g}=\tfrac12|I_i|^2(50)=\mathbf{261{,}8\ W}$.
-Kiểm tra: $261{,}8+216=477{,}8$ ✓, bảo toàn công suất.
+Kiểm tra: $261{,}8+216=477{,}8$, bảo toàn công suất.
 
-**Kiểm bằng lối tắt:** $Z_g=Z_0$ nên $|V^+|=300/2=150$ V ✓. Ta có $P_{tới}=150^2/100=225$ W, $P_{px}=0{,}04\times225=9$ W, $P_L=216$ W ✓.
+**Kiểm bằng lối tắt:** $Z_g=Z_0$ nên $|V^+|=300/2=150$ V. Ta có $P_{tới}=150^2/100=225$ W, $P_{px}=0{,}04\times225=9$ W, $P_L=216$ W.
 
 ![Biên độ điện áp dọc dây của Ex1.4](hinh/ex14-song-dung.png)
 
@@ -118,7 +118,7 @@ Hình cho thấy tải nằm đúng **bụng**, vì $\Gamma_L$ dương thực n�
 
 **Bẫy:** $Z_{in}$ nhìn vào dây **chưa phải** trở kháng nguồn thấy. Nguồn thấy $Z_{in}$ **song song** với nhánh rẽ tại nút đó.
 
-👉 **Chưa hình dung được?** Đọc [01b-nhanh-re.md](01b-nhanh-re.md). Bài đó giảng từng bước bằng hình trên một mạch giống Question 2, kèm dạng hai đoạn dây của HK231.
+**Chưa hình dung được?** Đọc [01b-nhanh-re.md](01b-nhanh-re.md). Bài đó giảng từng bước bằng hình trên một mạch giống Question 2, kèm dạng hai đoạn dây của HK231.
 
 ## 7. Phần bổ sung theo đề cương (mức B/C)
 
@@ -204,12 +204,12 @@ $S=4$, $|\Gamma_L|=0{,}6$, $\theta_L=720^\circ\times0{,}08=57{,}6^\circ$, suy ra
 
 ## 11. Tự kiểm theo đề cương
 
-| L.O. | Tôi làm được… | ☐ |
+| L.O. | Tôi làm được… | Xong |
 |---|---|:---:|
-| 2.1 | Tính $\Gamma_L$, $\Gamma(d)$ và chỉ ra chiều quay của $\Gamma$ khi đi về nguồn | ☐ |
-| 2.2 | Tính $Z_{in}$, $Y_{in}$ của tải phức; ghép nhánh rẽ bằng dẫn nạp | ☐ |
-| 2.3 | Tính VSWR, vị trí bụng/nút; suy ngược $Z_L$ từ số đo sóng đứng | ☐ |
-| 2.4 | Tính V, I tại tải và đầu vào; $P_{tới}$, $P_{px}$, $P_L$ (W và dBm) | ☐ |
-| 1.1–1.2 | Từ $R',L',G',C'$ tính $Z_0$, $\gamma$, $v_p$, $\lambda$ | ☐ |
+| 2.1 | Tính $\Gamma_L$, $\Gamma(d)$ và chỉ ra chiều quay của $\Gamma$ khi đi về nguồn | [ ] |
+| 2.2 | Tính $Z_{in}$, $Y_{in}$ của tải phức; ghép nhánh rẽ bằng dẫn nạp | [ ] |
+| 2.3 | Tính VSWR, vị trí bụng/nút; suy ngược $Z_L$ từ số đo sóng đứng | [ ] |
+| 2.4 | Tính V, I tại tải và đầu vào; $P_{tới}$, $P_{px}$, $P_L$ (W và dBm) | [ ] |
+| 1.1–1.2 | Từ $R',L',G',C'$ tính $Z_0$, $\gamma$, $v_p$, $\lambda$ | [ ] |
 
 **Nguồn:** Review HK261 tr. PDF 2 (Ex1.4) và 5 (Question 2). Slide thầy Hiếu Ch1 (`lectures/Chapter 1_...pdf`): tr. PDF 7 (RLGC), 20–24 (V, I, Γ), 25–26 (vì sao có phản xạ), 27–28 (công suất, phối hợp), 29–31 (VSWR), 32 ($Z_{in}$), 33–35 (dây ngắn mạch, hở mạch), 43 (quan hệ công suất). Slide đầy đủ Ch1 (`lectures/common`): tr. PDF 38–39 (dây $\lambda/4$), 45–47 (Quiz 3, cùng dạng Ex1.4), 49–51 (công suất), 53–55 (sóng đứng). Đề cương tr. PDF 3–5 (L.O.).

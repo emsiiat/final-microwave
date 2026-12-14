@@ -64,7 +64,7 @@ Dây 50 Ω, $Z_L=25-j50$ Ω, f = 100 MHz. Phối hợp bằng một phần tử 
 | Stub hở | **0,340λ** | **0,160λ** | Từ WTG 0 |
 | L, C ở 100 MHz | $B=-0{,}0316$ S: **L = 50,3 nH** | **C = 50,3 pF** | Như 02b: $B=b/Z_0$ |
 
-Kiểm: $b=\frac{2\cdot0{,}620}{\sqrt{1-0{,}620^2}}=1{,}581$ ✓. Slide ghi 0,063λ với 50 nH, 0,207λ với 50 pF, stub ngắn 0,09λ và 0,410λ. Khớp.
+Kiểm: $b=\frac{2\cdot0{,}620}{\sqrt{1-0{,}620^2}}=1{,}581$. Slide ghi 0,063λ với 50 nH, 0,207λ với 50 pF, stub ngắn 0,09λ và 0,410λ. Khớp.
 
 ## 5. Câu hỏi hiểu
 
@@ -83,11 +83,11 @@ Kiểm: $b=\frac{2\cdot0{,}620}{\sqrt{1-0{,}620^2}}=1{,}581$ ✓. Slide ghi 0,06
 
 ## 6. Tự làm
 
-⭐ = đề thật, làm trước.
+Nhãn [Ưu tiên]: đề thật, làm trước.
 
-**Bài 1 ⭐ HK241 C1(b–c)** (`test/HK241.pdf`): dây 50 Ω dài 0,71λ; nguồn 50 Ω, hở mạch 5 V; $Z_L$ lấy từ câu (a) (file 01, Bài 5). (b) Stub hở để công suất tải lớn nhất. (c) Công suất tải trước và sau phối hợp.
+**Bài 1 [Ưu tiên] HK241 C1(b–c)** (`test/HK241.pdf`): dây 50 Ω dài 0,71λ; nguồn 50 Ω, hở mạch 5 V; $Z_L$ lấy từ câu (a) (file 01, Bài 5). (b) Stub hở để công suất tải lớn nhất. (c) Công suất tải trước và sau phối hợp.
 
-**Bài 2 ⭐ HK243 C1(d)** (`test/HK243_1.jpg`): $Z_L=25$ Ω, $Z_0=50$ Ω. Stub hở "nối giữa đường truyền chính và tải" sao cho Γ ở cuối đường truyền chính nhìn về tải là 0,5∠−30°. Chọn stub ngắn nhất. *Đề có vấn đề; thử tự phát hiện.*
+**Bài 2 [Ưu tiên] HK243 C1(d)** (`test/HK243_1.jpg`): $Z_L=25$ Ω, $Z_0=50$ Ω. Stub hở "nối giữa đường truyền chính và tải" sao cho Γ ở cuối đường truyền chính nhìn về tải là 0,5∠−30°. Chọn stub ngắn nhất. *Đề có vấn đề; thử tự phát hiện.*
 
 <details><summary>Đáp số bài 1–2</summary>
 
@@ -129,11 +129,11 @@ Luyện thêm: Example 13 (slide chung tr. PDF 80) có lời giải trên slide.
 
 ## 8. Tự kiểm theo đề cương
 
-| L.O. | Tôi làm được… | ☐ |
+| L.O. | Tôi làm được… | Xong |
 |---|---|:---:|
-| 5.2 | Tìm d, l cho stub hở và stub ngắn, đủ 2 nghiệm | ☐ |
-| 5.2 | Đọc chiều dài stub trên vòng ngoài từ đúng điểm xuất phát | ☐ |
-| 5.2 | Kiểm một thiết kế có sẵn: y tổng, SWR sau stub | ☐ |
-| 4.2, 5.2 | Tính công suất tải trước và sau phối hợp | ☐ |
+| 5.2 | Tìm d, l cho stub hở và stub ngắn, đủ 2 nghiệm | [ ] |
+| 5.2 | Đọc chiều dài stub trên vòng ngoài từ đúng điểm xuất phát | [ ] |
+| 5.2 | Kiểm một thiết kế có sẵn: y tổng, SWR sau stub | [ ] |
+| 4.2, 5.2 | Tính công suất tải trước và sau phối hợp | [ ] |
 
 **Nguồn:** Slide chung Ch2 (`lectures/common`): tr. PDF 64–68 (Example 9, 10), 76–81 (stub 100 Ω, Example 13, Summary 3), 94–96, 99. Slide thầy Hiếu Ch2 không có phần stub. Pozar mục 5.2: Ex 5.2 tr. PDF 255–256, công thức tr. 261. Đề HK241 (`test/HK241.pdf` tr. 1), HK243 (`test/HK243_1.jpg`). Đề cương tr. PDF 3–5. Hình tự vẽ; mọi số tính lại bằng Python.

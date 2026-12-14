@@ -14,7 +14,7 @@ Một số phức là **một mũi tên** trên mặt phẳng: trục ngang là 
 Đổi qua lại:
 $$A=\sqrt{a^2+b^2},\quad \theta=\arctan\frac{b}{a}\ (\text{xem góc phần tư}),\qquad a=A\cos\theta,\ b=A\sin\theta$$
 
-- **Ví dụ:** $3+j4 = 5\angle 53{,}13^\circ$. Nhân $(3+j4)(1-j)=7+j$. Kiểm bằng dạng cực: $5\angle53{,}13^\circ\times\sqrt2\angle{-45^\circ}=7{,}07\angle 8{,}13^\circ$. ✓
+- **Ví dụ:** $3+j4 = 5\angle 53{,}13^\circ$. Nhân $(3+j4)(1-j)=7+j$. Kiểm bằng dạng cực: $5\angle53{,}13^\circ\times\sqrt2\angle{-45^\circ}=7{,}07\angle 8{,}13^\circ$, khớp với $7+j$.
 - **Liên hợp** $z^* $: đổi dấu phần ảo (hoặc đổi dấu góc). Dùng trong công suất $\tfrac12\mathrm{Re}\{VI^*\}$ và trong phối hợp liên hợp $\Gamma_{MS}=\Gamma_{in}^*$ ở chương 4.
 - **Chia cho số phức:** $\dfrac{1}{3+j4}=\dfrac{3-j4}{25}=0{,}12-j0{,}16$.
 - **Ba số hay gặp:** $e^{j90^\circ}=j$, $\;e^{-j90^\circ}=-j$, $\;e^{j180^\circ}=-1$.

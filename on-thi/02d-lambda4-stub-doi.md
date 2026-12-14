@@ -66,7 +66,7 @@ Dây 50 Ω, $Z_L=100+j50$ Ω. Phối hợp bằng biến áp λ/4.
 
 - Cách 1: đoạn dây 0,037λ rồi đoạn λ/4 có $Z_1=\sqrt{50\cdot130{,}9}=$ **80,9 Ω**.
 - Cách 2: đoạn dây 0,287λ rồi đoạn λ/4 có $Z_1=$ **30,9 Ω**.
-- Kiểm: $80{,}9^2/130{,}9=50{,}0$ Ω ✓; $30{,}9^2/19{,}1=50{,}0$ Ω ✓.
+- Kiểm: $80{,}9^2/130{,}9=50{,}0$ Ω; $30{,}9^2/19{,}1=50{,}0$ Ω.
 
 ### 4b. Stub đôi: Pozar Ex 5.4 (tr. PDF 263–264)
 
@@ -83,7 +83,7 @@ $Z_L=60-j80$ Ω, $Z_0=50$ Ω, hai stub hở, stub 1 tại tải, cách nhau λ/8
 | ④ $y_2$ | $1-j3{,}381$ (WTG 0,293) | $1+j1{,}381$ (WTG 0,173) | Quay 90° về nguồn (WTG + 0,125) |
 | $b_2$, stub hở | +3,381: **0,204λ** | −1,381: **0,350λ** | |
 
-Kiểm: t = 1, $\sqrt{2\cdot0{,}3-0{,}09}=0{,}714$, $b_1=-0{,}4+1\pm0{,}714$ ✓. Pozar ra cùng số.
+Kiểm: t = 1, $\sqrt{2\cdot0{,}3-0{,}09}=0{,}714$, $b_1=-0{,}4+1\pm0{,}714$. Pozar ra cùng số.
 
 ## 5. Câu hỏi hiểu
 
@@ -104,7 +104,7 @@ Kiểm: t = 1, $\sqrt{2\cdot0{,}3-0{,}09}=0{,}714$, $b_1=-0{,}4+1\pm0{,}714$ ✓
 
 **Bài 1** (slide chung tr. PDF 63): tải 40 Ω trên dây 50 Ω. Tìm $Z_1$ của biến áp λ/4. Bài công thức, không cần Smith.
 
-**Bài 2 ⭐ mức B** (slide chung tr. PDF 98, Bài 3): $Z_0=50$ Ω. Stub đôi cách λ/8: stub 1 hở đặt tại tải, stub 2 ngắn mạch. Tìm $l_1$, $l_2$. *Lời đề ghi $Z_L=100+j50$ Ω, hình vẽ ghi $100-j50$ Ω: làm cả hai.*
+**Bài 2 [Ưu tiên] mức B** (slide chung tr. PDF 98, Bài 3): $Z_0=50$ Ω. Stub đôi cách λ/8: stub 1 hở đặt tại tải, stub 2 ngắn mạch. Tìm $l_1$, $l_2$. *Lời đề ghi $Z_L=100+j50$ Ω, hình vẽ ghi $100-j50$ Ω: làm cả hai.*
 
 **Bài 3. Biến thể vùng cấm:** $Z_L=15+j10$ Ω, $Z_0=50$ Ω, stub đôi hở cách λ/8. (a) Chứng tỏ không đặt stub 1 ngay tại tải được. (b) Chèn đoạn dây 0,1λ giữa tải và stub 1, thiết kế lại.
 
@@ -140,10 +140,10 @@ Bài 2, theo lời đề ($y_L=0{,}4-j0{,}2$, WTG 0,463):
 
 ## 8. Tự kiểm theo đề cương
 
-| L.O. | Tôi làm được… | ☐ |
+| L.O. | Tôi làm được… | Xong |
 |---|---|:---:|
-| 5.2 | Thiết kế λ/4 cho tải thuần trở và tải phức (cả 2 cách) | ☐ |
-| 5.2 | (Mức B) Giải stub đôi λ/8 trên Smith, giải thích chiều quay vòng phụ | ☐ |
-| 5.2 | (Mức B) Nhận ra vùng cấm và cách khắc phục | ☐ |
+| 5.2 | Thiết kế λ/4 cho tải thuần trở và tải phức (cả 2 cách) | [ ] |
+| 5.2 | (Mức B) Giải stub đôi λ/8 trên Smith, giải thích chiều quay vòng phụ | [ ] |
+| 5.2 | (Mức B) Nhận ra vùng cấm và cách khắc phục | [ ] |
 
 **Nguồn:** Slide chung Ch2 (`lectures/common`): tr. PDF 33–34 (Example 4), 63 (λ/4), 98 (Bài 3). Slide thầy Hiếu Ch2 không có phần stub. Pozar mục 5.3 (stub đôi, tr. PDF 261–265; Ex 5.4 tr. 263–264), mục 5.4 (λ/4, tr. 267–268). Đề cương tr. PDF 3–5. Hình tự vẽ; mọi số tính lại bằng Python.

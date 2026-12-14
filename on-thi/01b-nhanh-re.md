@@ -57,13 +57,13 @@ $$V_A=I_s\,Z_A=0{,}166\angle4{,}76^\circ\times11{,}18\angle{-26{,}57^\circ}=\mat
 **Tại A, chia dòng** (giống môn Mạch điện):
 - Dòng vào $R_A$: $\dfrac{1{,}857\angle{-21{,}80^\circ}}{25}=0{,}0743\angle{-21{,}80^\circ}$ A. Cùng pha với $V_A$ vì $R_A$ thuần trở.
 - Dòng vào dây: $\dfrac{V_A}{Z_{in}}=\dfrac{1{,}857\angle{-21{,}80^\circ}}{17{,}68\angle{-45^\circ}}=0{,}105\angle23{,}20^\circ$ A. Sớm pha $45^\circ$ so với $V_A$, đúng với một trở kháng có góc $-45^\circ$.
-- Kiểm tra KCL ở dạng đại số: $(0{,}0690-j0{,}0276)+(0{,}0966+j0{,}0414)=0{,}1655+j0{,}0138=I_s$ ✓.
+- Kiểm tra KCL ở dạng đại số: $(0{,}0690-j0{,}0276)+(0{,}0966+j0{,}0414)=0{,}1655+j0{,}0138=I_s$.
 
 **Qua dây, từ A sang B:** **không** dùng Ohm kiểu "$V_B=V_A-IR$" được, vì dây không phải điện trở. Phải dùng công thức sóng (bước 5–6, mục 4 file 01). Tải của đoạn dây này là $Z_B$, và $\beta l=90^\circ$:
 $$\Gamma_B=\frac{Z_B-Z_0}{Z_B+Z_0}=\frac{50+j100}{150+j100}=0{,}538+j0{,}308=0{,}620\angle29{,}74^\circ$$
 $$V^+=\frac{V_A}{e^{j90^\circ}+\Gamma_B e^{-j90^\circ}}=\frac{V_A}{j(1-\Gamma_B)}=\frac{1{,}857\angle{-21{,}80^\circ}}{0{,}555\angle56{,}31^\circ}=3{,}348\angle{-78{,}11^\circ}\ \text{V}$$
 $$V_B=V^+(1+\Gamma_B)=3{,}348\angle{-78{,}11^\circ}\times1{,}569\angle11{,}31^\circ=\mathbf{5{,}252\angle{-66{,}80^\circ}\ V}$$
-Lối tắt cho dây $\lambda/4$: $V_B=-jZ_0\,I_{vào\ dây}=1\angle{-90^\circ}\times50\times0{,}105\angle23{,}20^\circ=5{,}252\angle{-66{,}80^\circ}$ V ✓, cùng kết quả.
+Lối tắt cho dây $\lambda/4$: $V_B=-jZ_0\,I_{vào\ dây}=1\angle{-90^\circ}\times50\times0{,}105\angle23{,}20^\circ=5{,}252\angle{-66{,}80^\circ}$ V, cùng kết quả.
 
 Dòng qua tải: $I_B=\dfrac{V_B}{Z_B}=\dfrac{5{,}252\angle{-66{,}80^\circ}}{141{,}4\angle45^\circ}=0{,}0371\angle{-111{,}80^\circ}$ A.
 
@@ -79,7 +79,7 @@ Dòng qua tải: $I_B=\dfrac{V_B}{Z_B}=\dfrac{5{,}252\angle{-66{,}80^\circ}}{141
 | $R_s$: $\tfrac12(0{,}166)^2(50)$ | 689,7 mW |
 | $R_A$: $\tfrac12(1{,}857)^2/25$ | 69,0 mW |
 | $Z_B$ (qua dây) | 69,0 mW |
-| **Nguồn phát** $\tfrac12\mathrm{Re}\{10\cdot I_s^*\}$ | **827,6 mW** ✓ |
+| **Nguồn phát** $\tfrac12\mathrm{Re}\{10\cdot I_s^*\}$ | **827,6 mW** (bằng tổng ba dòng trên, lệch 0,1 do làm tròn) |
 
 ## 5. Hai đoạn dây nối tiếp (dạng HK231)
 

@@ -15,10 +15,12 @@
 ## Cách soạn bài (file trong `on-thi/`)
 - Theo khuôn ở mục 2 của kế hoạch: đề thi hỏi gì → hiểu bằng hình → công thức (có giải nghĩa ký hiệu, điều kiện dùng) → các bước giải, mỗi bước kèm **vì sao** → bài mẫu → câu hỏi hiểu → tự làm (có 1 bài biến thể) → lỗi hay gặp → bảng tự kiểm L.O. → nguồn.
 - Tiếng Việt, câu ngắn, dùng gạch đầu dòng và bảng. Giữ thuật ngữ tiếng Anh của slide (stub, VSWR…) và giải nghĩa ở lần đầu gặp.
+- Không dùng icon, emoji (ngôi sao, dấu tick, ô vuông, bàn tay…). Chỉ khi thật cần đánh dấu mới dùng nhãn chữ trong ngoặc vuông: `[Ưu tiên]` cho bài làm trước, `[ ]` / `[x]` cho ô tự kiểm và checklist. Ký hiệu toán (∠, →, ≤) và số khoanh ①②③ đánh dấu điểm trên hình thì giữ.
 - Trích nguồn gom ở **cuối mục**, ghi **trang PDF** (không phải số in trên slide).
 - **Không bịa** số liệu, trang, kết quả. Mọi đáp số tính lại bằng Python (numpy) trước khi ghi. Đề có số liệu mâu thuẫn thì nói rõ và nêu giả thiết.
 - Bài Smith: vẽ quỹ đạo bằng Python và ghi tọa độ từng bước để người học tự vẽ lại trên giấy Smith (`refs/SmithChart.pdf`).
-- Mỗi file dưới ~10 KB. Không viết kiểu "dừng lại trả lời rồi mới đọc tiếp". Người học tự đọc trọn bài.
+- Cố giữ mỗi file khoảng 10 KB cho dễ đọc, nhưng đây là mức gợi ý, không phải giới hạn cứng: lời giải chi tiết hay bảng tọa độ cần thiết thì cứ viết đủ, không tách file chỉ để giữ kích thước.
+- Không viết kiểu "dừng lại trả lời rồi mới đọc tiếp". Người học tự đọc trọn bài.
 - Chỉ soạn chặng tiếp theo khi người học bắt đầu chặng đó.
 
 ## Cách chữa bài

@@ -67,7 +67,7 @@ $Z_L=10-j40$ Ω, $Z_0=50$ Ω, $\omega=10^9$ rad/s. Thiết kế mạng L có ph�
 
 - **Nghiệm 1:** $b_2=0{,}456-1{,}176=-0{,}721$, $B=-0{,}01442$ S: **L song song 69,4 nH**. $x_1=+1{,}549$, X = 77,5 Ω: **L nối tiếp 77,5 nH**.
 - **Nghiệm 2:** $b_2=-0{,}456-1{,}176=-1{,}632$: **L song song 30,6 nH**. $x_1=-1{,}549$, X = −77,5 Ω: **C nối tiếp 12,9 pF**.
-- Kiểm: $B=\pm\sqrt{0{,}294\cdot0{,}706}=\pm0{,}456$ ✓. Tính lại $z_{in}$ của cả mạch: đúng bằng 1 cho cả hai nghiệm.
+- Kiểm: $B=\pm\sqrt{0{,}294\cdot0{,}706}=\pm0{,}456$. Tính lại $z_{in}$ của cả mạch: đúng bằng 1 cho cả hai nghiệm.
 
 ```
 dây 50 Ω ──[nối tiếp]──┬── ZL = 10 − j40 Ω
@@ -94,11 +94,11 @@ dây 50 Ω ──[nối tiếp]──┬── ZL = 10 − j40 Ω
 
 ## 6. Tự làm
 
-⭐ = làm trước.
+Nhãn [Ưu tiên]: làm trước.
 
-**Bài 1 ⭐** (slide chung tr. PDF 70–72): cùng $Z_L=10-j40$ Ω, $\omega=10^9$ rad/s, nhưng **nối tiếp sát tải** (kiểu Γ).
+**Bài 1 [Ưu tiên]** (slide chung tr. PDF 70–72): cùng $Z_L=10-j40$ Ω, $\omega=10^9$ rad/s, nhưng **nối tiếp sát tải** (kiểu Γ).
 
-**Bài 2 ⭐** (slide chung tr. PDF 102, Câu 2b): dây 50 Ω, $Z_L=40+j40$ Ω, kiểu Γ. Đề không cho f: ghi X, B và loại linh kiện.
+**Bài 2 [Ưu tiên]** (slide chung tr. PDF 102, Câu 2b): dây 50 Ω, $Z_L=40+j40$ Ω, kiểu Γ. Đề không cho f: ghi X, B và loại linh kiện.
 
 <details><summary>Đáp số bài 1–2</summary>
 
@@ -142,11 +142,11 @@ dây 50 Ω ──[nối tiếp]──┬── ZL = 10 − j40 Ω
 
 ## 8. Tự kiểm theo đề cương
 
-| L.O. | Tôi làm được… | ☐ |
+| L.O. | Tôi làm được… | Xong |
 |---|---|:---:|
-| 5.1 | Chọn kiểu Γ hay ⅂ theo vị trí $z_L$ (vùng cấm) | ☐ |
-| 5.1 | Đi đúng vòng, đúng chiều trên giấy chỉ có lưới Z | ☐ |
-| 5.1 | Tìm đủ 2 nghiệm, đổi ra L, C, vẽ sơ đồ | ☐ |
-| 5.1 | Phối hợp tới đích khác tâm ($Z_s^*$) | ☐ |
+| 5.1 | Chọn kiểu Γ hay ⅂ theo vị trí $z_L$ (vùng cấm) | [ ] |
+| 5.1 | Đi đúng vòng, đúng chiều trên giấy chỉ có lưới Z | [ ] |
+| 5.1 | Tìm đủ 2 nghiệm, đổi ra L, C, vẽ sơ đồ | [ ] |
+| 5.1 | Phối hợp tới đích khác tâm ($Z_s^*$) | [ ] |
 
 **Nguồn:** Slide chung Ch2 (`lectures/common`): tr. PDF 46–48 (Example 7), 64–66 (phần tử song song), 69–75 (mạng L), 83, 100, 102. Slide thầy Hiếu Ch2: tr. PDF 14 (giấy ZY), 24–25, 34–41. Pozar mục 5.1, Ex 5.1 (tr. PDF 251–252). Review HK261 tr. PDF 7. Đề cương tr. PDF 3–5. Hình tự vẽ; mọi số tính lại bằng Python.

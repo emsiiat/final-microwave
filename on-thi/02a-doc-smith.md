@@ -26,7 +26,7 @@
 | Đại lượng | Công thức | Trên giấy Smith |
 |---|---|---|
 | Chuẩn hóa | $z=Z/Z_0$, $\;y=1/z=Y Z_0$ | Chỉ chấm số chuẩn hóa, đọc xong đổi lại |
-| Γ ↔ z | $\Gamma=\dfrac{z-1}{z+1}$, $\;z=\dfrac{1+\Gamma}{1-\Gamma}$ | $\vert\Gamma\vert$: đo bán kính bằng thước *REFL. COEFF. E or I* dưới giấy |
+| Γ ↔ z | $\Gamma=\dfrac{z-1}{z+1}$, $\;z=\dfrac{1+\Gamma}{1-\Gamma}$ | Trên giấy **không tính**: chấm z rồi đọc Γ (bước 3, mục 3). Công thức chỉ để kiểm |
 | Góc ↔ WTG | $\mathrm{WTG}=0{,}25-\theta/720^\circ$, lấy trong $[0;\,0{,}5)$ | Trục thực bên phải: 0,25. Bên trái: 0 |
 | Đi dọc dây | góc quay $=720^\circ\cdot d/\lambda$ | WTG mới = WTG cũ + d (về nguồn) |
 | VSWR | $S=\dfrac{1+\vert\Gamma\vert}{1-\vert\Gamma\vert}$ | = số r nơi vòng SWR cắt trục thực **bên phải tâm** |
@@ -40,12 +40,15 @@
 |---|---|---|
 | 1 | Chuẩn hóa $z_L$, chấm tại giao vòng r và cung x | Giấy chỉ có số chuẩn hóa |
 | 2 | Quay compa tâm O qua $z_L$: được vòng SWR | Dây không tổn hao giữ nguyên $\vert\Gamma\vert$ |
-| 3 | Kẻ tia từ tâm qua $z_L$ ra thang WTG, đọc $\mathrm{WTG}_L$ | Để đo quãng đường bằng λ |
-| 4 | Về nguồn d: kẻ tia ở $\mathrm{WTG}_L+d$ (bỏ bội của 0,5), cắt vòng SWR được $z(d)$ | Quay theo chiều kim đồng hồ $720^\circ\cdot d/\lambda$ |
-| 5 | VSWR = số r nơi vòng SWR cắt trục thực bên phải | Ở đó Γ thực dương, là bụng điện áp |
-| 6 | Từ $\mathrm{WTG}_L$ đi tới 0,25 được $d_{max}$, tới 0,5 được $d_{min}$ | Quãng WTG đã đi = khoảng cách tính từ tải |
-| 7 | Cần y: lấy điểm đối xứng qua tâm (thước qua tâm, cùng bán kính) | Quay λ/4 = 180° đảo z thành 1/z |
-| 8 | Đếm bụng, nút trên dây dài L: liệt kê $d_{max}+n\cdot0{,}5\le L$ và $d_{min}+n\cdot0{,}5\le L$ | Mỗi λ/2 có đúng 1 bụng và 1 nút |
+| 3 | **Đọc Γ.** Độ lớn: giữ nguyên độ mở compa (tâm tới điểm), đặt lên thước *REFL. COEFF. E or I* dưới đáy giấy, đọc số (hoặc đo bằng thước kẻ rồi chia cho bán kính vòng ngoài). Góc: kẻ tia từ tâm qua điểm ra vòng *ANGLE OF REFLECTION COEFFICIENT IN DEGREES* | Giấy Smith là mặt phẳng Γ: khoảng cách tới tâm là $\vert\Gamma\vert$, góc của tia là góc Γ |
+| 4 | Kẻ tia từ tâm qua $z_L$ ra thang WTG, đọc $\mathrm{WTG}_L$ | Để đo quãng đường bằng λ |
+| 5 | Về nguồn d: kẻ tia ở $\mathrm{WTG}_L+d$ (bỏ bội của 0,5), cắt vòng SWR được $z(d)$. Đọc $\Gamma(d)$ như bước 3: độ lớn giữ nguyên, góc giảm $720^\circ\cdot d/\lambda$ | Quay theo chiều kim đồng hồ $720^\circ\cdot d/\lambda$ |
+| 6 | VSWR = số r nơi vòng SWR cắt trục thực bên phải | Ở đó Γ thực dương, là bụng điện áp |
+| 7 | Từ $\mathrm{WTG}_L$ đi tới 0,25 được $d_{max}$, tới 0,5 được $d_{min}$ | Quãng WTG đã đi = khoảng cách tính từ tải |
+| 8 | Cần y: lấy điểm đối xứng qua tâm (thước qua tâm, cùng bán kính) | Quay λ/4 = 180° đảo z thành 1/z |
+| 9 | Đếm bụng, nút trên dây dài L: liệt kê $d_{max}+n\cdot0{,}5\le L$ và $d_{min}+n\cdot0{,}5\le L$ | Mỗi λ/2 có đúng 1 bụng và 1 nút |
+
+**Chiều ngược (cho Γ, tìm z):** lấy $\vert\Gamma\vert$ trên thước *REFL. COEFF.* làm độ mở compa, vẽ cung quanh tâm; kẻ tia ở góc của Γ trên vòng góc; giao điểm là điểm cần tìm, đọc nhãn r, x ra z.
 
 ## 4. Bài mẫu: Example 8 (slide chung Ch2, tr. PDF 49–51)
 
@@ -66,7 +69,7 @@ Mọi điểm nằm trên vòng SWR $|\Gamma|=0{,}620$.
 - **(a)** $z_L=0{,}5+j1$, $\;\Gamma_L=\frac{-0{,}5+j1}{1{,}5+j1}=\mathbf{0{,}620\angle82{,}9^\circ}$.
 - **(b)** VSWR $=\frac{1{,}62}{0{,}38}=\mathbf{4{,}27}$, đúng số r tại ②.
 - **(c)** $d_{max}=\mathbf{0{,}115\lambda}$, $d_{min}=\mathbf{0{,}365\lambda}$. Trên đoạn 3,3λ có 7 bụng (0,115λ; 0,615λ; …; 3,115λ) và 6 nút (0,365λ; …; 2,865λ).
-- **(d)** $z_{in}=0{,}276-j0{,}406$, nên $\mathbf{Z_{in}=13{,}78-j20{,}28}$ **Ω**. Kiểm bằng công thức $Z_{in}$ của file 01 với $\beta l=1188^\circ\equiv108^\circ$ ✓.
+- **(d)** $z_{in}=0{,}276-j0{,}406$, nên $\mathbf{Z_{in}=13{,}78-j20{,}28}$ **Ω**. Kiểm bằng công thức $Z_{in}$ của file 01 với $\beta l=1188^\circ\equiv108^\circ$.
 - **(e)** $y_{in}=1{,}147+j1{,}687$, nên $\mathbf{Y_{in}=y_{in}/Z_0=0{,}02293+j0{,}03373}$ **S**.
 
 ## 5. Câu hỏi hiểu
@@ -86,11 +89,11 @@ Mọi điểm nằm trên vòng SWR $|\Gamma|=0{,}620$.
 
 ## 6. Tự làm (đáp số để đối chiếu)
 
-⭐ = bài của thầy hoặc đề thật, làm trước.
+Nhãn [Ưu tiên]: bài của thầy hoặc đề thật, làm trước.
 
-**Bài 1 ⭐ Ex2.1** (Review tr. PDF 3). Chấm Γ rồi đọc z: (a) 0,5; (b) 0,5∠60°; (c) −1; (d) 0,3∠−30°; (e) 0; (f) j.
+**Bài 1 [Ưu tiên] Ex2.1** (Review tr. PDF 3). Chấm Γ rồi đọc z: (a) 0,5; (b) 0,5∠60°; (c) −1; (d) 0,3∠−30°; (e) 0; (f) j.
 
-**Bài 2 ⭐ HK243 C1(c)** (`test/HK243_1.jpg`): $Z_L=25$ Ω, $Z_0=50$ Ω, dây 1,35λ. Đếm số bụng, nút; tính khoảng cách từ tải tới cực trị gần nhất.
+**Bài 2 [Ưu tiên] HK243 C1(c)** (`test/HK243_1.jpg`): $Z_L=25$ Ω, $Z_0=50$ Ω, dây 1,35λ. Đếm số bụng, nút; tính khoảng cách từ tải tới cực trị gần nhất.
 
 <details><summary>Đáp số bài 1–2</summary>
 
@@ -109,7 +112,24 @@ Mọi điểm nằm trên vòng SWR $|\Gamma|=0{,}620$.
 ![Đáp số Exercise 3 và Exercise 9](hinh/smith-1-tl-ex3-ex9.png)
 
 - Ex3: $z_L=2+j1$ (WTG 0,213). Về nguồn 0,05λ, quay 36°, tới WTG 0,263: $\Gamma(d)=0{,}441-j0{,}073$, $z(d)=2{,}518-j0{,}462$, nên $\mathbf{Z(d)=188{,}9-j34{,}6}$ **Ω** (nhân 75, không phải 50). VSWR = 2,62, $d_{max}=0{,}037\lambda$, $d_{min}=0{,}287\lambda$. Slide ghi 187,5 − j37,5 Ω vì đọc bằng mắt.
-- Ex9: $\lambda=\frac{3\cdot10^8}{220\cdot10^6\sqrt{2{,}3}}=0{,}899$ m, l = 16,682λ ≡ 0,182λ. $z_{in}=1{,}5-j0{,}7$ (WTG 0,304), **VSWR = 1,99**. Về **tải** 0,182λ, quay ngược chiều kim đồng hồ 131°, tới WTG 0,122: $z_L=0{,}782+j0{,}582$, $\mathbf{Z_L=39{,}1+j29{,}1}$ **Ω**, tức R = 39,1 Ω nối tiếp L = 21,0 nH. $y_L=0{,}823-j0{,}612$, $\mathbf{Y_L=0{,}0165-j0{,}0122}$ **S**.
+- **Ex9, giải chi tiết** (xem nửa phải của hình):
+
+| # | Làm gì | Kết quả | Vì sao |
+|---|---|---|---|
+| 1 | Bước sóng trên dây: $\lambda=\frac{c}{f\sqrt{\varepsilon_r}}=\frac{3\cdot10^8}{220\cdot10^6\sqrt{2{,}3}}$ | λ = 0,899 m | Sóng trong điện môi chậm hơn $\sqrt{\varepsilon_r}$ lần |
+| 2 | Đổi chiều dài ra λ: 15/0,899 = 16,682λ. Bỏ 33 lần 0,5λ | còn 0,182λ | Cứ 0,5λ là đủ 1 vòng, z lặp lại |
+| 3 | Chuẩn hóa số đo: $z_{in}=(75-j35)/50$ | $1{,}5-j0{,}7$ | Giấy chỉ có số chuẩn hóa |
+| 4 | Chấm $z_{in}$ (giao r = 1,5 và x = −0,7). Kẻ tia ra thang WTG | WTG 0,304 | Điểm xuất phát nằm ở **đầu nguồn**, không phải ở tải |
+| 5 | Quay compa tâm O qua $z_{in}$: vòng SWR. Đọc Γ (bước 3, mục 3) | $\Gamma_{in}=0{,}331\angle{-38{,}8^\circ}$ | Dây không tổn hao giữ $\vert\Gamma\vert$ |
+| 6 | Vòng SWR cắt trục thực bên phải tại r ≈ 1,99 | **VSWR = 1,99** | Ở đó Γ thực dương (bụng) |
+| 7 | Đi **về tải** 0,182λ: WTG = 0,304 − 0,182 = 0,122. Kẻ tia ở 0,122, cắt vòng SWR | quay **ngược** chiều kim đồng hồ 0,182 × 720° = 131° | Máy đo ở đầu dây, tải ở phía bên kia: về tải là WTG giảm |
+| 8 | Đọc nhãn điểm vừa tìm | $z_L=0{,}782+j0{,}582$; $\Gamma_L=0{,}331\angle92{,}5^\circ$ (−38,8° + 131,3°) | |
+| 9 | Bỏ chuẩn hóa: nhân 50 | $\mathbf{Z_L=39{,}1+j29{,}1}$ **Ω** | |
+| 10 | Mạch tương đương: phần ảo dương là cuộn cảm nối tiếp. $L=\frac{X}{2\pi f}=\frac{29{,}1}{2\pi\cdot220\cdot10^6}$ | R = 39,1 Ω nối tiếp **L = 21,0 nH** | Chỉ đúng ở 220 MHz |
+| 11 | Đối xứng $z_L$ qua tâm, đọc nhãn là y | $y_L=0{,}823-j0{,}612$ (WTG 0,372) | Quay λ/4 = 180° biến z thành 1/z |
+| 12 | Bỏ chuẩn hóa: chia 50 | $\mathbf{Y_L=0{,}0165-j0{,}0122}$ **S** | $Y=y/Z_0$ |
+
+Kiểm bằng công thức $Z_{in}$ của file 01: từ $z_L=0{,}782+j0{,}582$ đi 0,182λ về nguồn ra đúng $1{,}5-j0{,}7$.
 </details>
 
 **Bài 5. Nhánh rẽ trên Smith: Example 11** (slide chung tr. PDF 52–54): dây 50 Ω dài 0,6λ, $Z_L=50+j25$ Ω, điện trở 30 Ω mắc song song cách tải 0,3λ. Tìm $Z_{in}$. Đây là bài dạng file 01b, giờ giải bằng hình.
@@ -140,11 +160,11 @@ $\mathbf{Z_{in}=98{,}7-j68{,}6}$ **Ω**. Slide đọc được ≈ 95 − j70 Ω
 
 ## 8. Tự kiểm theo đề cương
 
-| L.O. | Tôi làm được… | ☐ |
+| L.O. | Tôi làm được… | Xong |
 |---|---|:---:|
-| 4.1 | Chấm z, đọc Γ (độ lớn, góc) và ngược lại; tìm y bằng đối xứng qua tâm | ☐ |
-| 4.2 | Từ $Z_L$ và d tìm $Z(d)$ bằng thang WTG; từ $Z_{in}$ tìm ngược $Z_L$ | ☐ |
-| 4.2 | Đọc VSWR, $d_{max}$, $d_{min}$; đếm bụng, nút trên dây dài L | ☐ |
-| 4.1, 4.2 | Ghép nhánh rẽ trên Smith: z → y, cộng, y → z | ☐ |
+| 4.1 | Chấm z, đọc Γ (độ lớn, góc) và ngược lại; tìm y bằng đối xứng qua tâm | [ ] |
+| 4.2 | Từ $Z_L$ và d tìm $Z(d)$ bằng thang WTG; từ $Z_{in}$ tìm ngược $Z_L$ | [ ] |
+| 4.2 | Đọc VSWR, $d_{max}$, $d_{min}$; đếm bụng, nút trên dây dài L | [ ] |
+| 4.1, 4.2 | Ghép nhánh rẽ trên Smith: z → y, cộng, y → z | [ ] |
 
 **Nguồn:** Slide chung Ch2 (`lectures/common`): tr. PDF 5–9 (vòng r, x), 14 (quay 2βd), 15–17 (thang đo), 24–35 (ứng dụng A–D), 40–41 (Exercise 3), 42–45 (y), 49–51 (Example 8), 52–54 (Example 11), 91 (Exercise 9). Slide thầy Hiếu Ch2: tr. PDF 7, 11–14, 17–23, 27–30. Review HK261 tr. PDF 3. Đề HK243 (`test/HK243_1.jpg`). Đề cương tr. PDF 3–5. Hình tự vẽ; mọi số tính lại bằng Python.
