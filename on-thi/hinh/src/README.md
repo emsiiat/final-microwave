@@ -19,7 +19,9 @@ Chạy từ chính thư mục này (cần numpy, matplotlib), ví dụ: `cd on-t
 | `fig_03a.py` | `s-0-song-ab.png` |
 | `fig_03b.py` | `s-1-cach-tinh.png`, `s-1-ex31.png`, `s-1-fet.png` |
 | `fig_03c.py` | `s-2-gamma-in.png`, `s-2-dich-mat-phang.png`, `s-2-wilkinson-bai-mau.png`, `s-hk241-c2.png`, `s-hk242-c2.png` |
+| `fig_03c_phasor.py` | `s-2-cong-bien-do.png` (bài mẫu (a) bước 5: cộng hai sóng ở P1) |
 | `fig_03d.py` | `s-3-chia-dien-tro.png`, `s-3-wilkinson.png`, `s-3-hybrid.png`, `s-hk243-c2.png`, `s-hk243-c2-duong-di.png`, `s-3-cap-lambda2.png` |
+| `fig_03d_chuT.py` | `s-3-chu-T.png` (Ex3.1 khác T-junction; Pozar Ex 7.1) |
 | `fig_03e.py` | `s-4-abcd.png` |
 
 Chạy từ thư mục này, ví dụ `python check_03c.py`. Trên Windows nên đặt `PYTHONIOENCODING=utf-8` để in được ký hiệu ∠, °.
@@ -44,3 +46,8 @@ Chạy từ thư mục này, ví dụ `python check_03c.py`. Trên Windows nên 
 | `fig_04e.py` | `kd-4-nhieu.png` |
 
 `fig_04d.py` đọc lại một phần của `fig_02c.py` (các hàm `nv`, `cz`, `jb`, `lab`: ghi số có dấu phẩy và đặt nhãn điểm trên giấy Smith), nên hai file phải nằm cùng thư mục.
+
+## Tờ A4 và HK231 Câu 1
+
+- `check_a4.py`: kiểm mọi công thức, trình tự bấm máy và số mẫu trên `on-thi/to-A4.pdf`. Dòng cuối phải là `SO LOI: 0`. Sửa `to-A4.tex` thì sửa và chạy lại file này.
+- `check_hk231_c1.py`: kiểm số của `chua-de/HK231-C1.md` (KCL tại nút, bảo toàn công suất).

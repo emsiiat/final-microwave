@@ -170,7 +170,7 @@ $$\gamma=\alpha+j\beta=\sqrt{(R'+j\omega L')(G'+j\omega C')},\qquad Z_0=\sqrt{\f
 $\Gamma_L=-1/3$. $\;V^+=0{,}5\angle{-126^\circ}$ V, suy ra $V_L=0{,}333\angle{-126^\circ}$ V. $\;P_{tới}=2{,}5$ mW, $P_{px}=0{,}278$ mW, $P_L=2{,}222$ mW.
 </details>
 
-**Bài 3. HK231 Câu 1** (`test/HK231.pdf`, tr. 1). Coi $V_S=1$ V là biên độ đỉnh. Gợi ý: $L_2=0{,}5\lambda$ nên nhìn vào $L_2$ thấy đúng $Z_L$.
+**Bài 3. HK231 Câu 1** (`test/HK231.pdf`, tr. 1). Coi $V_S=1$ V là biên độ đỉnh. Gợi ý: $L_2=0{,}5\lambda$ nên nhìn vào $L_2$ thấy đúng $Z_L$. Lời giải đầy đủ: [chua-de/HK231-C1.md](chua-de/HK231-C1.md).
 
 <details><summary>Đáp số</summary>
 

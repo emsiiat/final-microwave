@@ -88,3 +88,78 @@ IA = (5.0 - Vn[2]) / (2 * Ro)
 print(f" into l2 at Input1 {P_l2*1e3:.4f} mW; into l1 at Input1 {P_l1*1e3:.4f} mW (negative: l1 delivers to Input1)")
 print(f" I_source1 = {pol(I1)} A, I_A (into l1 at Input2) = {pol(IA)} A; U1/I1 = {cfmt(Vn[1]/I1, 3)} ohm")
 print(f" power into l1 at Input2 = {0.5*np.real(Vn[2]*np.conj(IA))*1e3:.4f} mW")
+print()
+
+print("=== T-junction (Pozar 7.2, Ex 7.1): lossless junction of 3 lines, B = 0 ===")
+
+
+def tj_formula(Zs):
+    """S of a junction of lines Zs[i]; port i referenced to its own line Zs[i]."""
+    Y = 1 / np.asarray(Zs, float); YT = Y.sum()
+    n = len(Y); S = np.empty((n, n))
+    for i in range(n):
+        for j in range(n):
+            S[i, j] = (2 * Y[i] - YT) / YT if i == j else 2 * np.sqrt(Y[i] * Y[j]) / YT
+    return S
+
+
+def tj_circuit(Zs):
+    """Same S from the circuit: drive port j (source Vs, internal Zs[j]), others end in Zs[k].
+    All ports meet at one node, so V_node = Vs*Yj / sum(Y)."""
+    Zs = np.asarray(Zs, float); n = len(Zs); S = np.empty((n, n), complex)
+    for j in range(n):
+        Vs = 1.0
+        V = Vs * (1 / Zs[j]) / np.sum(1 / Zs)            # nodal analysis, one node
+        a_j = (Vs / 2) / np.sqrt(Zs[j])                  # incident wave: V+ = Vs/2
+        for i in range(n):
+            if i == j:
+                S[i, j] = ((V - Vs / 2) / np.sqrt(Zs[j])) / a_j   # b_j from V- = V - V+
+            else:
+                S[i, j] = (V / np.sqrt(Zs[i])) / a_j              # matched port: V = V-
+    return S
+
+
+for Zs, tag in (([50, 50, 50], "three 50-ohm lines"), ([50, 100, 100], "equal split 50 -> 100 || 100"),
+                ([50, 150, 75], "Pozar Ex 7.1, 2:1 split")):
+    Sf, Sc = tj_formula(Zs), tj_circuit(Zs)
+    print(f" {tag}: Zs = {Zs}; formula == circuit: {np.allclose(Sf, Sc)}")
+    print(mat(Sc)); print("  reciprocal", is_reciprocal(Sc), " lossless", is_lossless(Sc),
+                          " |S|^2 col 1:", np.round(np.abs(Sc[:, 0]) ** 2, 4))
+
+print(" Ex 7.1: 1/Z1 + 1/Z2 = 1/Z0 with P1:P2 = 1:2 -> Z1 = 3Z0 =", 3 * Z0, ", Z2 = 3Z0/2 =", 1.5 * Z0)
+print(f"  Zin = 150||75 = {150*75/225:.3f};  looking into 150 line: 50||75 = {50*75/125:.3f}, "
+      f"Gamma = {(30-150)/(30+150):.4f};  into 75 line: 50||150 = {50*150/200:.3f}, Gamma = {(37.5-75)/(37.5+75):.4f}")
+V0 = np.sqrt(2 * 50 * 3e-3)
+print(f"  incident 3 mW: V0 = {V0:.4f} V, P150 = {V0**2/(2*150)*1e3:.4f} mW, P75 = {V0**2/(2*75)*1e3:.4f} mW")
+print(f"  quarter-wave to 50 ohm: sqrt(150*50) = {np.sqrt(150*50):.2f}, sqrt(75*50) = {np.sqrt(75*50):.2f}")
+
+print(" Ex 7.1 + quarter-wave transformers, all ports 50 ohm (circuit):")
+TJ21 = [("TL", 1, 2, np.sqrt(150 * 50), np.pi / 2), ("TL", 1, 3, np.sqrt(75 * 50), np.pi / 2)]
+S = smatrix(TJ21, [1, 2, 3]); print(mat(S))
+print("  |S| :", np.round(np.abs(S), 4).tolist(), " lossless", is_lossless(S))
+
+print(" equal-split T + lambda/4 70.7 ohm = Wilkinson without R (circuit, all ports 50):")
+S = smatrix([("TL", 1, 2, np.sqrt(2) * Z0, np.pi / 2), ("TL", 1, 3, np.sqrt(2) * Z0, np.pi / 2)], [1, 2, 3])
+print(mat(S)); print("  lossless", is_lossless(S))
+
+print(" Bai tu lam: three 50-ohm lines, 9 mW incident at P1, P2 P3 matched:")
+S = tj_circuit([50, 50, 50])
+print(f"  back to P1 {9*abs(S[0,0])**2:.4f} mW, P2 {9*abs(S[1,0])**2:.4f} mW, P3 {9*abs(S[2,0])**2:.4f} mW")
+V0 = 2 * np.sqrt(2 * 50 * 9e-3) * (1 / 50) / (3 / 50)   # Vs = 2 V+, node voltage
+print(f"  V+ = {np.sqrt(2*50*9e-3):.4f} V, junction V0 = {V0:.4f} V")
+print(" Bai bien the: three 50-ohm lines + lambda/4 50-ohm line at P2 and P3 (shift planes):")
+S3 = tj_circuit([50, 50, 50]).astype(complex)
+print(mat(shift(S3, [0, np.pi / 2, np.pi / 2])))
+Sc = smatrix([("TL", 1, 2, 50, np.pi / 2), ("TL", 1, 3, 50, np.pi / 2)], [1, 2, 3])
+print("  circuit agrees:", np.allclose(Sc, shift(S3, [0, np.pi / 2, np.pi / 2])))
+print()
+
+print("=== HK242 C1 by superposition (chapter-1 method), Ro = 50 ===")
+Ro = 50.0
+BENT = [("TL", 1, 3, Ro, np.pi), ("Z", 3, 0, Ro), ("TL", 1, 2, Ro, np.pi)]
+V1, V2 = -5.0, 5.0
+r1 = solve(BENT, [1, 2], Ro, Vs=[V1, 0.0], Zt=[2 * Ro, 2 * Ro])
+r2 = solve(BENT, [1, 2], Ro, Vs=[0.0, V2], Zt=[2 * Ro, 2 * Ro])
+print(f" V1 only: U1' = {pol(r1['Vn'][1])} (formula V1/4 = {V1/4}); Zin seen at Input1 = Ro||2Ro = {Ro*2*Ro/(3*Ro):.3f}")
+print(f" V2 only: U2'' = {pol(r2['Vn'][2])} (formula V2/4 = {V2/4}); U1'' = {pol(r2['Vn'][1])} (formula -V2/4 = {-V2/4})")
+print(f" sum U1 = {pol(r1['Vn'][1] + r2['Vn'][1])}")

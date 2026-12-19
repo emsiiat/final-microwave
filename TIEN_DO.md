@@ -1,6 +1,6 @@
 # Tiến độ ôn thi EE3025 · thi 23/12/2026
 
-**Lần tới:** người học đọc chặng 02 theo [mục lục](on-thi/02-smith-stub.md): `02a` → `02b` → `02c` → `02d`, vẽ lại các bài mẫu trên giấy Smith thật, làm phần Tự làm (ưu tiên: Ex2.1, HK243 C1(c), mạng L tr. 70–72 và tr. 102, HK241 C1(b–c), HK243 C1(d)), rồi gửi bài để chữa. Chặng 03 và 04 đã soạn sẵn theo yêu cầu của người học (13/12, 14/12): đọc sau khi chữa xong 02, theo thứ tự 03 rồi 04.
+**Lần tới:** người học đang ở chặng 03 theo [mục lục](on-thi/03-ma-tran-s.md), gửi bài làm để chữa, rồi sang [04](on-thi/04-khuech-dai.md) (Câu 3, 4 điểm). Trong lúc làm bài ch. 3–4, dùng [tờ A4](on-thi/to-A4.pdf) và ghi lại chỗ phải tra mà không có, chỗ chép không vừa. Chốt và chép tay ngày 20/12. Đề thi thử chưa soạn.
 
 ## Checklist theo ngày
 
@@ -9,11 +9,13 @@
 | 10/12 | Tổ chức lại folder · soạn `00`, `01` | [x] |
 | 10–11/12 | Đọc `00`, `01` · tự làm Ex1.4 (a–e) | [x] |
 | 11–12/12 | Question 2 (a–e) · HK243 C1(a–b) · HK231 C1 · bài biến thể | [x] (người học tự báo làm được) |
-| 13–15/12 | `02a`–`02d` (đã soạn 12/12): Ex2.1 · HK243 C1(c) · mạng L · HK241 C1(b–c) · HK243 C1(d) · λ/4 · stub đôi (mức B) | [ ] |
-| 16–17/12 | `03a`–`03e` (đã soạn 13/12, mục lục `03-ma-tran-s`): Ex3.1 · Wilkinson Câu 1 · HK241 C2 · HK242 C2 · HK243 C2 · HK231 C2 · HK242 C1 (cáp λ/2) · Z/Y/ABCD (mức B) | [ ] |
+| 13–15/12 | `02a`–`02d` (đã soạn 12/12): Ex2.1 · HK243 C1(c) · mạng L · HK241 C1(b–c) · HK243 C1(d) · λ/4 · stub đôi (mức B) | [x] (người học tự báo học xong, 17/12) |
+| 16–17/12 | `03a`–`03e` (đã soạn 13/12, mục lục `03-ma-tran-s`): Ex3.1 · Wilkinson Câu 1 · HK241 C2 · HK242 C2 · HK243 C2 · HK231 C2 · Z/Y/ABCD (mức B) | [ ] |
 | 18–20/12 | `04a`–`04e` (đã soạn 14/12, mục lục `04-khuech-dai`): Question 5 · Question 3 · HK241 C3 · HK242 C3 (kèm HK221) · HK231 C3 · HK243 C3 · Pozar 12.1–12.4 · NF, Friis | [ ] |
-| 21/12 | Đề thi thử 90 phút (chỉ dùng tờ A4 + Smith) | [ ] |
-| 22/12 | Chữa đề thử · hoàn thiện tờ A4 · nghỉ sớm | [ ] |
+| 17/12 | Tờ A4 bản 1: [to-A4.pdf](on-thi/to-A4.pdf) · lời giải [HK231 C1](on-thi/chua-de/HK231-C1.md) | [x] |
+| 20/12 | Chốt tờ A4, chép tay 2 mặt | [ ] |
+| 21/12 | Đề thi thử 90 phút (chỉ dùng tờ A4 chép tay + Smith) | [ ] |
+| 22/12 | Chữa đề thử · bổ sung vào chỗ trống trên tờ A4 · nghỉ sớm | [ ] |
 
 ## 7 bài review HK261
 
@@ -21,7 +23,7 @@
 |---|---:|---|---|
 | Ex1.4 | 2 | 01 | Xong (người học tự làm lại) |
 | Question 2 | 5 | 01 | Xong · (e) đã giảng chi tiết trong chat |
-| Ex2.1 | 3 | 02 | Đã soạn (`02a` Bài 1), chờ người học làm |
+| Ex2.1 | 3 | 02 | Xong (người học tự báo học xong chặng 02) |
 | Ex3.1 | 4 | 03 | Đã soạn (`03b` bài mẫu; `03e` làm lại bằng ABCD), chờ người học làm |
 | S Matrix – Câu 1 (Wilkinson) | 8 | 03 | Đã soạn (`03c` bài mẫu), chờ người học làm |
 | Question 5 | 6 | 04 | Đã soạn (`04b` bài mẫu (a), `04a` bài mẫu (b, c), `04c` Bài 8 làm thêm SCM), chờ người học làm |
@@ -43,3 +45,12 @@
 - **14/12/2026 (chặng 04):** Người học (còn ở chặng 02) yêu cầu soạn trước chặng 04. Đọc slide chung Ch4 và slide thầy Hiếu Ch4. Soạn [04a](on-thi/04a-do-loi.md)–[04e](on-thi/04e-nhieu.md), mục lục [04-khuech-dai](on-thi/04-khuech-dai.md), lời giải [HK241 C3](on-thi/chua-de/HK241-C3.md), [HK242 C3](on-thi/chua-de/HK242-C3.md) (kèm HK221), [HK231 C3](on-thi/chua-de/HK231-C3.md), [HK243 C3](on-thi/chua-de/HK243-C3.md); 11 hình `kd-*.png`. Mọi số đã kiểm bằng `check_04a`–`check_04e` (khớp Pozar Ex 12.1, 12.2, 12.3, 12.5 và đáp án chính thức HK211). Thêm Pozar Problems 12.1–12.4 (slide chung tr. 39 giao) vào phần tự làm.
 - **14/12/2026 (ghi chú đề, chặng 04):** HK241, HK242, HK221 dùng **cùng một bảng .s2p**, chỉ đổi nhãn tần số (HK211 gần giống): phải khoanh đúng hàng. HK231: "nối trực tiếp" mâu thuẫn với ý (b), hiểu nguồn 25 Ω, tải $25+j25$ Ω là đầu cuối thật; bảng S trùng Pozar Ex 12.3; ngõ vào chỉ giải được kiểu "dây rồi stub", ngõ ra chỉ kiểu "stub rồi dây". HK243: $S_{12}=0$ nên K không dùng được, đơn hướng là chính xác. Bẫy ổn định: HK191 (K = 0,24, chọn $\Gamma_L=\Gamma_{out}^*$ làm $\vert\Gamma_{in}\vert=1{,}29$) và BFP640F của Pozar 12.2 (K = 0,05).
 - **14/12/2026 (lỗi slide, chặng 04):** Slide chung tr. 21 in sai G, $G_A$, $G_T$ của Example 1: in 6,53; 27,52; 12,36, đúng là 13,09; 19,84; 12,60 (khớp Pozar). Tr. 38: tụ 1,32 pF do làm tròn $\vert\Gamma\vert$ còn 0,87, và "$\Gamma_{in}=4{,}43-j26{,}97$" thực ra là $Z_{in}$. Tr. 50: N = 0,0986 do làm tròn (đủ: 0,102). Chi tiết ở `04-khuech-dai`.
+- **17/12/2026:** Người học báo học xong chặng 02, đang học 03. Viết lời giải đầy đủ [HK231 C1](on-thi/chua-de/HK231-C1.md) (kiểm bằng `check_hk231_c1.py`: KCL tại nút và bảo toàn công suất đều khớp). Soạn [tờ A4](on-thi/to-A4.pdf) bản 1: 2 mặt, 22 mục, dòng 5 mm, có vạch cm ở mép để chép đúng chỗ; mỗi cột còn khoảng 2 dòng trống. Mọi công thức và số mẫu kiểm bằng `check_a4.py`, 0 lỗi.
+- **17/12/2026 (ghi chú A4):** Người học dùng fx-580VN X, phím theo hướng dẫn của Casio; chưa thử cất số phức vào biến trên máy thật. Quy định như kỳ trước: 1 tờ A4 2 mặt viết tay; HK243 cấm ghi chú lên giấy Smith. Bỏ khỏi tờ: vòng nhiễu, hệ số U (không đủ chỗ). Nếu chép không vừa, bỏ theo thứ tự: mục 6, 16, stub đôi ở mục 10, bảng số mục 22.
+- **18/12/2026 (trọng tâm):** Người học gửi ảnh bảng dặn ôn của lớp khác: ① đường truyền (Γ, Zin, V, P, balance/unbalance) + Smith; ② Wilkinson, T-junction → [S]; ③ khuếch đại từ datasheet (S), phối hợp vào/ra bằng dây hoặc LC. Khớp review thầy Hiếu. "Balance/unbalance" là balun cáp λ/2 (HK211 C1, HK221 C1, HK242 C1). Lỗ hổng: chia chữ T không tổn hao (Pozar 7.2) mới chỉ nhắc 1 dòng trong `03d`. Đã đưa danh sách đọc theo ưu tiên. Hạ ưu tiên: stub đôi, Z/Y/ABCD, vòng ổn định, vòng nhiễu, Friis, MMIC.
+- **18/12/2026 (sau):** T-junction khác Ex3.1 (Ex3.1 là bộ suy hao 2 cửa bằng điện trở; T-junction là ngã ba 3 dây không tổn hao). Thêm `03d` mục 1f, bài mẫu 4b (Pozar Ex 7.1), Bài 6–7, hình `s-3-chu-T.png`; số kiểm trong `check_03d.py` (công thức khớp giải mạch, khớp Pozar −0,667/−0,333). Người học đọc `03c` thấy khó hiểu: thêm mục "Khởi động" đầu phần 1 (Wilkinson, tải 150 Ω, Γ thực, theo dấu từng lượt sóng; kiểm trong `check_03c.py`). Chờ người học chỉ chỗ cụ thể còn vướng.
+- **18/12/2026 (03c):** Người học hỏi: bài mẫu có tính a1 không, có đúng cách của giảng viên không. Đã đối chiếu: mọi bước dùng công thức slide (chung Ch3 tr. 19–21; thầy Hiếu tr. 20, 31, 39–40); chưa có đáp án chính thức của câu Wilkinson. Viết lại bài mẫu (a) trong `03c`: bức tranh trước khi tính, 9 bước kèm "hiểu là", lưu ý số 0,0588 vừa là $\vert\Gamma\vert^2$ vừa là Re Γ (đúng với mọi tải 50 + jX), mẫu trình bày khi thi. Người học chưa đọc ý (b). Sau đó người học hỏi bước 5 (cộng biên độ) và điện trở 100 Ω ở đâu ra: thêm bảng hai đường về P1 bằng số phức, hình `s-2-cong-bien-do.png`, ghi chú nguồn gốc R = 2Z0. Sửa lỗi bước 7 (cộng nhầm công suất ra 0,0588 mW, không phải 0,118 mW).
+- **18/12/2026 (03c, sau):** Người học thấy điện trở 100 Ω (đề không hỏi) làm rối, yêu cầu "đề hỏi gì thì trả lời đó". Bỏ khỏi `03c`: bước tính R, tải nhận 0,941 mW, ghi chú 0,0588 hai lần, dòng R ở mục Khởi động, R trong Bài 7 và câu hỏi hiểu 1. Bài mẫu (a) còn 6 bước. Hình `s-2-wilkinson-bai-mau.png` vẽ Wilkinson thành hộp [S] (đề chỉ cho S). Người học xác nhận: bảng bước là để hiểu, đi thi chỉ ghi khung "Trình bày khi thi".
+- **18/12/2026 (03d):** Người học thấy `03d` quá dài. Viết lại gọn theo 5 dạng đề (chia điện trở, Wilkinson, T-junction, hai cáp λ/2, hybrid): 23 KB còn khoảng 13 KB. Bỏ bài mẫu chia hình Y, chi tiết chẵn/lẻ, công suất trên điện trở, biến áp λ/4 của T-junction, Bài 4–5 cũ. Bài mẫu duy nhất: T-junction 1 : 2. Tự làm còn 4 bài.
+- **18/12/2026 (03c, HK241-C2):** Người học thấy `03c` và lời giải HK241 C2 lan man, không theo cách giải của giảng viên. Viết lại cả hai theo công thức slide ($S_{ii}=\frac{Z_{in}-Z_0}{Z_{in}+Z_0}$, $S_{21}=V_2/V_1$, $\Gamma_{in}$ của slide chung tr. 17, $[S']=[A][S][A]$ của thầy Hiếu tr. 39–40) và kiểu đáp án chính thức HK211 (ngắn: công thức, kết quả). `03c` bỏ mục Khởi động, đồ thị dòng tín hiệu, bảng cộng biên độ, công suất mất trong mạng; còn 5 bài tự làm. → Người học nhầm: ý là 03d, không phải 03c. Đã khôi phục `03c` (bản git + các sửa trong ngày: mục Khởi động, ý (a) không có điện trở, bảng hai đường về P1). Giữ bản viết lại của HK241-C2. Viết lại `03d` kiểu đáp án chính thức: 5 mạch, mỗi mạch [S] + thông số + câu trả lời ngắn; khoảng 7 KB.
+- **18/12/2026 (HK242 C1):** Người học chỉ ra lỗi: HK242 C1 là Câu 1 (đường truyền) nhưng bị xếp và giải theo chương 3 (ABCD). Bỏ khỏi `03d` và mục lục `03`. Giải lại `chua-de/HK242-C1.md` bằng kiến thức chương 1: dây λ/2 lặp trở kháng, đổi dấu điện áp, xếp chồng hai nguồn, chia áp (kiểm trong `check_03d.py`). File `01` giữ nguyên (đã có HK242 C1 trong bảng đề).

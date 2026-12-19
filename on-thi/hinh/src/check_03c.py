@@ -148,3 +148,47 @@ print(f" HK242 C2: |V2| = |V3| = {V2:.4f} V; P per load = {P*1e3:.4f} mW = {10*n
 print(f" HK243 C2: mismatch factor 1-|G4|^2 = {1-(1/3)**2:.4f} -> {10*np.log10(8/9):.2f} dB; total {10*np.log10(0.5*8/9):.2f} dB")
 print(f"   alt reading P_Z4 = Pav/2 = {2.5/2:.3f} mW = {10*np.log10(1.25):.2f} dBm")
 print(f" HK241 C2(c): S' reciprocal {is_reciprocal(Sp)}, |S'| equals |S| {np.allclose(abs(Sp), abs(shift(Sp, [-np.pi/2, 0, -np.pi/2])))}")
+print()
+
+print("=== 03c Khoi dong: Wilkinson 50, 2 mW incident at P1, P2 = 150 ohm, P3 = 50 ohm ===")
+Vp = np.sqrt(2 * Z0 * 2e-3)                       # incident V+ for 2 mW
+r = solve(WILK(Z0), [1, 2, 3], Z0, Vs=[2 * Vp, 0, 0], Zt=[Z0, 150.0, Z0])
+V = r["V"]
+G2 = gamma(150.0)
+print(f" Gamma2 = {G2:.4f}")
+print(f" circuit: Gamma_in = {pol((V[0] - Vp) / Vp)}")
+print(f" formula: S12*S21*G2/(1 - S22*G2) = {pol(SW[0,1]*SW[1,0]*G2/(1 - SW[1,1]*G2))}")
+P2 = 0.5 * abs(V[1]) ** 2 / 150; P3 = 0.5 * abs(V[2]) ** 2 / Z0
+PR = 0.5 * abs(V[1] - V[2]) ** 2 / (2 * Z0)
+Pback = 0.5 * abs(V[0] - Vp) ** 2 / Z0
+print(f" P back to P1 = {Pback*1e3:.4f} mW, P2 load = {P2*1e3:.4f} mW, P3 load = {P3*1e3:.4f} mW, R = {PR*1e3:.4f} mW,"
+      f" sum = {(Pback+P2+P3+PR)*1e3:.4f} mW")
+a1 = 1.0; b2 = SW[1, 0] * a1; a2 = G2 * b2; b1 = SW[0, 1] * a2
+print(f" wave tracing (a1 = 1): b2 = {pol(b2)}, a2 = {pol(a2)}, b1 = {pol(b1)}; power of a2 = {2*abs(a2)**2:.4f} mW")
+print()
+
+print("=== 03c bai mau (a), trinh bay lai: |G|^2 vs Re G, R power by subtraction ===")
+for X in (25, 10, 80):
+    G = gamma(50 + 1j * X)
+    print(f" ZL = 50+j{X}: |G|^2 = {abs(G)**2:.5f}, Re G = {G.real:.5f}")
+G2 = gamma(50 + 25j); G3 = gamma(50 - 25j)
+print(" 1/17 =", 1 / 17)
+Gin = -(G2 + G3) / 2
+P_back = abs(Gin) ** 2 * 2.0
+P_refl_each = abs(G2) ** 2 * 1.0
+print(f" Gin = {pol(Gin)}; P back = {P_back*1e3:.3f} uW; reflected per load = {P_refl_each:.5f} mW;"
+      f" R by subtraction = {2*P_refl_each - P_back:.5f} mW")
+a1 = 2.0  # |a1|^2/2 = 2 mW
+b2 = SW[1, 0] * a1; b3 = SW[2, 0] * a1
+print(f" R by 1/4|a2-a3|^2 = {0.25*abs(G2*b2 - G3*b3)**2:.5f} mW; adding powers (wrong) would give {2*P_refl_each:.4f} mW back")
+print()
+
+print("=== 03c bai mau (a): two return paths to P1 as phasors (a1 = 1) ===")
+S21 = SW[1, 0]; S12 = SW[0, 1]
+G2 = gamma(50 + 25j); G3 = gamma(50 - 25j)
+b2 = S21; a2 = G2 * b2; p2 = S12 * a2
+b3 = S21; a3 = G3 * b3; p3 = S12 * a3
+print(f" path P2: b2 = {pol(b2)}, a2 = G2*b2 = {pol(a2)}, to P1 = S12*a2 = {pol(p2)} = {cfmt(p2)}")
+print(f" path P3: b3 = {pol(b3)}, a3 = G3*b3 = {pol(a3)}, to P1 = S12*a3 = {pol(p3)} = {cfmt(p3)}")
+print(f" sum = {cfmt(p2 + p3)}")
+print(f" each path alone -> {abs(p2)**2*2:.5f} mW; wrong power sum = {2*abs(p2)**2*2:.5f} mW; right = {abs(p2+p3)**2*2*1e3:.3f} uW")

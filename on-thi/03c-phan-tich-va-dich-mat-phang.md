@@ -14,12 +14,51 @@
 
 ## 1. Hiểu bằng hình
 
+### Khởi động: theo dấu một sóng bằng số dễ
+
+Đọc mục này trước. Cả file chỉ lặp lại đúng cách làm này với số phức.
+
+**Bốn chữ cần đọc được** (03a):
+
+| Ký hiệu | Đọc là |
+|---|---|
+| $a_k$ | sóng đi **vào** mạng ở cổng k |
+| $b_k$ | sóng đi **ra** khỏi mạng ở cổng k |
+| cột j của S | sóng vào cổng j đi ra những đâu, mỗi nơi nhân bao nhiêu |
+| $\Gamma_k$ | tải ở cổng k dội lại bao nhiêu phần sóng nó nhận |
+
+Công suất của một sóng tỉ lệ với bình phương biên độ: biên độ nhân 0,5 thì công suất nhân 0,25.
+
+**Ví dụ.** Wilkinson của review, $[S]=\frac{-j}{\sqrt2}\begin{bmatrix}0&1&1\\1&0&0\\1&0&0\end{bmatrix}$ (mỗi số khác 0 là $0{,}707\angle{-90^\circ}$). Sóng tới P1 là 2 mW. P3 gắn 50 Ω (phối hợp). P2 gắn **150 Ω**, nên $\Gamma_2=\frac{150-50}{150+50}=0{,}5$ (số thực cho dễ).
+
+| # | Sóng đi đâu | Biên độ (lấy $a_1=1$) | Công suất |
+|---|---|---|---|
+| 1 | Vào P1 | $a_1=1$ | 2 mW |
+| 2 | Lượt 1: đọc **cột 1** của S = $(0;\ 0{,}707\angle{-90^\circ};\ 0{,}707\angle{-90^\circ})$ | $b_1=0$; $b_2=b_3=0{,}707\angle{-90^\circ}$ | mỗi ngõ $2\cdot0{,}707^2=$ 1 mW |
+| 3 | Tới tải P3 (Γ = 0) | không dội | P3 nhận trọn **1 mW** |
+| 4 | Tới tải P2 (Γ = 0,5) | dội $a_2=0{,}5\cdot b_2=0{,}354\angle{-90^\circ}$ | dội về $1\cdot0{,}5^2=0{,}25$ mW; tải P2 nhận **0,75 mW** |
+| 5 | Lượt 2: $a_2$ vào lại mạng ở P2, đọc **cột 2** = $(0{,}707\angle{-90^\circ};\ 0;\ 0)$ | $b_1=0{,}707\angle{-90^\circ}\cdot0{,}354\angle{-90^\circ}=0{,}25\angle180^\circ$; không có gì ra P2, P3 | về nguồn $2\cdot0{,}25^2=$ **0,125 mW** |
+| 6 | Không còn sóng nào tới tải chưa phối hợp | dừng | |
+
+- Hệ số phản xạ nhìn vào P1: $\Gamma_{in}=\frac{b_1}{a_1}=0{,}25\angle180^\circ=-0{,}25$. Nó **khác** $S_{11}=0$, vì có tải P2 dội sóng về.
+- Công thức ở mục 2 cho cùng số: $\Gamma_1=S_{11}+\frac{S_{12}S_{21}\Gamma_2}{1-S_{22}\Gamma_2}=0+\frac{(0{,}707\angle{-90^\circ})^2\cdot0{,}5}{1-0}=-0{,}25$.
+
+**Ba quy tắc rút ra:**
+1. Sóng vào cổng j: đọc cột j của S để biết nó ra đâu.
+2. Tải chỉ làm một việc: dội lại Γ lần sóng nó nhận.
+3. Sóng dội lại vào mạng ở cổng nào thì đọc cột của cổng đó. Lặp tới khi không còn sóng tới tải chưa phối hợp.
+
+Bài mẫu ở mục 4 làm y như vậy, chỉ khác là hai tải phức, nên Γ có pha.
+
+**Dịch mặt phẳng bằng lời thường:** nối thêm một đoạn dây cùng $Z_0$ chỉ làm **đường đi dài hơn**. Sóng không bị dội, không yếu đi, chỉ tới trễ hơn, tức là pha quay. Mỗi lần đi qua dây λ/4, pha quay −90°. Sóng phản xạ ở cổng có dây thì đi qua dây đó **hai lần** (vào rồi ra), nên quay gấp đôi.
+
 ### 1a. Tải không phối hợp
 
 ![Gamma_in khi cổng 2 gắn tải bất kỳ, đồ thị dòng tín hiệu](hinh/s-2-gamma-in.png)
 
 - Tải $Z_L\ne Z_0$ dội lại một phần sóng nó nhận: $a_2=\Gamma_Lb_2$. Đây là luật của **mọi** cổng gắn tải.
 - Sóng $a_2$ đi ngược qua mạng ($S_{12}$) về cổng 1 và cộng vào phần phản xạ trực tiếp $S_{11}a_1$. Một phần lại dội ở cổng 2 ($S_{22}$), dội ở tải, rồi mới về. Cộng hết các đường (hình c) được $\Gamma_{in}$.
+- Hình (b) là "đồ thị dòng tín hiệu": mỗi chấm là một sóng, mỗi mũi tên ghi số nhân khi sóng đi theo đường đó. Nó chỉ vẽ lại bảng khởi động ở trên. Đề không bắt vẽ, đọc để hiểu công thức $\Gamma_{in}$ từ đâu ra.
 - Cách làm chung, không cần nhớ công thức: viết $b=Sa$; mỗi cổng có tải thêm một phương trình $a_k=\Gamma_kb_k$; giải hệ.
 - Với mạng có nhiều số 0 trong S (Wilkinson, hybrid), đi theo **từng lượt sóng** là nhanh nhất: sóng ra, dội ở tải, đi qua mạng lần nữa, xem nó tới đâu.
 
@@ -84,19 +123,42 @@ $$[S]=\frac{-j}{\sqrt2}\begin{bmatrix}0&1&1\\1&0&0\\1&0&0\end{bmatrix}$$
 
 **(a)**
 
-| # | Làm gì | Kết quả | Vì sao |
-|---|---|---|---|
-| 1 | Γ hai tải | $\Gamma_2=\frac{j25}{100+j25}=0{,}0588+j0{,}2353=0{,}2425\angle76{,}0^\circ$; $\;\Gamma_3=\Gamma_2^*=0{,}2425\angle{-76{,}0^\circ}$ | Hai tải liên hợp nên hai Γ liên hợp |
-| 2 | Sóng tới P1 | $\frac12\vert a_1\vert^2=2$ mW; lấy pha $a_1$ bằng 0 | Nguồn phối hợp: đề cho thẳng công suất sóng tới |
-| 3 | Lượt 1 (cột 1 của S) | $b_2=b_3=\frac{-j}{\sqrt2}a_1$: mỗi tải nhận sóng **1 mW** | $\vert S_{21}\vert^2=\vert S_{31}\vert^2=\frac12$ |
-| 4 | Tải dội | $a_2=\Gamma_2b_2$, $a_3=\Gamma_3b_3$: mỗi sóng $1\cdot0{,}2425^2=0{,}0588$ mW | Luật tải |
-| 5 | Lượt 2: $a_2$, $a_3$ đi qua S | $b_1=\frac{-j}{\sqrt2}(a_2+a_3)=-\frac{\Gamma_2+\Gamma_3}{2}a_1$; $\;b_2$, $b_3$ không nhận thêm gì | $S_{22}=S_{33}=S_{23}=0$: sóng dội về chỉ ra được P1. P1 phối hợp nên dừng |
-| 6 | Số | $\Gamma_2+\Gamma_3=2\cdot0{,}0588$ ⇒ $\Gamma_{in}=b_1/a_1=-0{,}0588=0{,}0588\angle180^\circ$ | Phần ảo của hai Γ triệt nhau |
-| 7 | Công suất về P1 | $2\cdot0{,}0588^2=$ **6,92 µW** (−21,6 dBm; RL = 24,6 dB) | $\vert\Gamma_{in}\vert^2\cdot P_{\text{tới}}$ |
-| 8 | Phần còn lại | Mỗi tải nhận $1\cdot(1-0{,}0588)=0{,}941$ mW. Điện trở nhận $\frac14\vert a_2-a_3\vert^2=0{,}111$ mW | Hai sóng dội: phần giống nhau về P1, phần khác nhau nóng ở R (giải thích ở 03d) |
-| 9 | Kiểm | 0,0069 + 0,941 + 0,941 + 0,111 = 2,000 mW | Bảo toàn công suất |
+**Bức tranh trước khi tính** (hình a):
+- Nguồn đưa 2 mW vào P1. Wilkinson chia đều nên mỗi ngõ ra nhận 1 mW.
+- Hai tải không phải 50 Ω nên mỗi tải dội lại một ít. Sóng dội đi ngược vào Wilkinson.
+- Đọc cột 2 và cột 3 của S: sóng vào P2 hay P3 **chỉ ra được P1** ($S_{22}=S_{33}=S_{23}=S_{32}=0$). Không có sóng nào quay lại tải lần nữa, nên chỉ cần **2 lượt**.
+- Hai sóng dội gặp nhau ở P1 và cộng lại thành sóng phản xạ về nguồn.
 
-Kiểm thêm: giải mạch Wilkinson thật (hai dây λ/4 70,7 Ω, điện trở 100 Ω) với hai tải trên cho đúng các số này.
+**Các bước**
+
+| # | Làm gì | Tính | Hiểu là |
+|---|---|---|---|
+| 1 | Γ của hai tải | $\Gamma_2=\frac{(50+j25)-50}{(50+j25)+50}=\frac{j25}{100+j25}=0{,}0588+j0{,}2353=0{,}2425\angle76{,}0^\circ$ <br> $\Gamma_3=\Gamma_2^*=0{,}2425\angle{-76{,}0^\circ}$ | Một tải cảm, một tải dung, liên hợp nhau. Hai Γ cùng độ lớn, pha ngược dấu |
+| 2 | Lượt 1: chia công suất | Tới P2: $\vert S_{21}\vert^2\cdot2=\frac12\cdot2=$ **1 mW**. Tới P3: cũng 1 mW | Nguồn phối hợp nên công suất tới bằng $P_{max}$ = 2 mW (slide chung Ch3 tr. PDF 19) |
+| 3 | Lượt 2: sóng dội đi đâu | Cột 2 của S là $(-j/\sqrt2;\ 0;\ 0)$, cột 3 cũng vậy: cả hai sóng dội chỉ ra P1 | Không quay lại tải nào nữa, nên dừng ở lượt này |
+| 4 | Cộng hai sóng ở P1. Phải cộng **biên độ** (số phức), không cộng công suất | Đường qua P2: $S_{12}\,\Gamma_2\,S_{21}$. Đường qua P3: $S_{13}\,\Gamma_3\,S_{31}$. <br> $\Gamma_{in}=\frac{b_1}{a_1}=S_{12}\Gamma_2S_{21}+S_{13}\Gamma_3S_{31}=\left(\frac{-j}{\sqrt2}\right)^2(\Gamma_2+\Gamma_3)=-\frac{\Gamma_2+\Gamma_3}{2}$ | Mỗi đường: đi qua Wilkinson, dội ở tải, đi qua Wilkinson lần nữa. Hai lần −90° cho dấu trừ |
+| 5 | Thay số | $\Gamma_2+\Gamma_3=2\cdot0{,}0588$ (phần ảo $\pm j0{,}2353$ triệt nhau) ⇒ $\Gamma_{in}=$ **−0,0588** | Chỉ phần thực, tức phần giống nhau của hai Γ, về được P1 |
+| 6 | Công suất về P1 | $\vert\Gamma_{in}\vert^2\cdot2=0{,}0588^2\cdot2=$ **6,92 µW** | Công suất phản xạ = $\vert\Gamma_{in}\vert^2\times$ công suất tới |
+
+**Bước 4 chi tiết: vì sao phải cộng biên độ.** Lấy $a_1=1$ cho gọn. Mỗi thừa số $-j/\sqrt2$ là $0{,}707\angle{-90^\circ}$. Nhân số phức: nhân độ lớn, cộng góc.
+
+| Đường | Ra tải (nhân $S_{21}$ hoặc $S_{31}$) | Tải dội (nhân Γ) | Về P1 (nhân $S_{12}$ hoặc $S_{13}$) | Dạng đại số |
+|---|---|---|---|---|
+| qua P2 | $0{,}707\angle{-90^\circ}$ | $\times0{,}2425\angle76^\circ=0{,}1715\angle{-14^\circ}$ | $\times0{,}707\angle{-90^\circ}=0{,}1213\angle{-104^\circ}$ | $-0{,}0294-j0{,}1176$ |
+| qua P3 | $0{,}707\angle{-90^\circ}$ | $\times0{,}2425\angle{-76^\circ}=0{,}1715\angle{-166^\circ}$ | $\times0{,}707\angle{-90^\circ}=0{,}1213\angle{+104^\circ}$ | $-0{,}0294+j0{,}1176$ |
+| **Tổng ở P1** | | | | $-0{,}0588+j0=\Gamma_{in}$ |
+
+![Hai sóng về P1 cộng như hai mũi tên](hinh/s-2-cong-bien-do.png)
+
+- Hai sóng có **cùng độ lớn** 0,1213 nhưng chỉ hai hướng khác nhau (−104° và +104°). Đặt nối đuôi như hai mũi tên: phần dọc (ảo) triệt nhau, phần ngang (thực) cộng lại.
+- Hai sóng cùng có mặt tại **một** cổng (P1) nên chúng chồng lên nhau, phải cộng biên độ phức. Chỉ khi các sóng đi ra **các cổng khác nhau** (như bước 2: 1 mW ra P2, 1 mW ra P3) mới được cộng công suất.
+- Trên máy tính: bấm thẳng $(\Gamma_2+\Gamma_3)$ ở dạng đại số $a+jb$, không cần đi qua từng mũi tên. Bảng trên chỉ để thấy chuyện gì xảy ra.
+
+**Trình bày khi thi** (ghi công thức trước rồi mới thay số):
+1. $\Gamma_2=\frac{Z_{L2}-Z_0}{Z_{L2}+Z_0}=0{,}2425\angle76^\circ$; $\;\Gamma_3=\Gamma_2^*=0{,}2425\angle{-76^\circ}$.
+2. Nguồn phối hợp: $P_{\text{tới}}=2$ mW.
+3. Vì $S_{22}=S_{33}=S_{23}=0$: $\;\Gamma_{in}=S_{12}\Gamma_2S_{21}+S_{13}\Gamma_3S_{31}=-\frac{\Gamma_2+\Gamma_3}{2}=-0{,}0588$.
+4. $P_{\text{px}}=\vert\Gamma_{in}\vert^2P_{\text{tới}}=6{,}92$ µW.
 
 **(b)** Dây λ/2 ở P1: $\theta_1=180^\circ$, $\theta_2=\theta_3=0$.
 
@@ -121,7 +183,7 @@ $$[S']=\frac{+j}{\sqrt2}\begin{bmatrix}0&1&1\\1&0&0\\1&0&0\end{bmatrix}=-[S]$$
 
 <details><summary>Đáp án</summary>
 
-1. $S_{32}=0$: P2 và P3 cách ly. Phần sóng dội "khác nhau" giữa P2 và P3 bị điện trở hấp thụ, phần "giống nhau" về P1 (03d).
+1. $S_{32}=0$: P2 và P3 cách ly.
 2. $\Gamma_3=\Gamma_2^*$, nên $\Gamma_2+\Gamma_3=2\,\mathrm{Re}\,\Gamma_2$ là số thực. Thừa số $(-j)^2=-1$ cho dấu âm.
 3. Sóng phản xạ đi qua dây hai lần: $(-j)^2=-1$. Sóng truyền sang cổng 2 chỉ qua dây ở cổng 1 một lần: $-j$.
 4. Được. Khi đo bằng VNA, máy đo ở đầu cáp; muốn có S của linh kiện thì dời mặt phẳng vào trong để bỏ đoạn cáp (de-embedding). Khi đó θ âm, pha được cộng thêm.
@@ -157,7 +219,7 @@ Cổng 2 và cổng 3 gắn hai tải $Z_L$ giống nhau. In ở cổng 1, Out �
 
 **Bài 6** (slide chung tr. PDF 27, Exercise 4(d)): mạng 4 cửa ở Bài 2 của 03a. Ngắn mạch tại mặt phẳng tham chiếu của cổng 3, các cổng khác phối hợp. Hệ số phản xạ ở cổng 1?
 
-**Bài 7. Biến thể của bài mẫu:** cùng Wilkinson 50 Ω, sóng tới P1 là 2 mW, nhưng P2 **ngắn mạch**, P3 gắn 50 Ω. Công suất về P1, ra P3, vào điện trở là bao nhiêu?
+**Bài 7. Biến thể của bài mẫu:** cùng Wilkinson 50 Ω, sóng tới P1 là 2 mW, nhưng P2 **ngắn mạch**, P3 gắn 50 Ω. Công suất về P1 và ra P3 là bao nhiêu?
 
 <details><summary>Đáp số</summary>
 
@@ -167,7 +229,7 @@ Cổng 2 và cổng 3 gắn hai tải $Z_L$ giống nhau. In ở cổng 1, Out �
 - Bài 4: $\Gamma=S_{11}-\frac{S_{12}S_{21}}{1+S_{22}}=0{,}15-\frac{0{,}7225}{1{,}2}=-0{,}452$ ⇒ RL = **6,90 dB**. Khớp slide.
 - Bài 5: ngắn mạch: $a_3=-b_3$. $b_3=0{,}5a_1$ ⇒ $a_3=-0{,}5a_1$. (a) $b_1=0{,}5a_3$ ⇒ $\Gamma_1=$ **−0,25**. (b) $b_2=0{,}5a_1+0{,}2a_3=$ **0,4**$\,a_1$.
 - Bài 6: $\Gamma_1=S_{11}-\frac{S_{13}S_{31}}{1+S_{33}}=j0{,}178-(0{,}4\angle45^\circ)^2=j0{,}178-j0{,}16=$ **0,018∠90°**.
-- Bài 7: $\Gamma_2=-1$, $\Gamma_3=0$. $b_1=S_{12}\Gamma_2S_{21}a_1=\frac12a_1$: về P1 **0,5 mW**. P3 vẫn nhận **1 mW** (không bị ảnh hưởng). Điện trở nhận $\frac14\vert a_2\vert^2$ = **0,5 mW**. Tổng 2 mW. Ngắn mạch một ngõ ra không làm hỏng ngõ kia: đó là ích lợi của cách ly.
+- Bài 7: $\Gamma_2=-1$, $\Gamma_3=0$. $b_1=S_{12}\Gamma_2S_{21}a_1=\frac12a_1$: về P1 **0,5 mW**. P3 vẫn nhận **1 mW** (không bị ảnh hưởng). Ngắn mạch một ngõ ra không làm hỏng ngõ kia: đó là ích lợi của cách ly.
 </details>
 
 ## 7. Lỗi hay gặp
@@ -187,4 +249,4 @@ Cổng 2 và cổng 3 gắn hai tải $Z_L$ giống nhau. In ở cổng 1, Out �
 | 6.3 | Tính S mới khi thêm dây λ/4, λ/2 hoặc dài bất kỳ ở một hay nhiều cổng | [ ] |
 | 6.2 | Giải thích vì sao dịch mặt phẳng không đổi tính phối hợp và cách ly | [ ] |
 
-**Nguồn:** Slide chung Ch3 (`lectures/common`): tr. PDF 17 (Example 4(c)), 18–19 (công suất), 20 (dịch mặt phẳng), 21–22 (S tổng quát), 26–27 (Exercise 3, 4). Slide thầy Hiếu Ch3: tr. PDF 31 (công suất), 39–40 (dịch mặt phẳng). Pozar: dịch mặt phẳng tr. PDF 204–205, đồ thị dòng tín hiệu mục 4.5 tr. PDF 214–219, Wilkinson tr. PDF 348–352. Review tr. 8. Đề HK241 tr. 1, HK242 (`test/HK242_2.jpg`), HK243 (`test/HK243_1.jpg`, `HK243_2.jpg`). Mọi số tính lại bằng Python: `hinh/src/check_03c.py`.
+**Nguồn:** Slide chung Ch3 (`lectures/common`): tr. PDF 17 (Example 4(c)), 18–19 (công suất), 20 (dịch mặt phẳng), 21–22 (S tổng quát), 26–27 (Exercise 3, 4). Slide thầy Hiếu Ch3: tr. PDF 31 (công suất), 39–40 (dịch mặt phẳng). Pozar: dịch mặt phẳng tr. PDF 204–205, đồ thị dòng tín hiệu mục 4.5 tr. PDF 214–219, Wilkinson tr. PDF 348–352. Review tr. 8. Đề HK241 tr. 1, HK242 (`test/HK242_2.jpg`), HK243 (`test/HK243_1.jpg`, `HK243_2.jpg`). Mọi số tính lại bằng Python: `hinh/src/check_03c.py` (kể cả ví dụ khởi động: giải mạch Wilkinson thật với tải 150 Ω).

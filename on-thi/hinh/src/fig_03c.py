@@ -169,10 +169,18 @@ source(ax, (1.0, yc - 1.15), r=0.4)
 wire(ax, (1.0, yc - 0.75), (1.0, yc), (4.2, yc)); ground(ax, (1.0, yc - 1.55))
 resistor(ax, (2.4, yc)); T(ax, 2.4, yc - 0.3, "50 Ω", fs=10, va="top")
 T(ax, 1.55, yc - 1.75, "nguồn phối hợp", fs=9.5, color=INK2, ha="left", va="top")
-k = wilkinson(ax, 4.2, yc, arm=4.6, dy=1.9, feed=1.6, arm_lab=r"$\lambda/4$, 70,7 Ω", r_lab="")
-xe = k["xe"]
-T(ax, xe - 0.35, yc + 0.25, r"$R$ = 100 Ω", fs=10.5, ha="right")
-T(ax, xe - 0.35, yc - 0.35, "nhận 0,111 mW", fs=10.5, ha="right", color="#b03a00")
+# Wilkinson drawn as a black box: the problem gives only [S]
+wire(ax, (4.2, yc), (5.6, yc)); terminal(ax, (4.2, yc))
+T(ax, 4.2, yc + 0.38, "P1", fs=11.5, bold=True, va="bottom")
+box(ax, 5.6, yc - 2.6, 5.4, 5.2, None)
+T(ax, 8.3, yc + 0.9, "Wilkinson", fs=12, bold=True)
+T(ax, 8.3, yc - 0.4, r"$[S]=\dfrac{-j}{\sqrt{2}}$(0 1 1; 1 0 0; 1 0 0)", fs=10)
+T(ax, 8.3, yc - 1.4, "(đề cho sẵn)", fs=9.5, color=INK2)
+k = {"p2": (12.4, yc + 1.9), "p3": (12.4, yc - 1.9)}
+for q in (k["p2"], k["p3"]):
+    wire(ax, (11.0, q[1]), q); terminal(ax, q)
+T(ax, 12.4, yc + 1.9 + 0.38, "P2", fs=11.5, bold=True, va="bottom")
+T(ax, 12.4, yc - 1.9 - 0.38, "P3", fs=11.5, bold=True, va="top")
 # P1 waves
 arrow(ax, (1.3, 4.45), (3.9, 4.45), BLUE)
 T(ax, 2.6, 4.7, r"$a_1$: 2 mW", fs=11, color=BLUE, va="bottom")
@@ -188,17 +196,16 @@ for (p, zl, g, sgn) in ((k["p2"], "50 + j25 Ω", r"$\Gamma_2$ = 0,243∠76,0°",
     lab = "2" if sgn > 0 else "3"
     T(ax, xL + 0.7, p[1] - 0.25, rf"$Z_{{L{lab}}}$ = " + zl, fs=11, ha="left")
     T(ax, xL + 0.7, p[1] - 0.95, g, fs=11, ha="left")
-    T(ax, xL + 0.7, p[1] - 1.65, "tải nhận 0,941 mW", fs=11, ha="left", color="#008f73")
 p2, p3 = k["p2"], k["p3"]
 arrow(ax, (p2[0] + 0.4, p2[1] + 0.95), (xL - 0.6, p2[1] + 0.95), ORANGE)
 T(ax, (p2[0] + xL) / 2, p2[1] + 1.2, r"$b_2$: 1 mW", fs=11, color=ORANGE, va="bottom")
 arrow(ax, (xL - 0.6, p2[1] + 2.2), (p2[0] + 0.4, p2[1] + 2.2), BLUE)
-T(ax, (p2[0] + xL) / 2, p2[1] + 2.45, r"$a_2=\Gamma_2 b_2$: 0,0588 mW", fs=11, color=BLUE, va="bottom")
+T(ax, (p2[0] + xL) / 2, p2[1] + 2.45, r"$a_2=\Gamma_2 b_2$", fs=11, color=BLUE, va="bottom")
 arrow(ax, (p3[0] + 0.4, p3[1] - 0.95), (xL - 0.6, p3[1] - 0.95), ORANGE)
-T(ax, (p3[0] + xL) / 2 - 0.6, p3[1] - 1.2, r"$b_3$: 1 mW", fs=11, color=ORANGE, va="top")
+T(ax, (p3[0] + xL) / 2, p3[1] - 1.2, r"$b_3$: 1 mW", fs=11, color=ORANGE, va="top")
 arrow(ax, (xL - 0.6, p3[1] - 2.2), (p3[0] + 0.4, p3[1] - 2.2), BLUE)
-T(ax, (p3[0] + xL) / 2 - 0.6, p3[1] - 2.45, r"$a_3=\Gamma_3 b_3$: 0,0588 mW", fs=11, color=BLUE, va="top")
-T(ax, 0.2, -1.45, "Kiểm: 2 mW = 0,0069 (về P1) + 0,941 + 0,941 (hai tải) + 0,111 (điện trở)", fs=10.5, ha="left")
+T(ax, (p3[0] + xL) / 2, p3[1] - 2.45, r"$a_3=\Gamma_3 b_3$", fs=11, color=BLUE, va="top")
+T(ax, 0.2, -1.45, r"Hai sóng dội $a_2$, $a_3$ chỉ ra được P1 và cộng lại: $\Gamma_{in}=-0{,}0588$, công suất về P1 = 6,92 µW", fs=10.5, ha="left")
 
 ax = panel(fig.add_subplot(gs[1]), (0, 26), (-1.0, 6.6),
            r"(b) Thêm dây $Z_0$ = 50 Ω dài $\lambda/2$ ở P1: mặt phẳng cổng 1 dời ra P1'")
@@ -209,7 +216,12 @@ T(ax, 3.3, yc + 0.4, r"dây $\lambda/2$, 50 Ω", fs=10.5, va="bottom")
 T(ax, 3.3, yc - 0.4, r"$\theta_1=180^\circ$", fs=10.5, va="top")
 plane(ax, 5.6, yc - 1.0, yc + 1.0)
 T(ax, 5.6, yc - 1.1, "P1 cũ", fs=9.5, color=INK2, va="top")
-wilkinson(ax, 5.6, yc, arm=4.0, dy=1.5, feed=1.4, arm_lab="", r_lab=r"$2Z_0$", names=("", "P2", "P3"))
+box(ax, 5.6, yc - 2.2, 4.6, 4.4, None)
+T(ax, 7.9, yc + 0.5, "Wilkinson", fs=12, bold=True)
+T(ax, 7.9, yc - 0.5, "[S] cũ", fs=11)
+for yy, nm, va in ((yc + 1.5, "P2", "bottom"), (yc - 1.5, "P3", "top")):
+    wire(ax, (10.2, yy), (11.4, yy)); terminal(ax, (11.4, yy))
+    T(ax, 11.4, yy + (0.38 if va == "bottom" else -0.38), nm, fs=11.5, bold=True, va=va)
 xr = 14.6
 T(ax, xr, 5.6, r"$S'_{ij}=S_{ij}\,e^{-j(\theta_i+\theta_j)}$ với $\theta_1=180^\circ$, $\theta_2=\theta_3=0$:", fs=11.5, ha="left")
 T(ax, xr + 0.3, 4.6, r"$S'_{11}=S_{11}\,e^{-j360^\circ}=0$", fs=11.5, ha="left")

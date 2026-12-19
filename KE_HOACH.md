@@ -36,7 +36,7 @@ final/
 │   ├── 02-smith-stub.md     Câu 1 phần Smith + phối hợp dây chêm (dùng lại ở Câu 3)
 │   ├── 03-ma-tran-s.md      Câu 2
 │   ├── 04-khuech-dai.md     Câu 3
-│   ├── to-A4.md             bản nháp tờ tài liệu A4 mang vào phòng thi
+│   ├── to-A4.pdf, .tex      tờ tài liệu A4 mang vào phòng thi (bản để chép tay)
 │   ├── hinh/
 │   ├── chua-de/             HK231.md, HK241.md, HK242.md, HK243.md (lời giải đầy đủ)
 │   └── thi-thu/             de.md + dap-an.md
