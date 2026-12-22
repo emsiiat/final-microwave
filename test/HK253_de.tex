@@ -1,0 +1,226 @@
+% De thi HK253 (EE3025), chep lai tu anh chup man chieu (test/HK253.pdf).
+% Bien dich: xelatex HK253_de.tex
+\documentclass[12pt]{article}
+\usepackage[a4paper,margin=20mm]{geometry}
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Termes}
+\setmathfont{TeX Gyre Termes Math}
+\setmathfont{TeX Gyre Termes Math}[version=bold, FakeBold=2.5]
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[siunitx]{circuitikz}
+\usetikzlibrary{arrows.meta,calc}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.08}
+
+% ---- doan cap dong truc 4 chan (kieu ADS): 1 loi trai, 2 loi phai, 3 vo trai, 4 vo phai
+\tikzset{coax/.pic={
+  \draw (-1.1,0.28) -- (1.1,0.28);
+  \draw (-1.1,-0.28) -- (1.1,-0.28);
+  \draw (-1.1,0) ellipse (0.12 and 0.28);
+  \draw (1.1,0.28) arc[start angle=90,end angle=-90,x radius=0.12,y radius=0.28];
+  \coordinate (-p1) at (-1.1,0);
+  \coordinate (-p2) at (1.22,0);
+  \coordinate (-p3) at (-1.1,-0.28);
+  \coordinate (-p4) at (1.1,-0.28);
+  \node[font=\scriptsize] at (-1.38,0.16) {1};
+  \node[font=\scriptsize] at (1.42,0.16) {2};
+  \node[font=\scriptsize] at (-1.26,-0.52) {3};
+  \node[font=\scriptsize] at (1.27,-0.52) {4};
+}}
+\tikzset{lb/.style={font=\footnotesize, align=left, inner sep=1pt}}
+\newcommand{\Om}{\,Ohm}
+
+\begin{document}
+
+% =====================================================================
+\textbf{Câu 1.(L.O.1): (3 điểm):} Xét mạch điện với hai đoạn cáp đồng trục được xem như không tổn hao chiều dài $L=\lambda/4$ tại tần số làm việc, trở kháng đặc tính $Z0=\sqrt{2}\times 50$ Ohm, như hình.
+
+\begin{center}
+\begin{circuitikz}[scale=1, transform shape]
+  % Port 1
+  \draw (0,0) node[ocirc] (P1) {};
+  \node[lb, anchor=south west] at (-0.25,0.15) {Port1\\Z=50 Ohm};
+  % nut chia
+  \draw (P1) -- (1.2,0) node[circ] (A) {};
+  % Line 1
+  \pic (L1) at (3.2,0) {coax};
+  \draw (A) -- (L1-p1);
+  \node[lb, anchor=south] at (3.3,0.32) {Line 1\\L=$\lambda$/4\\Z0=70.71 Ohm};
+  \draw (L1-p3) -- ++(0,-0.45) node[ground] {};
+  \draw (L1-p4) -- ++(0,-0.45) node[ground] {};
+  % Line 2
+  \pic (L2) at (3.2,-3) {coax};
+  \draw (A) |- (L2-p1);
+  \node[lb, anchor=south] at (3.3,-2.68) {Line 2\\L=$\lambda$/4\\Z0=70.71 Ohm};
+  \draw (L2-p3) -- ++(0,-0.45) node[ground] {};
+  \draw (L2-p4) -- ++(0,-0.45) node[ground] {};
+  % nhanh tren: RL1
+  \draw (L1-p2) -- (6.2,0) node[circ] (B) {};
+  \draw (B) -- (6.8,0) to[R] (8.8,0) -- (9.3,0) -- (9.3,-0.3) node[ground] {};
+  \node[lb, anchor=south] at (7.8,0.35) {RL1\\50 Ohm};
+  % nhanh duoi: RL2
+  \draw (L2-p2) -- (6.2,-3) node[circ] (C) {};
+  \draw (C) -- (6.8,-3) to[R] (8.8,-3) -- (9.3,-3) -- (9.3,-3.3) node[ground] {};
+  \node[lb, anchor=south] at (7.8,-2.65) {RL2\\50 Ohm};
+  % R1 giua hai nhanh
+  \draw (B) to[R] (C);
+  \node[lb, anchor=west] at (6.6,-1.15) {R1\\100 Ohm};
+\end{circuitikz}
+\end{center}
+
+\begin{enumerate}[label=\alph*), leftmargin=*, itemsep=3pt, topsep=2pt]
+  \item \textbf{(1 điểm)} Nếu Port 1 được kích thích, dựa trên tính đối xứng, \textbf{xác định dòng điện qua R1, từ đó xác định trở kháng $\boldsymbol{Z_{in1}}$, $\boldsymbol{Z_{in2}}$ và hệ số phản xạ $\boldsymbol{\Gamma_{in1}}$, $\boldsymbol{\Gamma_{in2}}$} nhìn tại đầu vào 2 đoạn cáp \textit{Line 1} và \textit{Line 2}.
+  \item \textbf{(1,5 điểm)} Nếu điện áp tại Port1 $V1=2\angle 0^\circ$ V (biên độ), \textbf{xác định điện áp trên các điện trở tải RL1 và RL2, từ đó xác định các công suất} vào Port1 và ra trên 2 tải RL1 và RL2.
+  \item \textbf{(0,5 điểm)} Dựa trên những kết quả ở câu a và b, \textbf{nêu một ứng dụng của mạch này.}
+\end{enumerate}
+
+\newpage
+% =====================================================================
+\textbf{Câu 2.(L.O.2): (3 điểm):}
+
+\begin{enumerate}[label=\alph*), leftmargin=*, itemsep=3pt, topsep=2pt]
+  \item \textbf{(1 điểm)} Xét một mạng 3 cửa như hình dưới. Trở kháng chuẩn ở cả 3 cửa (port) là R0=50 Ohm. \textbf{Xác định điện trở R} theo R0 để ma trận tán xạ của mạng 3 cửa này
+  $[S]=\dfrac{1}{2}\times\begin{bmatrix}0&1&1\\1&0&1\\1&1&0\end{bmatrix}$.
+\end{enumerate}
+
+\begin{center}
+\begin{circuitikz}
+  % P1
+  \draw (0,0) node[ocirc] (P1) {};
+  \draw (0,-0.7) node[ocirc] {} -- (0.5,-0.7) -- (0.5,-0.85) node[ground] {};
+  \node[lb, anchor=east] at (-0.2,-0.35) {P1\\R0=50 Ohm};
+  \draw (P1) -- (0.6,0) to[R, l=R] (2.6,0) -- (3.2,0) node[circ] (N) {};
+  % nhanh len: P2
+  \draw (N) |- (3.8,1.3) to[R, l=R] (5.8,1.3) -- (6.6,1.3) node[ocirc] {};
+  \draw (6.6,0.6) node[ocirc] {} -- (6.1,0.6) -- (6.1,0.45) node[ground] {};
+  \node[lb, anchor=west] at (6.8,0.95) {P2\\R0=50 Ohm};
+  % nhanh xuong: P3
+  \draw (N) |- (3.8,-1.3) to[R, l=R] (5.8,-1.3) -- (6.6,-1.3) node[ocirc] {};
+  \draw (6.6,-2.0) node[ocirc] {} -- (6.1,-2.0) -- (6.1,-2.15) node[ground] {};
+  \node[lb, anchor=west] at (6.8,-1.65) {P3\\R0=50 Ohm};
+\end{circuitikz}
+\end{center}
+
+\begin{enumerate}[label=\alph*), leftmargin=*, itemsep=3pt, topsep=2pt, start=2]
+  \item \textbf{(1 điểm) Giải thích ý nghĩa các hệ số tán xạ $\boldsymbol{S_{ij}}$, $\boldsymbol{i=j}$} và \textbf{$\boldsymbol{S_{ij}}$, $\boldsymbol{i\neq j}$. Trình bày một số ứng dụng} mạng 3 cửa này có thể đáp ứng được.
+  \item \textbf{(1 điểm)} 2 cửa P1 và P2 được nối với 2 đoạn cáp đồng trục (không tổn hao) trở kháng đặc tính R0=50 Ohm chiều dài mỗi đoạn là $l=\lambda/4$ tại tần số làm việc, và các port mới như hình dưới, trở kháng chuẩn các port vẫn là R0. \textbf{Xác định ma trận tán xạ $\boldsymbol{[S']}$} của mạng 3 cửa này.
+\end{enumerate}
+
+\begin{center}
+\begin{circuitikz}
+  % P1' va TLIN1
+  \draw (0,0) node[ocirc] (Q1) {};
+  \draw (0,-0.7) node[ocirc] (Q1b) {};
+  \node[lb, anchor=north west] at (-0.3,-0.85) {P1$'$, R0=50 Ohm};
+  \pic (T1) at (2.2,0) {coax};
+  \node[lb, anchor=south] at (2.2,0.32) {TLIN1, R0=50 Ohm\\L=$\lambda$/4};
+  \draw (Q1) -- (T1-p1);
+  \draw (Q1b) -| (T1-p3);
+  \draw (T1-p4) -- ++(0,-0.45) node[ground] {};
+  % R vao nut chung
+  \draw (T1-p2) -- (4.0,0) to[R, l=R] (6.0,0) -- (6.6,0) node[circ] (N) {};
+  % nhanh len: R, TLIN2, P2'
+  \draw (N) |- (7.0,1.6) to[R, l=R] (9.0,1.6);
+  \pic (T2) at (10.6,1.6) {coax};
+  \node[lb, anchor=south] at (10.6,1.92) {TLIN2, R0=50 Ohm\\L=$\lambda$/4};
+  \draw (9.0,1.6) -- (T2-p1);
+  \draw (T2-p3) -- ++(0,-0.45) node[ground] {};
+  \draw (T2-p2) -- (12.6,1.6) node[ocirc] {};
+  \draw (T2-p4) |- (12.6,0.9) node[ocirc] {};
+  \node[lb, anchor=north east] at (13.0,0.7) {P2$'$, R0=50 Ohm};
+  % nhanh xuong: R, P3'
+  \draw (N) |- (7.0,-1.4) to[R, l=R] (9.0,-1.4) -- (12.6,-1.4) node[ocirc] {};
+  \draw (12.6,-2.1) node[ocirc] {} -- (12.1,-2.1) -- (12.1,-2.25) node[ground] {};
+  \node[lb, anchor=north east] at (11.9,-1.6) {P3$'$, R0=50 Ohm};
+\end{circuitikz}
+\end{center}
+
+\newpage
+% =====================================================================
+\textbf{Câu 3.(L.O.3): (4 điểm):} Dữ liệu trong file (*.s2p) của một transistor mắc cực S chung có các thông tin như ở bảng dưới.
+
+\begin{center}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.12}
+\small
+\begin{tabular}{|l c cc cc cc cc|}
+\hline
+\multicolumn{10}{|l|}{\# GHz S MA R 50}\\
+! & f & \multicolumn{2}{c}{S11} & \multicolumn{2}{c}{S21} & \multicolumn{2}{c}{S12} & \multicolumn{2}{c|}{S22}\\
+! & GHz & MAG & ANG(deg.) & MAG & ANG(deg.) & MAG & ANG(deg.) & MAG & ANG(deg.)\\
+  & 3.0 & 0.450 & $-140.5$ & 3.998 & 33.9 & 0.101 & 26.8 & 0.265 & $-88.9$\\
+  & 4.0 & 0.425 & $-154.2$ & 3.910 & 28.2 & 0.112 & 25.2 & 0.239 & $-91.6$\\
+  & 5.0 & 0.411 & $-165.5$ & 3.736 & 22.7 & 0.119 & 23.1 & 0.240 & $-97.3$\\
+! & f & Fmin & \multicolumn{2}{c}{Gammaopt} & Rn/50 & & & & \\
+! & GHz & dB & MAG & ANG(deg.) & -- & & & & \\
+  & 3.0 & 0.450 & 0.372 & 124.5 & 0.058 & & & & \\
+  & 4.0 & 0.490 & 0.356 & 134.1 & 0.052 & & & & \\
+  & 5.0 & 0.500 & 0.339 & 143.3 & 0.047 & & & & \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{enumerate}[label=\alph*), leftmargin=*, itemsep=3pt, topsep=2pt]
+  \item \textbf{(0,5 điểm) Cho biết ý nghĩa các thành phần} trong bảng dữ liệu này.
+  \item \textbf{(1 điểm) Xác định hệ số phản xạ tại tải $\boldsymbol{\Gamma_L}$ và nguồn $\boldsymbol{\Gamma_S}$} để transistor này cho độ lợi công suất tối đa tại tần số 3 GHz.
+  \item \textbf{(1,5 điểm)} Sử dụng transistor này để thiết kế mạch khuếch đại tín hiệu thu từ anten tại tần số 3 GHz như hình dưới. Giả sử trở kháng anten $Z_{Ant}$=50 Ohm và điện trở tải cuối Ro=50 Ohm. Để đạt tối đa độ lợi công suất, sử dụng các phần tử L, C \textbf{thiết kế mạch phối hợp trở kháng ngõ vào (Net\_G)} và sử dụng đoạn đường truyền vi dải và dây chêm đầu cuối hở mạch, trở kháng đặc tính 50 Ohm \textbf{thiết kế mạch phối hợp trở kháng ngõ ra (Net\_D)}. Kết hợp đồ thị Smith trong trình bày quá trình thiết kế.
+\end{enumerate}
+
+\begin{center}
+\begin{circuitikz}
+  \tikzset{mui/.style={line width=2.6pt, -{Triangle[length=7pt,width=9pt]}}}
+  % Anten
+  \draw (0,0) -- (0,1.3) node[antenna] {};
+  \node[font=\normalsize\sffamily, anchor=east] at (-0.35,2.2) {Ant.};
+  % Net_G
+  \draw (1.8,-0.5) rectangle (3.8,0.5);
+  \node[font=\sffamily] at (2.8,0.1) {Net\_G};
+  \draw (0,0) -- (1.8,0);
+  \node[font=\scriptsize] at (1.65,0.2) {1};
+  \node[font=\scriptsize] at (3.95,0.2) {2};
+  \node[font=\scriptsize] at (2.95,-0.7) {3};
+  \draw (2.8,-0.5) -- (2.8,-1.6) node[ground] {};
+  % FET
+  \node[nfet, anchor=G] (Q) at (5.4,0) {};
+  \draw (3.8,0) -- (Q.G);
+  \node[font=\sffamily\small, anchor=south] at (4.6,0.05) {G};
+  \node[font=\sffamily\small, anchor=west] at ($(Q.D)+(0.12,-0.3)$) {D};
+  \node[font=\sffamily\small, anchor=west] at ($(Q.S)+(0.12,0.3)$) {S};
+  \draw (Q.S) -- (Q.S |- 0,-1.6) node[ground] {};
+  % Net_D
+  \draw (Q.D) |- (8.4,1.6);
+  \draw (8.4,1.1) rectangle (10.4,2.1);
+  \node[font=\sffamily] at (9.4,1.7) {Net\_D};
+  \node[font=\scriptsize] at (8.25,1.8) {1};
+  \node[font=\scriptsize] at (10.55,1.8) {2};
+  \node[font=\scriptsize] at (9.55,0.9) {3};
+  \draw (9.4,1.1) -- (9.4,-1.6) node[ground] {};
+  % Ro
+  \draw (10.4,1.6) -- (11.6,1.6) to[R, l_=Ro] (11.6,-1.3) -- (11.6,-1.6) node[ground] {};
+  % Mui ten tham chieu
+  \draw[mui] (1.35,-1.7) |- (0.95,-0.35);
+  \node at (1.35,-2.05) {$Z_{Ant}$};
+  \draw[mui] (4.25,-1.7) |- (3.85,-0.35);
+  \node at (4.25,-2.05) {$\Gamma_S$};
+  \draw[mui] (7.6,-0.2) |- (8.15,1.25);
+  \node at (7.6,-0.55) {$\Gamma_L$};
+\end{circuitikz}
+\end{center}
+
+\begin{enumerate}[label=\alph*), leftmargin=*, itemsep=3pt, topsep=2pt, start=4]
+  \item \textbf{(1 điểm)} Trong điều kiện để đạt tối đa độ lợi công suất như ở câu b và c, \textbf{xác định hệ số nhiễu} (NF) của mạch khuếch đại (dB). \textbf{So sánh với hệ số nhiễu thấp nhất} có thể đạt được tại tần số 3 GHz.
+\end{enumerate}
+
+\vfill
+{\footnotesize
+\textbf{Ghi chú khi chép lại} (không thuộc đề gốc). Đề được chép từ 4 ảnh chụp màn chiếu (\texttt{test/HK253.pdf}).
+\begin{itemize}[leftmargin=*, itemsep=0pt, topsep=1pt]
+  \item Câu 1: nhãn trở kháng của Port1 trên hình bị mờ, không đọc được; ghi Z=50 Ohm là giả thiết (khớp với Z0 = $\sqrt2\times50$ = 70.71 Ohm và tải 50 Ohm).
+  \item Câu 3: ảnh không chụp phần đầu câu. Tiêu đề ``Câu 3.(L.O.3): (4 điểm)'', câu dẫn và dòng \texttt{\# GHz S MA R 50} là ghi bổ sung theo mẫu đề HK241, HK242. Số điểm 4 suy từ tổng các ý (0,5 + 1 + 1,5 + 1). Các số trong bảng đọc từ ảnh và trùng với bảng của đề HK241, HK242.
+\end{itemize}}
+
+\end{document}

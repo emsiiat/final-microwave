@@ -24,6 +24,14 @@
 
 ### 1b. Hai cách nhìn cùng một mạch
 
+Hình từng bước (HK241, 3 GHz, giảng trong chat 20/12): tải ảo → y → dây d → stub → kiểm đi xuôi → sơ đồ.
+
+![HK241 Net_G: bốn bước của cách tải ảo, ô kiểm đi xuôi và sơ đồ](hinh/kd-5-netG-tung-buoc.png)
+
+Cùng transistor, Net_G làm bằng L, C (dạng đề HK253, Review Q3): chỉ kiểu nối tiếp sát cực G dùng được vì $g_v=6{,}81>1$.
+
+![HK241 Net_G bằng L, C: hai nghiệm](hinh/kd-5-netG-LC.png)
+
 ![Hai cách nhìn cho Pozar Ex 12.3: cùng d và cùng chiều dài stub](hinh/kd-3-hai-cach-nhin.png)
 
 - **Cách 1 – tải ảo** (hình a). Thay transistor bằng một **tải ảo** có trở kháng đúng bằng $Z_{in}$ của transistor, tức $\Gamma_v=\Gamma_{MS}^*$. Rồi phối hợp tải ảo này về 50 Ω, **y hệt 02b, 02c**.

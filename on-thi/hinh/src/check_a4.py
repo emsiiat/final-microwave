@@ -5,8 +5,8 @@ independent calculation (amp.py, smith.py, snet-free matrix algebra) or with exa
 """
 import sys
 import numpy as np
-from amp import (P, pol, cf, dBm, dB, gamma, zof, delta, gin, gout, GT, GA, GP, kfac, scm, gtmax,
-                 noise_F, noise_circle, stab_circles, gtumax, pavs)
+from amp import (P, pol, cf, dBm, dB, gamma, zof, delta, gin, gout, GT, GA, GP, GTU, kfac, scm, gtmax,
+                 noise_F, gtumax, pavs)
 import smith as sm
 
 try:
@@ -42,6 +42,16 @@ print("  Ex1.4:", cf(Zin, 2), pol(Vi, 1), pol(VL, 1), "PL", .5 * (VL * conj(IL))
 ok("V+ = Vs/2 goc -bl khi Zs=Z0", Vp, Vs / 2 * P(1, -54))
 ok("PL = Pavs(1-|G|^2)", .5 * (VL * conj(IL)).real, Vs ** 2 / (8 * Zs) * (1 - abs(GL) ** 2))
 ok("Pin = PL", .5 * (Vi * conj(Ii)).real, .5 * abs(IL) ** 2 * 75)
+Pg = .5 * (Vs * conj(Ii)).real
+ok("Pg = 1/2|Ii|^2 Rs + Pin", Pg, .5 * abs(Ii) ** 2 * Zs + .5 * (Vi * conj(Ii)).real); print("  Ex1.4(e): Pg =", round(Pg, 1), "W")
+for C_ in (1e-12, 2e-12):
+    w_ = 2 * np.pi * 1e9; ZLc = 1 / (1 / 150 + 1j * w_ * C_); tq = np.tan(rad(90 - 1e-7))
+    Zq = Z0 * (ZLc + 1j * Z0 * tq) / (Z0 + 1j * ZLc * tq)          # cong thuc Zin, day gan dung lambda/4
+    ok("lambda/4: Zin = Z0^2 YL", Zq, Z0 ** 2 * (1 / ZLc), 1e-3)
+    ok("them C song song o tai: Zin them +j Z0^2 w C", Zq - Z0 ** 2 / 150, 1j * Z0 ** 2 * w_ * C_, 1e-3)
+for G0 in (.3, .55, .8):
+    S_ = (1 + G0) / (1 - G0); ph = np.linspace(0, 2 * np.pi, 400001); yv = (1 - G0 * np.exp(1j * ph)) / (1 + G0 * np.exp(1j * ph))
+    ok("vong |G| (SWR S): g chay tu 1/S toi S", (yv.real.min(), yv.real.max()), (1 / S_, S_), 1e-6)
 for _ in range(3):
     ZL = rng.uniform(10, 150) + 1j * rng.uniform(-80, 80); V = 1.7 * P(1, 33); G = gamma(ZL)
     Vin = V * (P(1, 90) + G * P(1, -90)); Iin = V / Z0 * (P(1, 90) - G * P(1, -90))
@@ -89,12 +99,6 @@ for s in (1, -1):
 print("== MAT 2: S")
 
 
-def s_from_abcd(M, Z0=50.0):
-    (A, B), (C, D) = M
-    T = A + B / Z0 + C * Z0 + D
-    return np.array([[(A + B / Z0 - C * Z0 - D) / T, 2 * (A * D - B * C) / T], [2 / T, (-A + B / Z0 - C * Z0 + D) / T]])
-
-
 def s_by_circuit(M, Z0=50.0):
     """Independent: solve source-Z0 / load-Z0 circuit from ABCD and use S21 = 2 V2/Vs."""
     (A, B), (C, D) = M
@@ -106,13 +110,10 @@ Zx = 30 + 40j
 ser = np.array([[1, Zx], [0, 1]]); shu = np.array([[1, 0], [1 / Zx, 1]])
 z = Zx / 50; y = 50 / Zx
 ok("noi tiep", s_by_circuit(ser), (z / (z + 2), 2 / (z + 2))); ok("song song", s_by_circuit(shu), (-y / (y + 2), 2 / (y + 2)))
-ok("ABCD->S noi tiep", s_from_abcd(ser)[:, 0], s_by_circuit(ser)); ok("ABCD->S song song", s_from_abcd(shu)[:, 0], s_by_circuit(shu))
 k = 1 / np.sqrt(2); R1 = 50 * (1 - k) / (1 + k); R3 = 2 * 50 * k / (1 - k * k); Rsh = 50 * (1 + k) / (1 - k); Rse = 50 * (1 - k * k) / (2 * k)
 a = np.array([[1, R1], [0, 1]]); c = np.array([[1, 0], [1 / R3, 1]])
 ok("suy hao T", s_by_circuit(a @ c @ a), (0, k)); print("  T 3 dB:", R1, R3)
 a = np.array([[1, 0], [1 / Rsh, 1]]); c = np.array([[1, Rse], [0, 1]]); ok("suy hao Pi", s_by_circuit(a @ c @ a), (0, k)); print("  Pi 3 dB:", Rsh, Rse)
-th = rad(63); L = np.array([[np.cos(th), 100j * np.sin(th)], [1j * np.sin(th) / 100, np.cos(th)]])
-ok("ABCD day", gamma((L[0, 0] * 50 + L[0, 1]) / (L[1, 0] * 50 + L[1, 1])), gamma(100 * (50 + 100j * np.tan(th)) / (100 + 50j * np.tan(th))))
 # FET HK231
 w = 2 * np.pi * 2e9; Ri, Cgs, gm, Rds, Cds = 7, .3e-12, .04, 400, .12e-12
 Z11 = Ri - 1j / (w * Cgs); Z22 = 1 / (1 / Rds + 1j * w * Cds); Vc = (1 / (Z11 + 50)) / (1j * w * Cgs); V2 = -gm * Vc * Z22 * 50 / (Z22 + 50)
@@ -131,7 +132,7 @@ ok("chia Y: Zin", 50 / 3 + (50 / 3 + 50) / 2, 50); ok("chia Delta: Zin", (50 + 5
 Dm = np.diag([P(1, -90), 1, P(1, -90)]); Sr = .5 * (np.ones((3, 3)) - np.eye(3)); Sp = Dm @ Sr @ Dm
 ok("dich mat phang HK241", Sp, np.array([[0, -.5j, -.5], [-.5j, 0, -.5j], [-.5, -.5j, 0]]))
 
-print("== MAT 2: khuech dai, trinh tu bam may")
+print("== MAT 2: khuech dai, muc 17 (4 buoc, ky hieu S)")
 rows = {
     "S11=.450/-140.5 (HK242 5GHz)": ((.450, -140.5), (.101, 26.8), (3.998, 33.9), (.265, -88.9), .45, (.372, 124.5), .058),
     "S11=.425/-154.2 (HK221 4GHz)": ((.425, -154.2), (.112, 25.2), (3.910, 28.2), (.239, -91.6), .49, (.356, 134.1), .052),
@@ -139,18 +140,25 @@ rows = {
     "S11=.460/-142 (Review Q3)": ((.460, -142), (.108, 27), (3.850, 31.5), (.275, -86.5), .58, (.380, 122), .055),
 }
 for name, (s11, s12, s21, s22, Fm, go, rn) in rows.items():
-    A, B, C, D = P(*s11), P(*s12), P(*s21), P(*s22); SS = (A, B, C, D)
-    E = A * D - B * C
-    K = (1 - abs(A) ** 2 - abs(D) ** 2 + abs(E) ** 2) / (2 * abs(B * C))
-    x = A - E * conj(D); yy = 1 + abs(A) ** 2 - abs(D) ** 2 - abs(E) ** 2
-    F = (yy - np.sqrt(yy ** 2 - 4 * abs(x) ** 2)) / (2 * x)              # Gamma_MS
-    zz = conj(D + B * C * F / (1 - A * F))                             # Gamma_ML
+    S11, S12, S21, S22 = P(*s11), P(*s12), P(*s21), P(*s22); SS = (S11, S12, S21, S22)
+    Dl = S11 * S22 - S12 * S21
+    K = (1 - abs(S11) ** 2 - abs(S22) ** 2 + abs(Dl) ** 2) / (2 * abs(S12 * S21))
+    B1 = 1 + abs(S11) ** 2 - abs(S22) ** 2 - abs(Dl) ** 2; C1 = S11 - Dl * conj(S22)
+    F = (B1 - np.sqrt(B1 ** 2 - 4 * abs(C1) ** 2)) / (2 * C1)            # Gamma_MS
+    B2 = 1 + abs(S22) ** 2 - abs(S11) ** 2 - abs(Dl) ** 2; C2 = S22 - Dl * conj(S11)
+    zz = (B2 - np.sqrt(B2 ** 2 - 4 * abs(C2) ** 2)) / (2 * C2)           # Gamma_ML: doi chi so 1<->2
     ms, ml, _ = scm(SS)
-    ok("GMS, GML bam may = cong thuc B2,C2", (F, zz), (ms, ml), 1e-9)
-    ok("thu lai: A + BCz/(1-Dz) = GMS*", A + B * C * zz / (1 - D * zz), conj(F), 1e-9)
-    Gm = abs(C) / abs(B) * (K - np.sqrt(K * K - 1)); ok("GTmax", Gm, GT(SS, F, zz), 1e-6)
+    ok("GMS, GML (B1,C1; B2,C2) = scm()", (F, zz), (ms, ml), 1e-9)
+    ok("hoac GML = Gout* tai GS = GMS", zz, conj(gout(SS, F)), 1e-9)
+    ok("kiem: Gin(GML) = GMS*", gin(SS, zz), conj(F), 1e-9)
+    Gm = 1 / (1 - abs(F) ** 2) * abs(S21) ** 2 * (1 - abs(zz) ** 2) / abs(1 - S22 * zz) ** 2
+    ok("GTmax = 1/(1-|GMS|^2) |S21|^2 (1-|GML|^2)/|1-S22 GML|^2 = GT", Gm, GT(SS, F, zz), 1e-6)
+    ok("kiem GTmax = |S21|/|S12| (K - sqrt(K^2-1))", Gm, abs(S21) / abs(S12) * (K - np.sqrt(K * K - 1)), 1e-6)
+    U = abs(S11 * S12 * S21 * S22) / ((1 - abs(S11) ** 2) * (1 - abs(S22) ** 2))
+    rU = GT(SS, conj(S11), conj(S22)) / GTU(SS, conj(S11), conj(S22))
+    ok("(1+U)^-2 < GT/GTU < (1-U)^-2", int((1 + U) ** -2 < rU < (1 - U) ** -2), 1)
     gopt = P(*go); f = noise_F(Fm, rn, gopt, F)
-    s = f"  {name}: K={K:.3f} |D|={abs(E):.3f} GMS={pol(F,3,1)} GML={pol(zz,3,1)} GT50={20*np.log10(abs(C)):.2f} GTmax={dB(Gm):.2f} NF(GMS)={dB(f):.2f} Zopt={cf(zof(gopt),1)}"
+    s = f"  {name}: K={K:.3f} |D|={abs(Dl):.3f} GMS={pol(F,3,1)} GML={pol(zz,3,1)} GT50={20*np.log10(abs(S21)):.2f} GTmax={dB(Gm):.2f} U={U:.3f} NF(GMS)={dB(f):.2f} Zopt={cf(zof(gopt),1)}"
     for nm, G in (("NetG", F), ("NetD", zz)):
         yv = 1 / ((1 + conj(G)) / (1 - conj(G))); sol = [q for q in sm.single_stub(yv) if q["bs"] > 0][0]
         s += f" | {nm} d={sol['d']:.3f} ho={sm.open_stub_len(sol['bs']):.3f}"
@@ -158,32 +166,41 @@ for name, (s11, s12, s21, s22, Fm, go, rn) in rows.items():
         yf = 1 + 1j * sol["bs"]; tt = np.tan(2 * np.pi * sol["d"]); yt = (yf + 1j * tt) / (1 + 1j * yf * tt)
         ok("di xuoi " + nm, (1 - yt) / (1 + yt), G, 1e-9)
     print(s)
-A, B, C, D = P(.72, -116), P(.03, 57), P(2.6, 76), P(.73, -54); GS = P(.25, -120); GLo = conj(D + B * C * GS / (1 - A * GS))
-ok("GS co dinh: GT = GA", GT((A, B, C, D), GS, GLo), GA((A, B, C, D), GS)); print("  HK231:", pol(GLo, 4), dB(GA((A, B, C, D), GS)))
+S1 = (P(.72, -116), P(.03, 57), P(2.6, 76), P(.73, -54)); GS = P(.25, -120); GLo = conj(gout(S1, GS))
+ok("GS cho san: GL = Gout*, GT = GA", GT(S1, GS, GLo), GA(S1, GS)); print("  HK231:", pol(GLo, 4), dB(GA(S1, GS)))
 SS = (P(.6, -130), P(.08, 30), P(3.2, 45), P(.45, -75)); GL = gamma(100 + 50j); Gi = gin(SS, GL)
-print("  Review Q5: Gin", pol(Gi, 3, 1), "GT dB", dB(GT(SS, 0, GL)), "K", kfac(SS), "|D|", abs(delta(SS)))
-ok("GP", GP(SS, GL), abs(SS[2]) ** 2 * (1 - abs(GL) ** 2) / ((1 - abs(Gi) ** 2) * abs(1 - SS[3] * GL) ** 2))
-CL, RL, CS, RS = stab_circles(SS)
-for a_ in (10, 130, 250):
-    ok("vong on dinh tai: |Gin|=1", abs(gin(SS, CL + RL * P(1, a_))), 1, 1e-9)
-N, CF, RF = noise_circle(.58, .055, P(.38, 122), 1.0); gg = CF + RF * P(1, 77); ok("vong nhieu 1 dB", dB(noise_F(.58, .055, P(.38, 122), gg)), 1.0, 1e-9)
-ok("R_F", RF, np.sqrt(N * (N + 1 - .38 ** 2)) / (N + 1))
+print("  Review Q5: Gin", pol(Gi, 3, 1), "GT dB", dB(GT(SS, 0, GL)), "GTU dB", dB(GTU(SS, 0, GL)), "K", kfac(SS), "|D|", abs(delta(SS)))
 ok("GTU,max HK243", gtumax((P(1 / np.sqrt(2), -135), 0, 9.617, gamma(80 + 20j))), 9.617 ** 2 / ((1 - .5) * (1 - abs(gamma(80 + 20j)) ** 2)))
-print("== GP, GA theo GT; vong on dinh va vong nhieu viet bang chu A..E; dich khong phai tam")
-for _ in range(3):
-    gl, gs = rng.uniform(.1, .7) * P(1, rng.uniform(0, 360)), rng.uniform(.1, .7) * P(1, rng.uniform(0, 360))
-    ok("GP = GT khi GS = Gin*", GT(SS, conj(gin(SS, gl)), gl), GP(SS, gl), 1e-9)
-    ok("GA = GT khi GL = Gout*", GT(SS, gs, conj(gout(SS, gs))), GA(SS, gs), 1e-9)
-A, B, C, D = SS; E = A * D - B * C
-for a_ in (25, 140, 290):
-    g = conj(D - E * conj(A)) / (abs(D) ** 2 - abs(E) ** 2) + abs(B * C / (abs(D) ** 2 - abs(E) ** 2)) * P(1, a_)
-    ok("vong tai (mat GL): |Gin|=1", abs(A + B * C * g / (1 - D * g)), 1, 1e-9)
-    g = conj(A - E * conj(D)) / (abs(A) ** 2 - abs(E) ** 2) + abs(B * C / (abs(A) ** 2 - abs(E) ** 2)) * P(1, a_)
-    ok("vong nguon (mat GS): |Gout|=1", abs(D + B * C * g / (1 - A * g)), 1, 1e-9)
-    go, Fm, F_ = P(.38, 122), 10 ** .058, 10 ** .1
-    N = (F_ - Fm) / (4 * .055) * abs(1 + go) ** 2
-    g = go / (N + 1) + np.sqrt(N * (N + 1 - abs(go) ** 2)) / (N + 1) * P(1, a_)
-    ok("vong nhieu: F dung", Fm + 4 * .055 * abs(g - go) ** 2 / ((1 - abs(g) ** 2) * abs(1 + go) ** 2), F_, 1e-9)
+
+print("== MAT 2: muc 16 (Pavs, Pin, PL, GT, GP, GA) so voi giai song a, b truc tiep")
+
+
+def solve(S, Vs, ZS, ZL, Z0=50.0):
+    """Nguon Vs (dinh, ho mach), noi tro ZS -> mang 2 cua S (chuan Z0) -> tai ZL. Chi dung dinh nghia S.
+    Song nguon phat bs = Vs sqrt(Z0)/(ZS+Z0); a1 = bs + GS b1; b = S a; a2 = GL b2. Tra ve Pin, PL (W)."""
+    s11, s12, s21, s22 = S
+    GS_, GL_ = gamma(ZS, Z0), gamma(ZL, Z0)
+    M = np.array([[1, 0, -GS_, 0], [-s11, -s12, 1, 0], [-s21, -s22, 0, 1], [0, 1, 0, -GL_]], complex)
+    a1, a2, b1, b2 = np.linalg.solve(M, np.array([Vs * np.sqrt(Z0) / (ZS + Z0), 0, 0, 0], complex))
+    return .5 * (abs(a1) ** 2 - abs(b1) ** 2), .5 * (abs(b2) ** 2 - abs(a2) ** 2)
+
+
+for ZS in (25 + 10j, 30.0):
+    ok("Pavs = |Vs|^2/8Rs (tai = ZS*, mang noi thang)", solve((0, 1, 1, 0), 2.0, ZS, np.conj(ZS))[1], 4 / (8 * np.real(ZS)), 1e-12)
+for SSx in (SS, S1, (P(.38, -158), P(.11, 54), P(3.5, 80), P(.40, -43))):
+    s11, s12, s21, s22 = SSx
+    for ZS, ZL in ((25 + 10j, 100 + 50j), (50.0, 40 - 30j), (30.0, 50.0)):
+        Vs = 2 * P(1, 20); GSx, GLx = gamma(ZS), gamma(ZL); Gi, Go = gin(SSx, GLx), gout(SSx, GSx)
+        Pavs = abs(Vs) ** 2 / (8 * np.real(ZS)); Pin, PL = solve(SSx, Vs, ZS, ZL)
+        ok("Pin = Pavs(1-|GS|^2)(1-|Gin|^2)/|1-GS Gin|^2", Pavs * (1 - abs(GSx) ** 2) * (1 - abs(Gi) ** 2) / abs(1 - GSx * Gi) ** 2, Pin, 1e-9)
+        GTs = (1 - abs(GSx) ** 2) / abs(1 - GSx * Gi) ** 2 * abs(s21) ** 2 * (1 - abs(GLx) ** 2) / abs(1 - s22 * GLx) ** 2
+        ok("GT (to A4) = PL/Pavs", GTs, PL / Pavs, 1e-9)
+        ok("GP (to A4) = PL/Pin", abs(s21) ** 2 * (1 - abs(GLx) ** 2) / ((1 - abs(Gi) ** 2) * abs(1 - s22 * GLx) ** 2), PL / Pin, 1e-9)
+        Pavn = solve(SSx, Vs, ZS, zof(conj(Go)))[1]
+        ok("GA (to A4) = Pavn/Pavs", abs(s21) ** 2 * (1 - abs(GSx) ** 2) / (abs(1 - s11 * GSx) ** 2 * (1 - abs(Go) ** 2)), Pavn / Pavs, 1e-9)
+        ok("GL cho san: GS = Gin*, GT = GP", GT(SSx, conj(Gi), GLx), GP(SSx, GLx), 1e-9)
+    ok("nguon, tai 50 ohm: Pin = Pavs(1-|S11|^2), GT = |S21|^2", solve(SSx, 1.0, 50.0, 50.0), (1 / 400 * (1 - abs(s11) ** 2), abs(s21) ** 2 / 400), 1e-12)
+
 # HK231 ngo vao: nguon 25 ohm (y=2) -> day giu |G| -> giao vong g cua dich -> stub giu g
 yS = (1 - P(.25, -120)) / (1 + P(.25, -120)); dd = np.linspace(0, .5, 500001); tt = np.tan(2 * np.pi * dd)
 yy_ = (2 + 1j * tt) / (1 + 2j * tt); k_ = np.where(np.diff(np.sign(yy_.real - yS.real)))[0]

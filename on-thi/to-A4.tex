@@ -143,7 +143,7 @@
 \Cot{1A}{\hopA}{
 \Hd{1}{Máy fx-580VN X, đơn vị}
 MENU 2 (số phức), góc Degree. \B{i}: ENG. \an: SHIFT ENG. $|\;|$: \mbox{SHIFT (}. Arg: OPTN 1. Liên hợp: OPTN 2. Ra $r\an\theta$: OPTN ↓ 1. Ra $a+bi$: OPTN ↓ 2. Cất: STO A…F, x, y, z. Góc âm: $1\g{(-72)}$.\par
-dB: công suất 10\,log, biên độ 20\,log. $P_{\tw{dBm}}=10\log(P/1\,\tw{mW})$.\par
+dB: công suất 10\,log, biên độ 20\,log. $P_{\tw{dBm}}=10\log(P/1\,\tw{mW})$. Cộng, trừ công suất bằng mW, không bằng dBm.\par
 \B{Đỉnh}: $P=|V|^2/2R$, $P_{avs}=|V_s|^2/8R_s$. \B{Hiệu dụng}: $|V|^2/R$, $|V_s|^2/4R_s$. Đề không nói: ghi “coi là biên độ đỉnh”.\par
 $\lambda=c/(f\sqrt{\varepsilon_r})$. $\beta l=360°\,l/\lambda$. Bớt $0,5\lambda$: Z giữ nguyên, \Do{V đổi dấu}.
 
@@ -155,7 +155,7 @@ $Z_{in}=Z_0\dfrac{Z_L+jZ_0t}{Z_0+jZ_Lt}$ \hfill $S=\dfrac{V_{\max}}{V_{\min}}=\d
 $V_{\max},V_{\min}=|V^+|(1\pm|\G|)$. Bụng: $Z=Z_0S$. Nút: $Z=Z_0/S$.\par
 $d_{\max}=\theta_L\lambda/720°$ (âm thì $+0,5\lambda$); $d_{\min}=d_{\max}\pm0,25\lambda$.\par
 $P_{\text{tới}}=|V^+|^2/2Z_0$; $\;P_{\text{px}}=|\G_L|^2P_{\text{tới}}$; $\;P_L=P_{\text{tới}}(1-|\G_L|^2)$\par
-\B{λ/4}: $Z_{in}=Z_0^2/Z_L$, $V_L=-jZ_0I_i$. \B{λ/2}: $Z_{in}=Z_L$, $V_L=-V_i$.\par
+\B{λ/4}: $Z_{in}=Z_0^2/Z_L=Z_0^2Y_L$ (thêm C song song ở tải: $Z_{in}$ thêm $+jZ_0^2\omega C$), $V_L=-jZ_0I_i$. \B{λ/2}: $Z_{in}=Z_L$, $V_L=-V_i$.\par
 Cuối \B{ngắn}: $Z_{in}=jZ_0t$. Cuối \B{hở}: $Z_{in}=-jZ_0/t$.
 
 \Hd{3}{Các bước: nguồn – dây – tải}
@@ -163,25 +163,20 @@ Cuối \B{ngắn}: $Z_{in}=jZ_0t$. Cuối \B{hở}: $Z_{in}=-jZ_0/t$.
 \buoc3 Sóng tới \B{tại tải}: $V^+=\dfrac{V_i}{1\g{\beta l}+\G_L\g{-\beta l}}$. \par
 \hspace*{3.4mm}Nếu $Z_s=Z_0$: $V^+=(V_s/2)\g{-\beta l}$, $\;P_L=P_{avs}(1-|\G_L|^2)$.\par
 \buoc4 $V_L=V^+(1+\G_L)$, $\;I_L=V^+(1-\G_L)/Z_0$.\par
-\buoc5 $P=\frac12\tw{Re}(VI^*)=\frac12|I|^2\,\tw{Re}Z$. Kiểm $P_{in}=P_L$.\par
-\mau{300 V, 50 Ω, dây 0,15λ, tải 75 Ω: $Z_{in}=41,25-j16,35$; $V_i=143,6\g{-11,5°}$; $V_L=180\g{-54°}$ V; $P_L=216$ W.}
+\buoc5 $P=\frac12\tw{Re}(VI^*)=\frac12|I|^2\,\tw{Re}Z$. Kiểm $P_{in}=P_L$. Nguồn phát $P_g=\frac12\tw{Re}(V_sI_i^*)=\frac12|I_i|^2R_s+P_{in}$.\par
+\mau{300 V, 50 Ω, dây 0,15λ, tải 75 Ω: $Z_{in}=41,25-j16,35$; $V_i=143,6\g{-11,5°}$; $V_L=180\g{-54°}$ V; $P_L=216$ W; $P_g=477,8$ W.}
 
 \Hd{4}{Nhánh rẽ, nhiều đoạn dây, nhiều nguồn}
 \buoc1 Từ \B{tải xa nhất} về nguồn: qua dây đổi sang $Z_{in}$, tại nút \B{cộng Y}. \buoc2 Tại nguồn: tính $V$ nút đầu. \buoc3 Đi ngược ra tải: mỗi đoạn làm lại bước 3–4 của mục 3.\par
 \bay{mỗi đoạn có $\G$, $V^+$ riêng; “tải” là mọi thứ ngay sau nó.}\par
-Cáp λ/2 nối hai nút: $V_B=-V_A$, dòng vào hai đầu bằng nhau.
+Cáp λ/2 nối hai nút: $V_B=-V_A$, dòng vào hai đầu bằng nhau.\par
+\B{Hai nguồn}: xếp chồng (tắt nguồn áp: nối tắt, giữ nội trở), cộng phasor. Hai cáp λ/2, hai nguồn ngược pha: gộp push-pull, balun.
 
 \Hd{5}{Biết $V_{\max}$, $V_{\min}$ và vị trí, tìm $Z_L$}
 $S=V_{\max}/V_{\min}$ → $|\G|$. Góc $\theta_L=720°d_{\max}/\lambda$, hoặc $720°d_{\min}/\lambda-180°$. Rồi $Z_L=Z_0\dfrac{1+\G_L}{1-\G_L}$. \mau{$S=4$, $d_{\max}=0,08\lambda$: $44,6+j70,7$.}
-
-\Hd{6}{Ít gặp (chương 1, 3)}
-\B{RLGC}: $\gamma^2=(R+j\omega L)(G+j\omega C)$, $Z_0^2=\dfrac{R+j\omega L}{G+j\omega C}$. Không hao: $Z_0=\sqrt{L/C}$, $v=1/\sqrt{LC}$. Có hao: $|\G(d)|=|\G_L|e^{-2\alpha d}$.\par
-\B{Quá độ}: $V_1^+=V_g\dfrac{Z_0}{R_g+Z_0}$; dội $\G_L$, $\G_g$…; $V_\infty=V_g\dfrac{R_L}{R_g+R_L}$.\par
-\B{ABCD}: nối tiếp $\mtx{cc}{1&Z\\0&1}$, song song $\mtx{cc}{1&0\\Y&1}$; nối tầng thì nhân theo thứ tự. $M=A+B/Z_0+CZ_0+D$:\par
-$S_{21}=2/M$, $\;S_{11}=(A+B/Z_0-CZ_0-D)/M$.
 }
 \Cot{1B}{\hopB}{
-\Hd{7}{Giấy Smith (không được ghi chú lên giấy)}
+\Hd{6}{Giấy Smith (không được ghi chú lên giấy)}
 \centerline{\HinhSmith}\vspace{.4mm}
 \buoc1 $z=Z/Z_0$: chấm giao vòng r, cung x; vẽ vòng SWR. Đọc $|\G|$ trên thước REFL. COEFF., góc trên vòng độ.\par
 \buoc2 Về nguồn $d$: \B{thuận kim đồng hồ}, WTG $+d/\lambda$ (quay $720°d/\lambda$). Về tải: trừ. WTG $=0,25-\theta/720°$.\par
@@ -189,7 +184,7 @@ $S_{21}=2/M$, $\;S_{11}=(A+B/Z_0-CZ_0-D)/M$.
 \buoc4 $d_{\max}=0,25-\text{WTG}_L$; $d_{\min}=0,5-\text{WTG}_L$ (âm thì $+0,5$). Đếm bụng, nút: cộng dần 0,5λ tới hết dây.\par
 \buoc5 Nối tiếp: theo vòng r. Song song: sang y, theo vòng g. \B{L nối tiếp, C song song: thuận kim}; hai loại kia ngược kim.
 
-\Hd{8}{Stub đơn (mắc song song nên làm với y)}
+\Hd{7}{Stub đơn (mắc song song nên làm với y)}
 \HinhStub\hfill\parbox[c]{46mm}{\raggedright
 \buoc1 $z_L$ → $y_L$, đọc WTG.\par
 \buoc2 Quay về nguồn tới vòng $g=1$: $y_d=1\pm jb$.}\par\vspace{.5mm}
@@ -199,24 +194,24 @@ $b=\dfrac{2|\G|}{\sqrt{1-|\G|^2}}$ \hfill \buoc3 $d=\text{WTG}(y_d)-\text{WTG}(y
 Trên Smith: hở đi từ WTG 0, ngắn từ 0,25, tới $jb_s$ ở vành ngoài.\par
 \buoc5 Kiểm $y(d)=\dfrac{y_L+jt}{1+jy_Lt}$. \B{Chọn}: hở lấy $b_s>0$, ngắn lấy $b_s<0$ thì $l<\lambda/4$. Sau phối hợp $P_L=P_{avs}$.\par
 Stub có $Z_{0s}\ne Z_0$: dùng $b'=b_sZ_{0s}/Z_0$.\par
-\B{Đích không phải tâm}: dây giữ $|\G|$, stub giữ g; tìm giao của vòng $|\G|$ và vòng g; thử cả hai thứ tự (dây–stub, stub–dây).\par
+\B{Đích không phải tâm}: dây giữ $|\G|$, stub giữ g; tìm giao của vòng $|\G|$ và vòng g; thử cả hai thứ tự (dây–stub, stub–dây). Vòng g cắt vòng $|\G|$ (SWR $S$) khi $1/S\le g\le S$.\par
 \mau{$z_L=0,5-j1$: $d$ 0,063, hở 0,340, ngắn 0,090; hoặc $d$ 0,207, hở 0,160, ngắn 0,410.}
 
-\Hd{9}{Mạng L (linh kiện L, C)}
+\Hd{8}{Mạng L (linh kiện L, C)}
 \hbox to \hsize{\HinhL1\hfil\HinhL2}\vspace{.4mm}
 \hbox to \hsize{\parbox[t]{48mm}{\raggedright\B{Nối tiếp sát tải}, cần $r_L\le1$\par $X=\pm\sqrt{r_L(1-r_L)}$\par $x=X-x_L$, $\;b=X/r_L$}\hfil\parbox[t]{47.5mm}{\raggedright\B{Song song sát tải}, cần $g_L\le1$\par $B=\pm\sqrt{g_L(1-g_L)}$\par $b=B-b_L$, $\;x=B/g_L$}}\par
 $x>0$: $L=xZ_0/\omega$. \hfill $x<0$: $C=1/(\omega|x|Z_0)$. \hfill $\omega=2\pi f$.\par
 $b>0$: $C=b/(\omega Z_0)$. \hfill $b<0$: $L=Z_0/(\omega|b|)$.\hfill\null\par
 Smith: phần tử sát tải đi tới \B{vòng ảnh}, đối xứng qua tâm, theo vòng 1 về tâm. \mau{$z_L=0,2-j0,8$: $(x;b)=(0,4;-2)$, $(1,2;2)$ hoặc $(1,549;-0,721)$, $(-1,549;-1,632)$.}
 
-\Hd{10}{Biến áp λ/4, stub đôi}
+\Hd{9}{Biến áp λ/4, stub đôi}
 \B{λ/4}: $Z_1=\sqrt{Z_0R}$. Tải phức: $d_{\max}$ thì $Z_1=Z_0\sqrt S$; $d_{\min}$, $Z_1=Z_0/\sqrt S$.\par
 \B{Stub đôi cách λ/8}, stub 1 tại tải, cần $g_L\le2$: $b_1=-b_L+1\pm\sqrt{2g_L-g_L^2}$; $\;y_1=y_L+jb_1$; $\;y_2=\dfrac{y_1+j}{1+jy_1}$; $\;b_2=-\tw{Im}\,y_2$.
 }
 \Trang{MẶT 1 · CÂU 1 · SMITH · PHỐI HỢP}{góc theo độ · V là biên độ đỉnh · $d$ đo từ tải về nguồn · $t=\tan\beta l$}\null\newpage
 % ===================== MAT 2 =====================
 \Cot{2A}{\hopA}{
-\Hd{11}{Ý nghĩa S (chép khi đề hỏi)}
+\Hd{10}{Ý nghĩa S (chép khi đề hỏi)}
 $a=V^+/\sqrt{Z_0}$: sóng vào. $b=V^-/\sqrt{Z_0}$: sóng ra. $b=Sa$.\par
 $S_{ij}=b_i/a_j$ khi \B{mọi cổng khác gắn tải $Z_0$} ($a_k=0$).\par
 $S_{ii}$: hệ số phản xạ ở cổng i; $|S_{ii}|^2$: phần công suất dội về.\par
@@ -224,67 +219,71 @@ $S_{ij}$: hệ số truyền từ j sang i; $|S_{ij}|^2$: công suất ra i chia
 \B{Thuận nghịch}: $S_{ij}=S_{ji}$ (cả pha). \B{Không tổn hao}: mỗi cột $\sum|S|^2=1$ \B{và} hai cột bất kỳ $\sum_kS_{ki}^*S_{kj}=0$.\par
 Dùng S vì cao tần khó tạo hở/ngắn thật, dễ gây dao động.
 
-\Hd{12}{Tính S từ mạch}
+\Hd{11}{Tính S từ mạch}
 Nguồn $V_s$ nội trở $Z_0$ ở cổng 1, gắn $Z_0$ ở mọi cổng khác:\par
 $S_{11}=\dfrac{Z_{in}-Z_0}{Z_{in}+Z_0}$, \quad $S_{21}=\dfrac{2V_2}{V_s}$. \quad \B{Dây} $Z_0$: $S_{11}=0$, $S_{21}=1\g{-\beta l}$.\par
 \B{Nối tiếp} $z$: $\dfrac{z}{z+2}$, $\dfrac{2}{z+2}$. \hfill \B{Song song} $y$: $\dfrac{-y}{y+2}$, $\dfrac{2}{y+2}$.\hfill\null\par
 \B{Suy hao A dB}, $k=10^{-A/20}$: \B{T} có hai R nối tiếp $Z_0\dfrac{1-k}{1+k}$, giữa song song $\dfrac{2Z_0k}{1-k^2}$. \B{Π} có hai R song song $Z_0\dfrac{1+k}{1-k}$, giữa nối tiếp $Z_0\dfrac{1-k^2}{2k}$. \mau{T 3 dB, 50 Ω: 8,58 và 141,4 Ω.}\par
 \B{FET đơn hướng}: $S_{12}=0$, $Z_{11}=R_i-j/\omega C_{gs}$, $Z_{22}=R_{ds}\parallel C_{ds}$, $S_{21}=\dfrac{2jZ_0Z_{22}\,g_m/\omega C_{gs}}{(Z_{11}+Z_0)(Z_{22}+Z_0)}$.
 
-\Hd{13}{Tải không phối hợp, công suất từng cổng}
+\Hd{12}{Tải không phối hợp, công suất từng cổng}
 \buoc1 $\G_k=(Z_k-Z_0)/(Z_k+Z_0)$; ngắn −1, hở +1. \buoc2 $a_1=V_s/(2\sqrt{Z_0})$ hoặc $|a_1|=\sqrt{2P_{\text{tới}}}$. \buoc3 Lượt 1: $b=Sa$. \buoc4 Tải dội $a_k=\G_kb_k$, nhân S \B{lần nữa}. \buoc5 Tải nhận $\frac12|b_k|^2(1-|\G_k|^2)$, về nguồn $\frac12|b_1|^2$, còn lại là mất trong mạng.\par
 $\G_{in}=S_{11}+\dfrac{S_{12}S_{21}\G_L}{1-S_{22}\G_L}$ \hfill $\G_{out}=S_{22}+\dfrac{S_{12}S_{21}\G_S}{1-S_{11}\G_S}$\hfill\null\par
 Mọi cổng phối hợp: $V_1=V_s/2$, $V_2=S_{21}V_1$, $P=|V|^2/2Z_0$.
 
-\Hd{14}{Nối thêm dây $Z_0$ dài $l_k$ vào cổng k}
+\Hd{13}{Nối thêm dây $Z_0$ dài $l_k$ vào cổng k}
 $S'_{ij}=S_{ij}\g{-(\theta_i+\theta_j)}$, $\;S'_{ii}=S_{ii}\g{-2\theta_i}$, $\;\theta_k=360°l_k/\lambda$ (không dây: 0). λ/4 → $-j$, λ/2 → $-1$. $|S|$, phối hợp, cách ly \B{không đổi}.
 
-\Hd{15}{Ba mạch hay ra}
+\Hd{14}{Ba mạch hay ra}
 \hbox to \hsize{\HinhWilk\hfil\parbox[c]{64mm}{\raggedright\B{Wilkinson} $S=\dfrac{-j}{\sqrt2}\mtx{ccc}{0&1&1\\1&0&0\\1&0&0}$ P2–P3 cách ly. Về P1: $\frac14|a_2+a_3|^2$; vào R: $\frac14|a_2-a_3|^2$.}}\par\vspace{.5mm}
 \hbox to \hsize{\B{Chia R:} $S=\dfrac12\mtx{ccc}{0&1&1\\1&0&1\\1&1&0}$\hfil\parbox[c]{55mm}{\raggedright Y: $R=Z_0/3$; Δ: $R=Z_0$. Mỗi ngõ \mbox{−6 dB}, mất 50\,\%, \B{không} cách ly, rộng băng.}}\par\vspace{.5mm}
 \hbox to \hsize{\HinhHyb\hfil\parbox[c]{63mm}{\raggedright\B{Hybrid} $S=\dfrac{-1}{\sqrt2}\mtx{cccc}{0&j&1&0\\j&0&0&1\\1&0&0&j\\0&1&j&0}$ Cách ly 1–4, 2–3. Tải giống nhau ở 2, 3: $S_{11}=0$, $S_{41}=j\G$.}}\par\vspace{.4mm}
-\B{Ứng dụng}: chia/gộp công suất, trích mẫu đo, cấp hai anten. Hai cáp λ/2 với hai nguồn ngược pha: gộp push-pull, balun.
+\B{Ứng dụng}: chia/gộp công suất, trích mẫu đo, cấp hai anten.
 
-\Hd{16}{Ít gặp: vòng ổn định (chữ A…E ở mục 19)}
-Mặt $\G_L$: tâm $\dfrac{\lh{D-E\lh A}}{|D|^2-|E|^2}$, bán kính $\dfrac{|BC|}{\bigl||D|^2-|E|^2\bigr|}$. Mặt $\G_S$: đổi A với D. $|A|,|D|<1$ thì phía chứa tâm giấy ổn định.
+\Hd{15}{File .s2p: ý (a), chép khi đề hỏi}
+Dòng \texttt{!} là chú thích (linh kiện, phân cực). \mbox{\texttt{\# GHz S MA R 50}}: $f$ theo GHz, tham số S, ghi mô-đun và góc (độ), $Z_0=50$ Ω.\par
+\B{Bảng S}: $f$, $S_{11}$, \Do{$S_{21}$, $S_{12}$}, $S_{22}$ (mỗi S hai cột), cổng kia gắn 50 Ω. $S_{11}$, $S_{22}$: phản xạ ở ngõ vào, ra. $S_{21}$, $S_{12}$: truyền thuận, ngược.\par
+\B{Bảng nhiễu}: $f$, $F_{\min}$ (dB), $\G_{opt}$ ($\G_S$ để có $F_{\min}$), $r_n=R_n/50$.\par
+\bay{$S_{21}$ đứng \B{trước} $S_{12}$; khoanh đúng hàng tần số.}
 }
 \Cot{2B}{\hopB}{
-\Hd{17}{File .s2p: ý (a), chép khi đề hỏi}
-\texttt{\# GHz S MA R 50}: tần số GHz; tham số tán xạ; ghi mô-đun rồi góc (độ); chuẩn 50 Ω. Dòng \texttt{!}: chú thích ($V_{ds}$, $I_d$).\par
-Cột: $f$ | $S_{11}$ phản xạ vào | \Do{$S_{21}$ độ lợi thuận} | $S_{12}$ lọt ngược | $S_{22}$ phản xạ ra (cổng kia gắn 50 Ω).\par
-Bảng nhiễu: $f$ | $F_{\min}$ (dB) | $\G_{opt}$ | $r_n=R_n/50$.\par
-\bay{$S_{21}$ đứng \B{trước} $S_{12}$; khoanh đúng hàng tần số.}
 
-\Hd{18}{Độ lợi, công suất: ý (b)}
+
+\Hd{16}{Công suất, độ lợi: ý (b)}
 \centerline{\HinhKD}\vspace{.4mm}
-$G_T=\dfrac{P_L}{P_{avs}}=\dfrac{1-|\G_S|^2}{|1-\G_S\G_{in}|^2}\;|S_{21}|^2\;\dfrac{1-|\G_L|^2}{|1-S_{22}\G_L|^2}$\par
-\B{Nguồn, tải 50 Ω}: $G_T=|S_{21}|^2$, tức $20\log|S_{21}|$ dB.\par
-$P_L=G_TP_{avs}$, hay $P_L$(dBm) = $P_{avs}$(dBm) + $G_T$(dB).\par
-$G_{TU}$: thay $\G_{in}$ bằng $S_{11}$. $\;G_P=P_L/P_{in}$: là $G_T$ khi $\G_S=\G_{in}^*$. $\;G_A=P_{avn}/P_{avs}$: là $G_T$ khi $\G_L=\G_{out}^*$.
+$P_{avs}=\dfrac{|V_s|^2}{8R_s}$ (đỉnh) \hfill $P_{in}=P_{avs}\dfrac{(1-|\G_S|^2)(1-|\G_{in}|^2)}{|1-\G_S\G_{in}|^2}$\par
+$G_T=\dfrac{P_L}{P_{avs}}=\dfrac{1-|\G_S|^2}{|1-\G_S\G_{in}|^2}\;|S_{21}|^2\;\dfrac{1-|\G_L|^2}{|1-S_{22}\G_L|^2}=G_SG_0G_L$\par
+$G_P=\dfrac{P_L}{P_{in}}=\dfrac{|S_{21}|^2(1-|\G_L|^2)}{(1-|\G_{in}|^2)\,|1-S_{22}\G_L|^2}$ \hfill chỉ theo $\G_L$\par
+$G_A=\dfrac{P_{avn}}{P_{avs}}=\dfrac{|S_{21}|^2(1-|\G_S|^2)}{|1-S_{11}\G_S|^2\,(1-|\G_{out}|^2)}$ \hfill chỉ theo $\G_S$\par
+$P_L=G_TP_{avs}=G_PP_{in}$; $\;P_L$(dBm) $=P_{avs}$(dBm) $+\,G_T$(dB).\par
+\B{Nguồn, tải 50 Ω}: $G_T=|S_{21}|^2$, $P_{in}=P_{avs}(1-|S_{11}|^2)$. $G_{TU}$: $S_{11}$ thay $\G_{in}$.
 
-\Hd{19}{Ổn định, lợi lớn nhất: ý (c), bấm máy}
-Cất $S_{11}$→A, \Do{$S_{12}$→B, $S_{21}$→C}, $S_{22}$→D. Gạch trên = liên hợp.\par
-\buoc1 $\Delta=AD-BC$ → E. \hfill \buoc2 $K=\dfrac{1-|A|^2-|D|^2+|E|^2}{2|BC|}$\hfill\null\par
-\B{K > 1 và |Δ| < 1: ổn định vô điều kiện} (phải ghi). K < 1: \B{có thể} mất ổn định, chọn $\G_S$, $\G_L$ để $|\G_{in}|$, $|\G_{out}|<1$.\par
-\buoc3 $C_1=A-E\lh D$ → x. \hfill \buoc4 $B_1=1+|A|^2-|D|^2-|E|^2$ → y.\par
-\buoc5 $\G_{MS}=\dfrac{y-\sqrt{y^2-4|x|^2}}{2x}$ → F. \hfill \buoc6 $\lh{\G_{ML}}=D+\dfrac{BCF}{1-AF}$; $\;\G_{ML}$ → z.\par
-\buoc7 Thử: $A+\dfrac{BCz}{1-Dz}$ phải ra $\lh F$. \hfill $Z_S,Z_L=50\dfrac{1+\G}{1-\G}$.\par
-\buoc8 $G_{T\max}=\dfrac{|C|}{|B|}\left(K-\sqrt{K^2-1}\right)$, đổi dB: 10 log.\par
-\B{$S_{12}=0$}: $\G_S=S_{11}^*$, $\G_L=S_{22}^*$, $G_{\max}=\dfrac{|S_{21}|^2}{(1-|S_{11}|^2)(1-|S_{22}|^2)}$.\par
-\B{$\G_S$ cho sẵn}: $\G_L=\G_{out}^*$, thay vào $G_T$.
+\Hd{17}{Thiết kế lợi lớn nhất: ý (c), 4 bước}
+Máy: $S_{11}$→A, \Do{$S_{12}$→B, $S_{21}$→C}, $S_{22}$→D, $\Delta$→E.\par
+\buoc1 \B{Ổn định}: $\Delta=S_{11}S_{22}-S_{12}S_{21}$ \hfill $K=\dfrac{1-|S_{11}|^2-|S_{22}|^2+|\Delta|^2}{2|S_{12}S_{21}|}$\par
+\B{K > 1 và |Δ| < 1: ổn định vô điều kiện} (phải ghi), dùng SCM. K < 1: \B{có thể} mất ổn định, không có SCM.\par
+\buoc2 \B{SCM}: $B_1=1+|S_{11}|^2-|S_{22}|^2-|\Delta|^2$, \hfill $C_1=S_{11}-\Delta S_{22}^*$\par
+$\G_{MS}=\dfrac{B_1-\sqrt{B_1^2-4|C_1|^2}}{2C_1}$ \hfill Kiểm $\G_{in}(\G_{ML})=\G_{MS}^*$.\par
+$\G_{ML}$: đổi 1↔2, $B_2=1+|S_{22}|^2-|S_{11}|^2-|\Delta|^2$, $\;C_2=S_{22}-\Delta S_{11}^*$.\par
+\buoc3 $G_{T\max}=\dfrac{1}{1-|\G_{MS}|^2}\,|S_{21}|^2\,\dfrac{1-|\G_{ML}|^2}{|1-S_{22}\G_{ML}|^2}$, 10 log ra dB.\par
+\hspace*{3.4mm}Kiểm $G_{T\max}=\dfrac{|S_{21}|}{|S_{12}|}\bigl(K-\sqrt{K^2-1}\bigr)$. \hfill \buoc4 Mạch phối hợp: mục 18.\par
+\B{$S_{12}=0$}: ổn định khi $|S_{11}|,|S_{22}|<1$ (không dùng K). $\G_S=S_{11}^*$, $\G_L=S_{22}^*$, $G_{\max}=|S_{21}|^2/[(1-|S_{11}|^2)(1-|S_{22}|^2)]$.\par
+\B{Bỏ qua $S_{12}$} (đề cho, hoặc U nhỏ): $U=\dfrac{|S_{11}S_{12}S_{21}S_{22}|}{(1-|S_{11}|^2)(1-|S_{22}|^2)}$;\par
+$\G_S=S_{11}^*$, $\G_L=S_{22}^*$ thì $(1+U)^{-2}<G_T/G_{TU}<(1-U)^{-2}$.\par
+\B{$\G_S$ cho sẵn}: $\G_L=\G_{out}^*$, $G_T=G_A$. \hfill \B{$\G_L$ cho sẵn}: $\G_S=\G_{in}^*$, $G_T=G_P$.
 
-\Hd{20}{Net\_G, Net\_D: dùng lại mục 8, 9}
+\Hd{18}{Net\_G, Net\_D: dùng lại mục 7, 8}
 \buoc1 \B{Tải ảo} $\G_v=\Do{\G_{MS}^*}$ (Net\_G), $\Do{\G_{ML}^*}$ (Net\_D); $z_v=\dfrac{1+\G_v}{1-\G_v}$.\par
 \buoc2 Phối hợp $z_v$ về tâm. Đoạn $d$ (linh kiện “sát tải”) nằm \B{sát transistor}, stub ở phía 50 Ω. \buoc3 Vẽ sơ đồ, ghi $d$, $l$.\par
-\buoc4 Kiểm: từ tâm cộng $jb_s$, quay $d$ thuận kim phải tới $y=50/Z_S$.\par
-\B{Nguồn/tải khác 50 Ω}: xuất phát từ $y$ của nguồn thật, đích $\G_S$ (mục 8, đích không phải tâm).
+\buoc4 Kiểm: từ tâm cộng $jb_s$, quay $d$ thuận kim tới $y=50/Z_S$.\par
+\B{Nguồn, tải khác 50 Ω}: từ $y$ của đầu thật tới đích $\G_S$, $\G_L$ (mục 7).
 
-\Hd{21}{Nhiễu: ý (d)}
+\Hd{19}{Nhiễu: ý (d)}
 $F=F_{\min}+\dfrac{4r_n|\G_S-\G_{opt}|^2}{(1-|\G_S|^2)\,|1+\G_{opt}|^2}$ \hfill \Do{F là số lần: $10^{\tw{dB}/10}$}\par
-\B{Thấp nhất} là $F_{\min}$ khi $\G_S=\G_{opt}$: cực G nhìn về nguồn thấy $Z_{opt}=50(1+\G_{opt})/(1-\G_{opt})$. Khi đó $\G_L=\G_{out}^*$, lợi nhỏ hơn $G_{T\max}$. NF không phụ thuộc $\G_L$.\par
+\B{Thấp nhất} là $F_{\min}$ khi $\G_S=\G_{opt}$ (cực G nhìn về nguồn thấy $Z_{opt}$). Khi đó $\G_L=\G_{out}^*$, lợi nhỏ hơn $G_{T\max}$; NF không phụ thuộc $\G_L$.\par
 Friis: $F=F_1+(F_2-1)/G_1+(F_3-1)/G_1G_2$. Cáp hao L: $F=L$.
 
-\Hd{22}{Số tự kiểm ($d$, $l$ stub hở, theo λ)}
+\Hd{20}{Số tự kiểm ($d$, $l$ stub hở, theo λ)}
 {\fontsize{9pt}{4.8mm}\selectfont\setlength{\tabcolsep}{0pt}
 \begin{tabular*}{\hsize}{@{\extracolsep{\fill}}lllllll@{}}
 $S_{11}$ & $K$ & $\G_{MS}$ & $\G_{ML}$ & dB & Net\_G $d$; $l$ & Net\_D $d$; $l$\\\hline
