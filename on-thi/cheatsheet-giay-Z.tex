@@ -1,0 +1,114 @@
+% Cheatsheet EE3025 (ban goc: cheatsheet-goc.pdf), chinh lai cho giay Smith chi co luoi Z.
+% Bien dich: pdflatex cheatsheet-giay-Z.tex (chay 2 lan). Nen la ban goc; chi de phan viet lai len tren:
+%   mat 1 cot 3 (ca cot) | mat 1 cot 1: 2 dong | mat 1 cot 2: muc kiem tra stub | mat 2 cot 3: 3 ghi chu them
+\documentclass{article}
+\usepackage[paperwidth=841.89bp,paperheight=595.276bp,margin=0bp]{geometry}
+\usepackage[utf8]{vietnam}
+\usepackage{amsmath,amssymb,graphicx,tikz,enumitem}
+\pagestyle{empty}\parindent0pt\parskip0pt
+\DeclareMathSizes{6}{6}{5}{5}
+\font\fTieuDe=vnbx7 at 7.35pt
+\font\fMuc=vnbx7 at 6.3pt
+\newcommand\chu{\fontsize{6}{7.08bp}\selectfont}
+\newcommand\Goc{cheatsheet-goc.pdf}
+\newcommand\G{\Gamma}
+\newcommand\s[1]{_{\mathrm{#1}}}
+\newcommand\dich{_{\text{đích}}}
+\newcommand\cu{_{\text{cũ}}}
+\newcommand\vong[1]{\lvert #1\rvert}
+\newcommand\Muc[1]{\par\vspace{1.5bp}{\fMuc #1}\par\vspace{.3bp}}
+\newcommand\Nho[1]{\par\vspace{.5bp}{\bfseries\boldmath #1}\par}
+\setlist{nosep,topsep=0pt,partopsep=0pt,itemsep=.55bp}
+\setlist[itemize]{leftmargin=7.5bp,labelsep=3.6bp,label=\raisebox{.1ex}{\tiny$\bullet$}}
+\setlist[enumerate]{leftmargin=9.4bp,labelsep=2.9bp,label=\arabic*.}
+% lop phu len trang goc: toa do bp, goc tren trai, y huong xuong
+\newenvironment{Trang}[1]{\begin{tikzpicture}[remember picture,overlay,x=1bp,y=-1bp,shift={(current page.north west)},every node/.style={outer sep=0pt}]
+  \node[anchor=north west,inner sep=0] at (0,0) {\includegraphics[page=#1]{\Goc}};}{\end{tikzpicture}}
+\newcommand\Xoa[4]{\fill[white] (#1,#2) rectangle (#3,#4);}
+\newcommand\Dong[4]{\node[anchor=base west,inner sep=0,text width=#3bp,align=justify] at (#1,#2+.65) {\chu #4};}
+
+\begin{document}
+\begin{Trang}{1}
+% ---------- cot 1: dieu kien suy hao, dieu kien cong suat cuc dai
+\Xoa{194}{384.6}{197}{386.4}
+\Dong{196.4}{385.7}{80}{(chỉ khi $Z_L=Z_0$).}
+\Xoa{20.8}{490.2}{278}{499.2}
+\Dong{21.1}{496.2}{256}{Truyền công suất cực đại: $Z\s{in}=Z_S^*$ (hay $Z_L=Z\s{Th}^*$) $\Rightarrow P_{L,\max}=P\s{avs}$.}
+% ---------- cot 2: kiem tra stub
+\Xoa{286}{529.2}{555}{564}
+\node[anchor=north west,inner sep=0] at (287,530.3) {\begin{minipage}[t]{265.4bp}\chu
+\begin{enumerate}[leftmargin=10.6bp]
+\item Từ $z_L$ đọc $\G_L$, VSWR, $d_{\max}$, $d_{\min}$ trên đồ thị Smith; đối xứng qua $O$ được $y_L$.
+\item Quay WTG từ $y_L$ đoạn $d\s{stub}$ đọc $y(d\s{stub})$; tra stub (chú ý SC/OC!) đọc $y\s{stub}$.
+\item Cộng $y_t=y(d\s{stub})+y\s{stub}$: nếu $b_t$ cộng gấp đôi thay vì triệt tiêu $\Rightarrow$ stub sai dấu: giữ loại SC/OC, đổi $l\to0.5\lambda-l$. (Nhầm SC với OC thì $y\s{stub}$ thành $1/y\s{stub}$.) VSWR sau stub đọc từ đường tròn qua $y_t$.
+\end{enumerate}\end{minipage}};
+% ---------- cot 3: viet lai toan bo cho giay Z
+\Xoa{560}{16.6}{841}{595}
+\node[anchor=base west,inner sep=0] at (563.3,25.8) {\fTieuDe 3. Đồ thị Smith (giấy {\boldmath\fontsize{7}{7}\selectfont$Z$}) \& Phối hợp trở kháng};
+\draw[line width=.4bp] (563.4,29.9)--(827.3,29.9);
+\node[anchor=north west,inner sep=0] at (563.3,33.2) {\begin{minipage}[t]{264bp}\chu
+\Muc{Quy ước đọc trên giấy Smith {\boldmath\fontsize{6}{6}\selectfont$Z$} (chỉ in lưới {\boldmath\fontsize{6}{6}\selectfont$r$, $x$})}
+\begin{itemize}
+\item Chuẩn hóa: $z=Z/Z_0=r+jx$, $y=YZ_0=g+jb=1/z$. Đổi $z\leftrightarrow y$: \textbf{đối xứng qua tâm} $O$ ($180^\circ$, $\pm0.25\lambda$); đọc $y$ trên \textbf{cùng lưới}: vòng $r$ là $g$, cung $x$ là $b$.
+\item \textbf{Điểm {\boldmath$z$}:} cực trái ($0\lambda$ WTG, $\pm180^\circ$) là $z=0$ (SC); cực phải ($0.25\lambda$ WTG, $0^\circ$) là $z=\infty$ (OC). Nửa trên: $+jx$ (cảm); nửa dưới: $-jx$ (dung).
+\item \textbf{Điểm {\boldmath$y$}:} cực trái ($0\lambda$ WTG) là $y=0$ \textbf{(OC)}; cực phải ($0.25\lambda$ WTG) là $y=\infty$ \textbf{(SC)}. Nửa trên: $+jb$ \textbf{(dung)}; nửa dưới: $-jb$ \textbf{(cảm)}.
+\item \textbf{Tọa độ {\boldmath$\G$}:} đo tại \textbf{điểm {\boldmath$z$}}: góc $\theta$ trên vòng độ, $\vong{\G}$ trên thước \textit{RFL. COEFF}.
+\item \textbf{VSWR:} quay tròn $\vong{\G}=$ const cắt trục thực phải tại $r>1\Rightarrow$ VSWR $=r$.
+\item \textbf{Dịch chuyển trên dây:} về \textbf{nguồn (WTG) = cùng chiều kim đồng hồ (CW)}; về \textbf{tải (WTL) = ngược chiều (CCW)}. Đủ 1 vòng $=0.5\lambda$.
+\item \textbf{Tìm {\boldmath$d_{\max},d_{\min}$}:} từ {\boldmath$z_L$} \textbf{(không phải {\boldmath$y_L$})} quay WTG trên vòng $\vong{\G}=$ const: gặp trục thực phải ($r>1$, $0.25\lambda$) là $d_{\max}$; gặp trục thực trái ($r<1$, $0\lambda$) là $d_{\min}$. Hiệu vạch WTG $=d/\lambda$ ($+0.5\lambda$ nếu âm).
+\end{itemize}
+\vspace{1.6bp}{\setlength{\fboxsep}{2bp}\setlength{\fboxrule}{.4bp}\fbox{\begin{minipage}{259.2bp}\chu
+\textbf{Kiểm stub bằng máy} ($y\s{stub}=jb$; $l$ âm thì $+0.5\lambda$; SC và OC chênh $0.25\lambda$):\par
+OC: $y=+j\tan(\beta l)$, $l=\frac{\arctan b}{360^\circ}\lambda$. \hfill SC: $y=-j\cot(\beta l)$, $l=\frac{\arctan(-1/b)}{360^\circ}\lambda$.
+\end{minipage}}}\par
+\Muc{PHTK 1: Một dây chêm song song (Single-Stub, cùng {\boldmath\fontsize{6}{6}\selectfont$Z_0$})}
+\centerline{\includegraphics[page=1,viewport=612 370 782 406.4,clip]{\Goc}}\vspace{-1.2bp}
+\Nho{TH chuẩn --- đưa $Z_L$ về $Z_0$ ($\G\dich=0$, $y\dich=1$):}
+\begin{enumerate}
+\item Chấm $z_L$, vẽ vòng $\vong{\G}=$ const, đối xứng qua $O\to y_L$. \textbf{Từ đây mọi điểm là {\boldmath$y$}.}
+\item Quay $y_L$ \textbf{WTG (CW)} theo vòng $\vong{\G}=$ const cắt vòng $g=1$ (\textbf{vòng {\boldmath$r=1$} in sẵn}) tại 2 nghiệm $y_1=1\pm jb$, $b=2\vong{\G}/\sqrt{1-\vong{\G}^2}$. Quãng đường WTG từ $y_L$ tới $y_1\Rightarrow{}$\textbf{d} ($+0.5\lambda$ nếu âm). \textit{(Chọn nghiệm có $l$ hoặc $d$ ngắn nhất theo đề.)}
+\item Stub cần tạo $y\s{stub}=-(\pm jb)=\mp jb$ để triệt tiêu phần ảo về $1+j0$.
+\item Tìm $l$ trên vòng ngoài cùng, đi \textbf{WTG (CW)} đến vạch $y\s{stub}$ (\textbf{{\boldmath$+jb$} ở nửa trên}):
+ \begin{itemize}
+ \item \textbf{SC (ngắn mạch):} từ $y=\infty$ (\textbf{cực phải}, $0.25\lambda$ WTG) $\to$ vạch $y\s{stub}$.
+ \item \textbf{OC (hở mạch):} từ $y=0$ (\textbf{cực trái}, $0\lambda$ WTG) $\to$ vạch $y\s{stub}$.
+ \end{itemize}
+\end{enumerate}
+\Nho{TH tổng quát --- đưa $Z\cu$ về $\G\dich\neq0$ ($y\dich=g_t+jb_t$):}
+\begin{enumerate}
+\item Chấm $z\cu$ và $z\dich$ (hoặc $\G\dich$), lấy đối xứng qua $O$ cả hai $\to y\cu$, $y\dich$.
+\item \textbf{Stub giữa dây chính và tải (sau đoạn {\boldmath$d$} tính từ tải):} quay $y\cu$ \textbf{WTG} trên $\vong{\G\cu}=$ const cắt vòng $g=g_t$ tại $y_1=g_t+jb_1\Rightarrow{}$\textbf{d}; sau đó $y\s{stub}=y\dich-y_1=j(b_t-b_1)\Rightarrow{}$\textbf{l}.
+\item \textbf{Stub sát tải (song song trước, đoạn {\boldmath$d$} ở sau):} quay $y\dich$ \textbf{WTL (CCW)} trên $\vong{\G\dich}=$ const cắt vòng $g=g\cu$ tại $y_1=g\cu+jb_1$; $y\s{stub}=y_1-y\cu\Rightarrow{}$\textbf{l}; quãng đường \textbf{d} đọc \textbf{WTG} từ $y_1$ tới $y\dich$.
+\item \textit{Không giao} (cần $1/\mathrm{VSWR}\le g\le\mathrm{VSWR}$): đổi cấu trúc stub còn lại.
+\item \textbf{Khuếch đại (cả L--C):} coi $Z_S$ (hoặc $Z_L$) là tải, đi về phía transistor ra $\G_{MS}$ (hoặc $\G_{ML}$); nếu bằng $Z_0$ thì $y\cu=1$, dùng cách 3. \textit{Cách khác khi bằng $Z_0$:} coi $\G_{MS}^*$ (hoặc $\G_{ML}^*$) là tải, đưa về $Z_0$; phần tử sát tải nằm sát transistor.
+\end{enumerate}
+\Muc{PHTK 2: Phần tử tập trung {\boldmath\fontsize{6}{6}\selectfont$L$--$C$} (dạng chữ L)}
+\centerline{\includegraphics[page=1,viewport=604 159.5 787 186.5,clip]{\Goc}}\vspace{.8bp}
+\begin{itemize}
+\item \textbf{Nối tiếp {\boldmath$jX$} (điểm {\boldmath$z$}, theo vòng {\boldmath$r$}):} $+jX$ ($L$) đi \textbf{CW}; $-jX$ ($C$) đi \textbf{CCW}.
+\item \textbf{Song song {\boldmath$jB$} (điểm {\boldmath$y$}, theo vòng {\boldmath$g$}):} $+jB$ ($C$) đi \textbf{CW}; $-jB$ ($L$) đi \textbf{CCW}.
+\item \textbf{Vòng ảnh của vòng {\boldmath$k$}} (vòng $k$ lấy đối xứng qua $O$): tâm trên trục thực, bên trái $O$ một đoạn $\frac{k}{1+k}R$, bán kính $\frac{1}{1+k}R$ ($R$: bán kính đồ thị).
+\end{itemize}
+\Nho{$z\cu\to z\dich=r_t+jx_t$, $y\dich=g_t+jb_t$ (về $Z_0$: $r_t=g_t=1$, $x_t=b_t=0$):}
+\begin{enumerate}
+\item \textbf{Cấu trúc (a):} từ $z\cu$ đi vòng $r=r\cu$ cắt \textbf{vòng ảnh của {\boldmath$g_t$}} tại $z_1$; đối xứng qua $O\to y_1=g_t+jb_1$. Có $x=\mathrm{Im}(z_1-z\cu)$, $b=b_t-b_1$. \textit{Máy:} $\mathrm{Im}\,z_1=\pm\sqrt{r\cu/g_t-r\cu^2}$, $b_1=-\mathrm{Im}\,z_1\,g_t/r\cu$.
+\item \textbf{Cấu trúc (b):} từ $y\cu$ đi vòng $g=g\cu$ cắt \textbf{vòng ảnh của {\boldmath$r_t$}} tại $y_1$; đối xứng qua $O\to z_1=r_t+jx_1$. Có $b=\mathrm{Im}(y_1-y\cu)$, $x=x_t-x_1$. \textit{Máy:} $\mathrm{Im}\,y_1=\pm\sqrt{g\cu/r_t-g\cu^2}$, $x_1=-\mathrm{Im}\,y_1\,r_t/g\cu$.
+\item \textit{Vô nghiệm:} về $Z_0$, nếu $r\cu>1$ thì (a) vô nghiệm $\to$ dùng (b); nếu $g\cu>1$ thì (b) vô nghiệm $\to$ dùng (a). Thường có \textbf{2 nghiệm}.
+\item \textbf{Đổi ra giá trị thực} ($\omega=2\pi f$):
+ \begin{itemize}
+ \item Nối tiếp ($X=xZ_0$): $X>0\Rightarrow L=X/\omega$; \enspace $X<0\Rightarrow C=1/(\omega|X|)$.
+ \item Song song ($B=b/Z_0$): $B>0\Rightarrow C=B/\omega$; \enspace $B<0\Rightarrow L=1/(\omega|B|)$.
+ \end{itemize}
+\end{enumerate}
+\Muc{Ghi chú nộp bài đồ thị Smith \& quy đổi}
+\begin{itemize}
+\item Ghi rõ giao điểm, chiều quay (WTG/WTL), số đọc $z,y$, vạch $\lambda$, hiệu $d,l$. $(r\angle\theta^\circ)^*=r\angle{-\theta^\circ}$; $1$ nH $=10^{-9}$ H, $1$ pF $=10^{-12}$ F, $1$ GHz $=10^9$ Hz.
+\end{itemize}
+\end{minipage}};
+\end{Trang}\null\newpage
+\begin{Trang}{2}
+\node[anchor=base west,inner sep=0] at (745.8,107.9) {\chu Cột: $S_{11}$, {\boldmath$S_{21}$, $S_{12}$}, $S_{22}$.};
+\Dong{690}{288.5}{137}{$K<1$: căn âm, không có $\G_{MS}$, $\G_{ML}$.}
+\Dong{652}{391.2}{176}{Ổn định khi $|S_{11}|,|S_{22}|<1$ (không dùng $K$).}
+\end{Trang}\null
+\end{document}

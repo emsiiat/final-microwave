@@ -1,0 +1,376 @@
+% Ban CHU VIET TAY cua to-A4-moi.tex (ban FINAL). File nay do hinh/src/viet-tay/tao_tex.py sinh ra: dung sua tay.
+% Than bai giong het to-A4-moi.tex, chi khac kieu chu, mau muc va khung. Cach dung lai: xem hinh/src/viet-tay/README.md
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=0mm]{geometry}
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\usepackage{icomma}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\setmainfont{TayChu}[Path=hinh/src/viet-tay/,Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,Contextuals=Alternate]
+\setmonofont{TayChu}[Path=hinh/src/viet-tay/,Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,Contextuals=Alternate]
+\setmathfont{TayToan-Regular.otf}[Path=hinh/src/viet-tay/]
+\setmathfont{TayToan-Regular.otf}[Path=hinh/src/viet-tay/,range=up]
+\pagestyle{empty}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\definecolor{do}{HTML}{C8102E}
+\definecolor{mo}{gray}{0.62}
+\definecolor{muc}{HTML}{1D3E8F}% muc xanh: than bai
+\definecolor{den}{HTML}{1A1A1A}% muc den: tieu de, chu dam, net hinh
+\AtBeginDocument{\color{muc}}
+\tikzset{every picture/.append style={color=den},every node/.append style={text=muc}}
+\newcommand{\dam}{\color{den}}% chu dam: muc den, trong cau do thi giu do
+
+% ---- co chu
+\DeclareMathSizes{8}{8}{6.1}{5.2}
+\newcommand{\Co}{\fontsize{8pt}{9.5pt}\selectfont\lineskip=0.3mm\lineskiplimit=0.2mm}
+\newlength{\W}\setlength{\W}{97.5mm}
+\NewDocumentCommand{\Hd}{mmO{}}{\par\vspace{0.6mm}{\setlength{\fboxsep}{.6pt}\setlength{\fboxrule}{.5pt}\fcolorbox{den}{white}{\color{den}\bfseries #1}}\;{\color{den}\bfseries #2}#3\;{\color{den}\leaders\hrule height 0.95mm depth -0.8mm\hfill}\null\par\nobreak\vspace{0.15mm}}
+\newlength{\rDa}\newlength{\sDa}% gach chan nam duoi moi chi so
+\newcommand{\Da}[2]{\par\vspace{0.3mm}\settowidth{\rDa}{\bfseries\,#1\;\;#2}\settodepth{\sDa}{\bfseries\,#1\;\;#2}{\color{den}\hbox to \hsize{\rlap{\vrule height -\dimexpr\sDa+.3pt\relax depth \dimexpr\sDa+.75pt\relax width \rDa}\bfseries\,#1\;\;#2\hfil}}\par\nobreak}
+\newcommand{\bay}[1]{{\let\dam\relax\color{do}\textbf{Bẫy:} #1}}
+\newcommand{\Do}[1]{{\let\dam\relax\color{do}#1}}
+\newcommand{\mau}[1]{\textbf{\dam Thử:} #1}
+\newcommand{\may}[1]{\textbf{\dam Máy:} #1}
+\newcommand{\G}{\Gamma}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\B}[1]{\textbf{\dam #1}}
+\newcommand{\g}[1]{\angle{#1}}
+\newcommand{\buoc}[2]{\par\hangindent=3.5mm\hangafter=1\noindent\makebox[3.5mm][l]{\bfseries\color{den}#1.}#2\par}
+\newcommand{\mtx}[2]{{\setlength{\arraycolsep}{1.3pt}\renewcommand{\arraystretch}{0.86}\left[\begin{array}{#1}#2\end{array}\right]}}
+\newcommand{\an}{\ensuremath{\angle}}
+\newcommand{\tw}[1]{\mathrm{#1}}
+\newcommand{\cat}[1]{\,→\,\textbf{\dam #1}}
+
+% ---- dung hai cot thanh hop, bao chieu cao that, roi dat len trang
+\newsavebox{\hopA}\newsavebox{\hopB}
+\newcommand{\Cot}[3]{% #1 ten, #2 hop, #3 noi dung
+  \global\setbox#2\vtop{\hsize=\W\Co\raggedright\hyphenpenalty=10000 #3}%
+  \typeout{COT #1: cao \the\dimexpr\ht#2+\dp#2\relax\space (toi da 281mm = 799.5pt)}}
+\newcommand{\Trang}[2]{% #1 tieu de trai, #2 ghi chu phai
+  \begin{tikzpicture}[remember picture,overlay,shift={(current page.north west)}]
+    \node[anchor=north west,inner sep=0] at (5.5mm,-5.4mm) {\parbox{199mm}{\fontsize{8.6pt}{10pt}\selectfont{\setlength{\fboxsep}{1.2pt}\fcolorbox{do}{white}{\color{do}\bfseries FINAL}}\;\;\textbf{\color{den}#1}\hfill #2}};
+    \draw[mo,line width=.4pt] (105mm,-11.4mm)--(105mm,-291mm);
+    \node[anchor=north west,inner sep=0] at (5.5mm,-10.6mm) {\box\hopA};
+    \node[anchor=north west,inner sep=0] at (107mm,-10.6mm) {\box\hopB};
+  \end{tikzpicture}}
+
+% ================= HINH =================
+\newcommand{\HinhDay}{\begin{tikzpicture}[x=.92mm,y=.68mm,line width=.6pt,font=\footnotesize,baseline=(current bounding box.center)]
+  \draw (0,0)--(0,8)--(4,8) (4,6.8) rectangle (10,9.2) (10,8)--(15,8);
+  \filldraw[fill=white] (0,4) circle (1.7mm); \node at (0,4){\scriptsize$\sim$};
+  \draw[line width=1.5pt] (15,8)--(50,8) (15,0)--(50,0);
+  \draw (0,0)--(15,0) (50,8)--(57,8)--(57,0)--(50,0);
+  \filldraw[fill=white] (55.4,2) rectangle (58.6,6);
+  \node[left] at (-1.6,4){$V_s$}; \node[above] at (7,8.6){$Z_s$}; \node[right] at (58.6,4){$Z_L$};
+  \draw[-{Latex[length=1.6mm]}] (22,5.6)--(31,5.6) node[midway,below=-.6mm]{$V^+$};
+  \draw[-{Latex[length=1.6mm]}] (45,5.6)--(36,5.6) node[midway,below=-.6mm]{$V^-$};
+  \draw[-{Latex[length=1.6mm]}] (50,-3.7)--(34,-3.7) node[left]{$d$ (về nguồn)};
+  \node[above] at (15,7.8){$V_i,I_i$}; \node[above] at (50,7.8){$V_L,I_L$};
+\end{tikzpicture}}
+
+\newcommand{\HinhSmith}{\begin{tikzpicture}[x=.74mm,y=.74mm,line width=.6pt,font=\fontsize{7.4pt}{8.5pt}\selectfont,baseline=(current bounding box.center)]
+  \def\R{20}
+  \draw[line width=.9pt] (0,0) circle (\R);
+  \draw (-\R,0)--(\R,0);
+  \draw (10,0) circle (10); \draw[dashed] (-10,0) circle (10);
+  \fill (0,0) circle (.6);
+  \draw[densely dotted,line width=.7pt] (0,0) circle (12.4);
+  \coordinate (zL) at (-82.9:12.4); \coordinate (yL) at (97.1:12.4); \coordinate (yd) at (51.7:12.4);
+  \draw[densely dashed] (zL)--(yL);
+  \fill (zL) circle (.8) (yL) circle (.8) (yd) circle (.8);
+  \node[below right=-.6mm] at (zL){$z_L$}; \node[above left=-.3mm] at (yL){$y_L$}; \node at (11.4,12.5){$y_d$};
+  \draw[-{Latex[length=1.8mm]},line width=.9pt] (92:13.9) arc (92:57:13.9);
+  \node at (5.2,16.2){$d$};
+  \draw[-{Latex[length=2mm]},line width=.9pt] (135:22) arc (135:105:22) ;
+  \node[anchor=south east,inner sep=.5mm] at (122:22.2){về nguồn};
+  \node[anchor=south] at (6,20){WTG 0,125};
+  \node[anchor=north] at (0,-20.2){WTG 0,375};
+  \node[anchor=west,align=left] at (20.6,0){WTG 0,25 (góc 0°)\\$z=\infty$ · \B{bụng} V\\đọc y: $y=\infty$, stub\\\B{ngắn} đi từ đây};
+  \node[anchor=east,align=right] at (-20.6,0){WTG 0 (góc 180°)\\$z=0$ · \B{nút} V\\đọc y: $y=0$, stub\\\B{hở} đi từ đây};
+  \node[anchor=west,align=left] at (17,15.5){nửa trên: $x>0$ (L)\\đọc y: $b>0$ (C)};
+  \node[anchor=west,align=left] at (17,-15.5){nửa dưới: $x<0$ (C)\\đọc y: $b<0$ (L)};
+  \node at (6.6,-4.2){\scriptsize$r{=}1$}; \node at (-6.6,-4.2){\scriptsize ảnh};
+\end{tikzpicture}}
+
+\newcommand{\HinhStub}{\begin{tikzpicture}[x=.82mm,y=.82mm,line width=.6pt,font=\footnotesize,baseline=(current bounding box.center)]
+  \draw[line width=1.5pt] (0,0)--(36,0); \draw (36,0)--(39,0)--(39,-2.5) (39,-7)--(39,-9) (37.5,-9)--(40.5,-9);
+  \filldraw[fill=white] (37.4,-2.5) rectangle (40.6,-7); \node[right] at (40.6,-4.7){$Z_L$};
+  \draw[line width=1.5pt] (16,0)--(16,-10); \fill (16,0) circle (.8);
+  \node[right] at (16.2,-4){$l$}; \node[left] at (15.6,-8.6){cuối hở/ngắn};
+  \draw[{Latex[length=1.3mm]}-{Latex[length=1.3mm]}] (16,2.4)--(37,2.4) node[midway,above=-.5mm]{$d$};
+  \node[above] at (6,0){$Z_0$};
+\end{tikzpicture}}
+
+\newcommand{\HinhL}[1]{\begin{tikzpicture}[x=.82mm,y=.82mm,line width=.6pt,font=\footnotesize,baseline=(current bounding box.center)]
+  \draw (0,0)--(30,0)--(30,-2) (30,-6.5)--(30,-8.2) (28.6,-8.2)--(31.4,-8.2);
+  \filldraw[fill=white] (28.4,-2) rectangle (31.6,-6.5); \node[right] at (31.6,-4.2){$Z_L$};
+  \ifnum#1=1
+    \filldraw[fill=white] (15,-1.8) rectangle (22,1.8); \node at (18.5,0){$x$};
+    \draw (8,0)--(8,-2) (8,-6.5)--(8,-8.2) (6.6,-8.2)--(9.4,-8.2); \filldraw[fill=white] (6.2,-2) rectangle (9.8,-6.5); \node at (8,-4.2){$b$};
+  \else
+    \filldraw[fill=white] (5,-1.8) rectangle (12,1.8); \node at (8.5,0){$x$};
+    \draw (20,0)--(20,-2) (20,-6.5)--(20,-8.2) (18.6,-8.2)--(21.4,-8.2); \filldraw[fill=white] (18.2,-2) rectangle (21.8,-6.5); \node at (20,-4.2){$b$};
+  \fi
+\end{tikzpicture}}
+
+\newcommand{\HinhWilk}{\begin{tikzpicture}[x=.82mm,y=.66mm,line width=.6pt,font=\footnotesize,baseline=(current bounding box.center)]
+  \draw (0,0)--(5,0); \node[above] at (1.5,0){P1};
+  \draw[line width=1.5pt] (5,0)--(9,5)--(20,5) (5,0)--(9,-5)--(20,-5);
+  \draw (20,5)--(25,5) (20,-5)--(25,-5) (20,5)--(20,-5); \filldraw[fill=white] (18.7,-2.4) rectangle (21.3,2.4);
+  \node[right] at (21.4,0){$2Z_0$}; \node[right] at (25,5){P2}; \node[right] at (25,-5){P3};
+  \node[above] at (13,5){$\sqrt2Z_0$, λ/4};
+\end{tikzpicture}}
+
+\newcommand{\HinhHyb}{\begin{tikzpicture}[x=.82mm,y=.82mm,line width=.6pt,font=\footnotesize,baseline=(current bounding box.center)]
+  \draw[line width=2.2pt] (5,5)--(20,5) (5,-5)--(20,-5); \draw[line width=1.2pt] (5,5)--(5,-5) (20,5)--(20,-5);
+  \draw (0,5)--(5,5) (0,-5)--(5,-5) (20,5)--(25,5) (20,-5)--(25,-5);
+  \node[left] at (0,5){1}; \node[left] at (0,-5){4}; \node[right] at (25,5){2}; \node[right] at (25,-5){3};
+  \node at (12.5,1.9){$Z_0/\!\sqrt2$}; \node[left] at (5,0){$Z_0$}; \node at (12.5,-2.4){\scriptsize(đều λ/4)};
+\end{tikzpicture}}
+
+\newcommand{\HinhFET}{\begin{tikzpicture}[x=1mm,y=1mm,line width=.6pt,font=\footnotesize,baseline=(current bounding box.center)]
+  \draw (4,0)--(91,0) (4,0)--(4,11)--(7,11) (13,11)--(31,11);
+  \filldraw[fill=white] (4,5.5) circle (1.8mm); \node at (4,5.5){\scriptsize$\sim$}; \node[right] at (5.3,5.5){$V_s$};
+  \filldraw[fill=white] (7,9.9) rectangle (13,12.1); \node[above] at (10,11.7){$Z_0$};
+  \node[above] at (21.5,11.4){\B{G} (cổng 1)};
+  \draw[-{Latex[length=1.4mm]}] (17.5,8.6)--(22.5,8.6) node[midway,below=0mm]{$Z_{11}$};
+  \draw (31,11)--(31,4.4) (31,3.5)--(31,0); \filldraw[fill=white] (29.9,6.9) rectangle (32.1,9.9); \node[right] at (31.8,8.4){$R_i$};
+  \draw[line width=1pt] (29.2,4.4)--(32.8,4.4) (29.2,3.5)--(32.8,3.5); \node[right] at (32.4,3.9){$C_{gs}$};
+  \node[left] at (29.5,4){$V_c$}; \node at (28.6,6.4){\scriptsize$+$}; \node at (28.6,1.5){\scriptsize$-$};
+  \draw[densely dashed] (31,11)--(40.3,11) (41.2,11)--(50,11); \draw[line width=1pt] (40.3,9.7)--(40.3,12.3) (41.2,9.7)--(41.2,12.3); \node[above] at (40.8,11.8){$C_{gd}\approx0$: bỏ};
+  \draw (50,11)--(50,0) (50,11)--(91,11)--(91,0) (58.5,11)--(58.5,0) (67.5,11)--(67.5,6) (67.5,5.1)--(67.5,0);
+  \filldraw[fill=white] (50,5.5) circle (2.1mm); \draw[-{Latex[length=1.5mm]}] (50,7.2)--(50,3.8); \node[left] at (48.1,5.5){$g_mV_c$};
+  \filldraw[fill=white] (57.4,3.7) rectangle (59.6,7.3); \node[right] at (59.3,5.5){$R_{ds}$};
+  \draw[line width=1pt] (65.7,6)--(69.3,6) (65.7,5.1)--(69.3,5.1); \node[right] at (68.9,5.5){$C_{ds}$};
+  \filldraw[fill=white,densely dashed] (70.4,9.3) rectangle (77.4,12.7); \node at (73.9,11.1){$jX$}; \node[above] at (73.4,12.3){nếu có};
+  \node[above] at (87,11.4){\B{D} (cổng 2)};
+  \draw[-{Latex[length=1.4mm]}] (83.3,8.6)--(78.3,8.6) node[midway,below=0mm]{$Z_{22}$};
+  \filldraw[fill=white] (89.9,3.7) rectangle (92.1,7.3); \node[right] at (91.8,5.5){$Z_0$}; \node[left] at (90.2,5.5){$V_2$};
+  \fill (31,11) circle (.5) (31,0) circle (.5) (50,11) circle (.5) (50,0) circle (.5) (58.5,11) circle (.5) (58.5,0) circle (.5) (67.5,11) circle (.5) (67.5,0) circle (.5);
+  \filldraw[fill=white] (18.5,11) circle (.7) (81.5,11) circle (.7);
+\end{tikzpicture}}
+
+\newcommand{\HinhKD}{\begin{tikzpicture}[x=.98mm,y=.8mm,line width=.6pt,font=\footnotesize,baseline=(current bounding box.center)]
+  \node[draw,minimum width=8mm,minimum height=4.4mm,inner sep=0] (S) at (1,0){50 Ω};
+  \node[draw,line width=1pt,minimum width=9mm,minimum height=8mm,inner sep=0] (T) at (45,0){\B{[S]}};
+  \node[draw,minimum width=8mm,minimum height=4.4mm,inner sep=0] (L) at (89,0){50 Ω};
+  \draw (S)--(12,0) (78,0)--(L); \draw[line width=1.5pt] (12,0)--(31,0) (59,0)--(78,0); \draw (31,0)--(T) (T)--(59,0);
+  \draw[line width=1.5pt] (12,0)--(12,-7) (78,0)--(78,-7); \fill (12,0) circle(.8) (78,0) circle(.8);
+  \node[right] at (12.3,-5){stub $l_1$ · Net\_G}; \node[left] at (77.7,-5){Net\_D · stub $l_2$};
+  \node[above] at (21,0){$d_1$}; \node[above] at (69,0){$d_2$}; \node[below] at (38,-.4){G}; \node[below] at (52,-.4){D};
+  \draw[-{Latex[length=1.4mm]}] (34.5,3.4)--(29.5,3.4) node[above,xshift=1mm]{$\G_S$}; \draw[-{Latex[length=1.4mm]}] (36,3.4)--(40,3.4) node[above,xshift=-1.2mm]{$\G_{in}$};
+  \draw[-{Latex[length=1.4mm]}] (54,3.4)--(50,3.4) node[above,xshift=1.2mm]{$\G_{out}$}; \draw[-{Latex[length=1.4mm]}] (55.5,3.4)--(60.5,3.4) node[above,xshift=-.4mm]{$\G_L$};
+\end{tikzpicture}}
+
+
+\begin{document}
+% ===================== MAT 1 =====================
+\Cot{1A}{\hopA}{
+\Hd{1}{Máy fx-580VN X, đơn vị}
+MENU 2. Cài một lần: SHIFT MENU 2 1 (góc độ), SHIFT MENU ↓ 2 2 (ra $r\an\theta$).\par
+\B{i}: ENG. \an: SHIFT ENG. $|\;|$: \mbox{SHIFT (}. log: \mbox{SHIFT (−)}. OPTN 1 góc, 2 liên hợp (Conjg), 3 phần thực, 4 phần ảo; OPTN ↓ 1 ra $r\an\theta$, ↓ 2 ra $a+bi$.\par
+\B{Cất}: STO A (A…F, x, y, z, M). \B{Gọi}: ALPHA A. \B{Xem hết}: SHIFT STO. Góc âm: $1\g{(-72)}$. Các phép √, log, arctan chỉ nhận số thực.\par
+dB: công suất 10\,log, biên độ 20\,log. $P_{\tw{dBm}}=10\log(P/1\,\tw{mW})$. Cộng P bằng mW.\par
+\B{Đỉnh}: $P=|V|^2/2R$, $P_{avs}=|V_s|^2/8R_s$. \B{Hiệu dụng}: $|V|^2/R$, $|V_s|^2/4R_s$. Đề không nói: ghi “coi là biên độ đỉnh”.\par
+$\lambda=c/(f\sqrt{\varepsilon_r})$. $\beta l=360°\,l/\lambda$. Bớt $0,5\lambda$: Z giữ nguyên, \Do{V đổi dấu}.\par
+Tụ: $Z=-j/\omega C$, $Y=+j\omega C$. Cuộn: $Z=+j\omega L$, $Y=-j/\omega L$.
+
+\Hd{2}{Dây không tổn hao: công thức}
+\centerline{\HinhDay}\vspace{.3mm}
+$\G_L=\dfrac{Z_L-Z_0}{Z_L+Z_0}$ \hfill $\G(d)=\G_L\g{-2\beta d}$ \hfill $Z=Z_0\dfrac{1+\G}{1-\G}$ \hfill $Z_{in}=Z_0\dfrac{Z_L+jZ_0t}{Z_0+jZ_Lt}$\par
+$V(d)=V^+(1\g{\beta d}+\G_L\g{-\beta d})$, \hfill $I(d)=\dfrac{V^+}{Z_0}(1\g{\beta d}-\G_L\g{-\beta d})$\hfill\null\par
+$S=\dfrac{V_{\max}}{V_{\min}}=\dfrac{1+|\G|}{1-|\G|}$ \hfill $|\G|=\dfrac{S-1}{S+1}$ \hfill $V_{\max},V_{\min}=|V^+|(1\pm|\G|)$\par
+Bụng: $Z=Z_0S$. Nút: $Z=Z_0/S$. $\;P_{\text{tới}}=|V^+|^2/2Z_0$; $P_{\text{px}}=|\G_L|^2P_{\text{tới}}$; $P_L=P_{\text{tới}}-P_{\text{px}}$.\par
+\B{λ/4}: $Z_{in}=Z_0^2/Z_L=Z_0^2Y_L$ (thêm C song song ở tải: $Z_{in}$ thêm $+jZ_0^2\omega C$), $V_L=-jZ_0I_i$. \B{λ/2}: $Z_{in}=Z_L$, $V_L=-V_i$. Cuối \B{ngắn}: $Z_{in}=jZ_0t$. Cuối \B{hở}: $Z_{in}=-jZ_0/t$.
+
+\Hd{3}{Một dây: nguồn – dây – tải}
+\buoc1{$\beta l$, $\G_L$, $Z_{in}$ (mục 2; dây λ/4, λ/2 dùng công thức gọn).}
+\buoc2{$I_i=V_s/(Z_s+Z_{in})$, $\;V_i=I_iZ_{in}$. Đề cho sẵn V ở đầu dây: đó là $V_i$, không chia áp.}
+\buoc3{Sóng tới \B{tại tải}: $V^+=\dfrac{V_i}{1\g{\beta l}+\G_L\g{-\beta l}}$. Khi $Z_s=Z_0$: $V^+=(V_s/2)\g{-\beta l}$.}
+\buoc4{$V_L=V^+(1+\G_L)$, $\;I_L=V^+(1-\G_L)/Z_0$.}
+\buoc5{$P_L=\frac12\tw{Re}(V_LI_L^*)=\frac12|I_L|^2\,\tw{Re}Z_L$. Khi $Z_s=Z_0$: $P_L=P_{avs}(1-|\G_L|^2)$.}
+\buoc6{Kiểm $P_{in}=\frac12|I_i|^2\,\tw{Re}Z_{in}=P_L$. Nguồn phát $P_g=\frac12\tw{Re}(V_sI_i^*)=\frac12|I_i|^2R_s+P_{in}$.}
+\bay{$\G$ trong $V^+$ là $\G_L$ tại tải. $P_{in}=P_{avs}$ chỉ khi $Z_{in}=Z_s^*$.}\par
+\may{$\G_L$\cat{A}. $Z_0$(1+A×$1\g{(-2\beta l)}$)÷(1−A×$1\g{(-2\beta l)}$)\cat{B}. $V_s$×B÷($Z_s$+B)\cat{C}. C÷($1\g{\beta l}$+A×$1\g{(-\beta l)}$)\cat{D}. $V_L$ = D×(1+A).}\par
+\mau{300 V, 50 Ω, dây 0,15λ, tải 75 Ω: $Z_{in}=41,25-j16,35$; $V_i=143,6\g{-11,5°}$; $V_L=180\g{-54°}$ V; $P_L=216$ W; $P_g=477,8$ W.}\par
+\mau{$V_i=2$ V, dây λ/4 70,71 Ω, tải 50 Ω: $Z_{in}=100$; $V_L=1,414\g{-90°}$ V; \mbox{20 mW.}}
+
+\Hd{4}{Nhiều đoạn dây, nhánh rẽ, nhiều nguồn}
+\Da{4A}{Hai đoạn dây, có thể có nhánh $Z_1$ ở nút giữa}
+\buoc1{Từ \B{tải xa nhất}: $\G$, $Z_{in2}$ của đoạn 2 (dùng $Z_0$ của chính đoạn đó).}
+\buoc2{Tại nút \B{cộng Y} mọi nhánh: $1/Z_j=1/Z_{in2}+1/Z_1+\dots$; V ở nút là chung.}
+\buoc3{Coi $Z_j$ là “tải” của đoạn 1: $Z_{in}$, $I_i$, $V_i$ (mục 3, bước 1–2).}
+\buoc4{\Do{$\G$, $V^+$ riêng của đoạn 1}: $\G_j$ theo $Z_j$, $V_j=V^+(1+\G_j)$; $P_1=\frac12|V_j|^2\,\tw{Re}(1/Z_1)$.}
+\buoc5{$V_j$ là $V_i$ của đoạn 2: làm lại bước 3–5 mục 3. Kiểm: tổng P các tải $=P_{in}$.}
+Mạch đối xứng: R nối giữa hai nút cùng áp không có dòng, bỏ ra.\par
+\mau{1 V, 50 Ω; dây 1,2λ; nhánh 25 Ω; dây 0,5λ; tải $75+j50$: $Z_j=20+j2,5$; $Z_{in}=93,9+j48,3$; $V_j=0,288\g{-66,9°}$ V; $P_L=0,382$ mW.}
+\Da{4B}{Cáp λ/2, balun, hai nguồn}
+Cáp λ/2 nối A–B: Z lặp lại, $V_B=-V_A$, dòng đi vào hai đầu cáp bằng nhau.\par
+\B{Balun} (nguồn $R_0$ vào A; $2R_0$ ở A và ở B): $\G_B=\frac13$, $Z_{in}=2R_0\parallel2R_0=R_0$, $V_A=V_s/2$, $V_B=-V_s/2$, mỗi trở nhận $|V_s|^2/16R_0$. $R_0$ → $4R_0$, unbalance → balance.\par
+\B{Gộp hai nguồn} (nội trở $2R_0$, cáp λ/2 nối hai ngõ vào, tải $R_0$ sau cáp λ/2): $Z_{in1}=R_0$, $\G=0$; $V_{in1}=(V_1-V_2)/4$; $V_{in2}=V_{out}=-V_{in1}$. Hai nguồn ngược pha: $P_{out}=|V_{in1}|^2/2R_0$, mỗi nguồn góp một nửa; cùng pha: ra 0.\par
+\mau{$V_1=5\g{180°}$, $V_2=5$ V: $V_{in1}=-2,5$ V, $V_{out}=+2,5$ V.} \B{Nguồn bất kỳ}: xếp chồng (nguồn kia nối tắt, giữ nội trở), cộng phasor.
+
+\Hd{5}{Sóng đứng}
+\Da{5A}{Cho $V_{\max}$, $V_{\min}$ (hoặc S) và vị trí, tìm $Z_L$}
+\buoc1{$S=V_{\max}/V_{\min}$, $|\G|=(S-1)/(S+1)$. Hai bụng (hai nút) liền nhau cách λ/2.}
+\buoc2{Góc: $\theta_L=720°d_{\max}/\lambda$, hoặc $\theta_L=720°d_{\min}/\lambda-180°$.}
+\buoc3{$Z_L=Z_0(1+\G_L)/(1-\G_L)$. \mau{$S=4$, $d_{\max}=0,08\lambda$, 50 Ω: $44,6+j70,7$ Ω.}\newline Trên Smith: từ trục phải (bụng) quay ngược kim $d_{\max}$ về tải, đọc $z_L$.}
+\Da{5B}{Vị trí và số bụng, nút trên dây dài $L$}
+\buoc1{$d_{\max}=\theta_L\lambda/720°$ (âm thì $+0,5\lambda$); $d_{\min}=d_{\max}\pm0,25\lambda$, lấy số từ 0 tới 0,5λ.}
+\buoc2{Cộng dần 0,5λ, đếm các vị trí $\le L$, kể cả hai đầu dây. \mau{$z_L=0,5+j1$, $L=3,3\lambda$: 0,115λ và 0,365λ; 7 bụng, 6 nút.}}
+}
+\Cot{1B}{\hopB}{
+\Hd{6}{Giấy Smith (không được ghi chú lên giấy)}
+\centerline{\HinhSmith}\vspace{.2mm}
+\buoc1{Có Z: chấm $z=Z/Z_0$, giao vòng r và cung x. Có $\G$: mở compa trên thước REFL. COEFF., kẻ tia theo góc ở vòng độ. Rồi vẽ vòng $|\G|$.}
+\buoc2{Về nguồn: \B{thuận kim đồng hồ}, WTG $+d/\lambda$; về tải: trừ. \mbox{WTG $=0,25-\theta/720°$.}}
+\buoc3{\B{y}: đối xứng qua tâm. VSWR: số r nơi vòng cắt trục \B{phải}. Góc quay: $720°d/\lambda$.}
+\buoc4{$d_{\max}=0,25-\text{WTG}(z_L)$; $d_{\min}=0,5-\text{WTG}(z_L)$; âm thì $+0,5$.}
+\buoc5{Nối tiếp: theo vòng r. Song song: sang y, theo vòng g. \B{L nối tiếp, C song song: thuận kim}; hai loại kia ngược kim.}
+
+\Hd{7}{Phối hợp bằng stub (mắc song song nên làm với y)}
+\Da{7A}{Stub đơn, đưa tải $Z_L$ về $Z_0$ (tâm)}
+\hbox to \hsize{\HinhStub\hfil\parbox[c]{53mm}{\raggedright
+\buoc1{Chấm $z_L$, vẽ vòng $|\G|$.}
+\buoc2{Đối xứng qua tâm → $y_L$, đọc WTG.}
+\buoc3{Quay thuận kim tới vòng $g=1$: $y_d=1\pm jb$, đọc WTG.}}}\par\vspace{.2mm}
+\buoc4{$d=\text{WTG}(y_d)-\text{WTG}(y_L)$, âm thì $+0,5$. Tính kiểm: $b=2|\G|/\sqrt{1-|\G|^2}$.}
+\buoc5{Stub cần $b_s$ \Do{trái dấu} với phần ảo của $y_d$. Trên vành ngoài, thuận kim tới $jb_s$: \B{hở} đi từ WTG 0, \B{ngắn} đi từ WTG 0,25; quãng đi là $l$. Tính (âm thì $+0,5\lambda$):}
+\hspace*{3.5mm}\B{hở} $l=\lambda\arctan(b_s)/360°$ \hfill \B{ngắn} $l=\lambda\arctan(-1/b_s)/360°$\hfill\null\par
+\buoc6{Hở $b_s>0$, ngắn $b_s<0$: $l<\lambda/4$. Kiểm, $t=\tan\beta d$: $(y_L+jt)/(1+jy_Lt)=y_d$.}
+$P_L$ trước: $P_{avs}(1-|\G_L|^2)$, sau: $P_{avs}$. Stub có $Z_{0s}\ne Z_0$: dùng $b_sZ_{0s}/Z_0$ thay $b_s$.\par
+\mau{$z_L=0,5-j1$: $d$ 0,063, hở 0,340, ngắn 0,090; $d$ 0,207, hở 0,160, ngắn 0,410.}
+\Da{7B}{Đích $\G_t\ne0$, hoặc nguồn, tải thật khác 50 Ω}
+\buoc1{Xuất phát $y_a=Z_0/Z$ của đầu thật (tải, nguồn, anten); đích $y_t=(1-\G_t)/(1+\G_t)$. Dây: thuận kim, giữ $|\G|$. Stub: giữ g. \B{Thử cả hai thứ tự}:}
+\buoc2{\B{Dây rồi stub}: quay $y_a$ tới khi $g=g_t$, được $g_t+jb_1$ ($d$ là hiệu WTG); stub $b_s=b_t-b_1$. Cần $1/S_a\le g_t\le S_a$ ($S_a$: VSWR của $y_a$).}
+\buoc3{\B{Stub rồi dây}: theo vòng $g_a$ tới vòng $|\G_t|$, được $g_a+jb_1$; stub $b_s=b_1-b_a$; từ đó quay $d$ tới $y_t$. Cần $1/S_t\le g_a\le S_t$ ($S_t$: VSWR của đích).}
+Giao vòng g với vòng $|\G|$: $b_1=\pm\sqrt{\bigl[|\G|^2(1+g)^2-(1-g)^2\bigr]/(1-|\G|^2)}$.\par
+\mau{25 Ω tới $0,5\g{-30°}$: chỉ “stub rồi dây”: $b_s=+1,291$, hở 0,145λ, dây 0,332λ.}
+\Da{7C}{Cho sẵn $d$, $l$, hỏi đã phối hợp chưa}
+$y=y(d)+y_s$; hở $y_s=j\tan(360°l/\lambda)$, ngắn $y_s=-j/\!\tan(360°l/\lambda)$. $y=1$: đã phối hợp. Khác 1: $\G=(1-y)/(1+y)$ → S. Stub sai dấu: đổi $l$ thành $0,5\lambda-l$.
+
+\Hd{8}{Phối hợp bằng L, C (mạng L)}
+\Da{8A}{Đưa tải về $Z_0$ (tâm)}
+\buoc1{$z_L=r_L+jx_L$; $y_L=1/z_L=g_L+jb_L$. $r_L\le1$: kiểu trái. $g_L\le1$: kiểu phải.}
+\hbox to \hsize{\HinhL1\hfil\HinhL2}\vspace{.2mm}
+\hbox to \hsize{\parbox[t]{48mm}{\raggedright\B{Nối tiếp sát tải}, $r_L\le1$\par $X=\pm\sqrt{r_L(1-r_L)}$\par $x=X-x_L$, $\;b=X/r_L$}\hfil\parbox[t]{47mm}{\raggedright\B{Song song sát tải}, $g_L\le1$\par $B=\pm\sqrt{g_L(1-g_L)}$\par $b=B-b_L$, $\;x=B/g_L$}}\par
+\buoc2{Linh kiện ($\omega=2\pi f$). Nối tiếp: $x>0$, $L=xZ_0/\omega$; $x<0$, $C=1/(\omega|x|Z_0)$. Song song: $b>0$, $C=b/(\omega Z_0)$; $b<0$, $L=Z_0/(\omega|b|)$.}
+\buoc3{Trên Smith: phần tử sát tải tới \B{vòng ảnh}, đối xứng, rồi theo vòng 1 về tâm.}
+\mau{$z_L=0,2-j0,8$: $(x;b)$ trái $(0,4;-2)$, $(1,2;2)$; phải $(1,549;-0,721)$, $(-1,549;-1,632)$.}
+\Da{8B}{Từ $z_a$, $y_a$ (đầu thật) tới đích $z_t=r_t+jx_t$, $y_t=g_t+jb_t$}
+\B{Nối tiếp trước}: $X=\pm\sqrt{r_a/g_t-r_a^2}$, $\;x=X-x_a$, $\;b=b_t+Xg_t/r_a$. Cần $r_ag_t\le1$.\par
+\B{Song song trước}: $B=\pm\sqrt{g_a/r_t-g_a^2}$, $\;b=B-b_a$, $\;x=x_t+Br_t/g_a$. Cần $g_ar_t\le1$.\par
+\mau{$50+j50$ tới $0,735\g{165,7°}$, 5,5 GHz: song song 1,29 pF, nối tiếp 0,95 nH.}
+
+\Hd{9}{Biến áp λ/4, stub đôi}
+\B{λ/4}: tải thuần R: $Z_1=\sqrt{Z_0R}$, đặt sát tải. Tải phức: đi $d_{\max}$ rồi $Z_1=Z_0\sqrt S$; hoặc đi $d_{\min}$ rồi $Z_1=Z_0/\sqrt S$. \mau{$100+j50$: 0,037λ, 80,9 Ω; hoặc 0,287λ, 30,9 Ω.}\par
+\B{Stub đôi cách λ/8} (stub 1 tại tải, $g_L\le2$): $b_1=1-b_L\pm\sqrt{2g_L-g_L^2}$; $y_1=y_L+jb_1$; $y_2=(y_1+j)/(1+jy_1)$; $b_2=-\tw{Im}\,y_2$. \mau{$60-j80$: $(b_1;b_2)=(1,314;3,380)$, $(-0,114;-1,380)$.}
+}
+\Trang{MẶT 1 · CÂU 1: ĐƯỜNG TRUYỀN, SMITH, PHỐI HỢP}{góc theo độ · V là biên độ đỉnh · $d$ đo từ tải về nguồn · $t=\tan\beta l$}\null\newpage
+% ===================== MAT 2 =====================
+\Cot{2A}{\hopA}{
+\Hd{10}{Ý nghĩa S (chép khi đề hỏi)}
+$a=V^+/\sqrt{Z_0}$: sóng vào. $b=V^-/\sqrt{Z_0}$: sóng ra. $b=Sa$.\par
+$S_{ij}=b_i/a_j$ khi \B{mọi cổng khác gắn tải $Z_0$} ($a_k=0$).\par
+$S_{ii}$: hệ số phản xạ ở cổng i; $|S_{ii}|^2$: phần công suất dội về.\par
+$S_{ij}$: hệ số truyền từ j sang i; $|S_{ij}|^2$: công suất ra i chia công suất tới j; góc: độ lệch pha. $RL=-20\log|S_{ii}|$, $IL=-20\log|S_{ij}|$.\par
+\B{Thuận nghịch}: $S_{ij}=S_{ji}$ (cả pha). \B{Không tổn hao}: mỗi cột $\sum|S|^2=1$ \B{và} hai cột bất kỳ $\sum_kS_{ki}^*S_{kj}=0$. \B{Dùng S vì} cao tần khó tạo hở/ngắn thật, dễ dao động.
+
+\Hd{11}{Tính S từ mạch}
+\Da{11A}{Mạch R, L, C, dây}
+\buoc1{Kích thích cổng $j$. \B{Mọi cổng khác} gắn tải $Z_0$, nên $V_k^+=0$ ($k\ne j$).}
+\buoc2{Gom nối tiếp/song song về cổng $j$ được $Z_{in,j}$ → $S_{jj}=(Z_{in,j}-Z_0)/(Z_{in,j}+Z_0)$.}
+\buoc3{$V_j=V_j^+(1+S_{jj})$; cổng $i$ chỉ có sóng ra: $V_i=V_i^-$. Chia áp, chia dòng tìm $V_i/V_j$ → $S_{ij}=\dfrac{V_i}{V_j}\,\Do{(1+S_{jj})}$. Khi $S_{jj}=0$: $S_{ij}=V_i/V_j$.}
+\buoc4{Làm lại với cổng khác. Thuận nghịch: $S_{ij}=S_{ji}$. Đối xứng: $S_{ii}=S_{jj}$.}
+\B{Cách tương đương}: nguồn $V_s$ nối tiếp $Z_0$ ở cổng $j$ → $V_j^+=V_s/2$, $S_{ij}=2V_i/V_s$.\par
+\B{Cho [S], tìm R}: $S_{11}=0$ → đặt $Z_{in}=Z_0$, giải R, rồi tính $S_{21}$ để kiểm. Mạch Δ: hai ngõ ra cùng áp, R giữa chúng không có dòng: $(R+Z_0)/2=Z_0$ → $R=Z_0$.\par
+\B{Nối tiếp} $z$: $S_{11}=\dfrac{z}{z+2}$, $S_{21}=\dfrac{2}{z+2}$. \hfill \B{Song song} $y$: $\dfrac{-y}{y+2}$, $\dfrac{2}{y+2}$. \hfill \B{Dây}: 0, $1\g{-\beta l}$.\par
+\B{Suy hao A dB}, $k=10^{-A/20}$: \B{T} có hai R nối tiếp $Z_0\dfrac{1-k}{1+k}$, giữa song song $\dfrac{2Z_0k}{1-k^2}$. \B{Π} có hai R song song $Z_0\dfrac{1+k}{1-k}$, giữa nối tiếp $Z_0\dfrac{1-k^2}{2k}$. Nối chuỗi: nhân $S_{21}$. Song song: chia đôi các R, tính lại.\par
+\Da{11B}{Mô hình transistor (nguồn dòng $g_mV_c$)}
+\centerline{\HinhFET}\vspace{.2mm}
+\buoc1{Không có đường từ ngõ ra về ngõ vào: $S_{12}=0$. Dấu − ở bước 4 do $g_mV_c$ ↓.}
+\buoc2{$S_{ii}=(Z_{ii}-Z_0)/(Z_{ii}+Z_0)$ cho cả hai cổng. Ngõ vào: $Z_{11}=R_i-j/\omega C_{gs}$.}
+\buoc3{Ngõ ra ($V_c=0$ nên nguồn dòng hở): $Z_{ds}=R_{ds}\parallel C_{ds}$, $Z_{22}=Z_{ds}+jX$ (nếu có).}
+\buoc4{$V_c=V_s\dfrac{-j/\omega C_{gs}}{Z_{11}+Z_0}$; $V_2=-g_mV_c\dfrac{Z_{ds}Z_0}{Z_{22}+Z_0}$; $S_{21}=\dfrac{2V_2}{V_s}=\dfrac{2jZ_0Z_{ds}\,g_m/\omega C_{gs}}{(Z_{11}+Z_0)(Z_{22}+Z_0)}$.}
+
+\Hd{12}{Tải không phối hợp, công suất từng cổng}
+Mỗi cổng: $\G_k=(Z_k-Z_0)/(Z_k+Z_0)$; ngắn −1, hở +1, tải $Z_0$: 0.\par
+\Da{12A}{Cho $V_s$: tính sóng ở từng cổng}
+\buoc1{Sóng vào $a_1=V_s/(2\sqrt{Z_0})$. Lượt đi: $b_k=S_{k1}a_1$. Tải dội lại: $a_k=\G_kb_k$.}
+\buoc2{Lượt về, nhân S \B{lần nữa}: $b_1=S_{11}a_1+\sum S_{1k}a_k$. \Do{Cộng số phức, không cộng P.}}
+\buoc3{Tải nhận $\frac12|b_k|^2(1-|\G_k|^2)$, về nguồn $\frac12|b_1|^2$, còn lại là mất trong mạng.}
+\Da{12B}{Cho công suất tới P1 (nguồn phối hợp): không cần $a_1$}
+\buoc1{$\G_{in}=b_1/a_1=S_{11}+\sum S_{1k}\G_kS_{k1}$. Wilkinson: $\G_{in}=\Do{-(\G_2+\G_3)/2}$ (cộng số phức).}
+\buoc2{Phản xạ về P1: $P_{\text{px}}=|\G_{in}|^2P_{\text{tới}}$. Tải k nhận $|S_{k1}|^2(1-|\G_k|^2)P_{\text{tới}}$.}
+\B{Ghi lý do}: $S_{22}=S_{33}=S_{23}=0$ nên sóng dội chỉ ra P1. Nếu $\ne0$ (chia R): giải hệ $b=Sa$, $a_k=\G_kb_k$. \B{Mọi cổng phối hợp}: $V_1=V_s/2$, $V_2=S_{21}V_1$.\par
+\B{Hai cổng}, $S_{22}\ne0$: $b_2=\dfrac{S_{21}a_1}{1-S_{22}\G_L}$, $\;\G_{in}=S_{11}+\dfrac{S_{12}S_{21}\G_L}{1-S_{22}\G_L}$.\par
+
+\Hd{13}{Nối thêm dây $Z_0$ dài $l_k$ vào cổng k}
+$\theta_k=360°l_k/\lambda$ (không dây: 0) → $S'_{ij}=S_{ij}\g{-(\theta_i+\theta_j)}$, $\;S'_{ii}=S_{ii}\g{-2\theta_i}$. λ/4 → nhân $-j$, λ/2 → nhân $-1$. λ/4 ở mọi cổng: $[S']=-[S]$. $|S|$ \B{không đổi}.
+
+\Hd{14}{Bốn mạch chia công suất}[\,: chia/gộp, trích mẫu đo, cấp hai anten]
+\hbox to \hsize{\HinhWilk\hfil\parbox[c]{67mm}{\raggedright\B{Wilkinson} $S=\dfrac{-j}{\sqrt2}\mtx{ccc}{0&1&1\\1&0&0\\1&0&0}$ P2–P3 cách ly. Về P1: $\frac14|a_2+a_3|^2$; vào R: $\frac14|a_2-a_3|^2$.}}\par\vspace{.2mm}
+\hbox to \hsize{\HinhHyb\hfil\parbox[c]{67mm}{\raggedright\B{Hybrid} $S=\dfrac{-1}{\sqrt2}\mtx{cccc}{0&j&1&0\\j&0&0&1\\1&0&0&j\\0&1&j&0}$ Cách ly 1–4, 2–3. Tải giống nhau ở 2, 3: $S_{11}=0$, $S_{41}=j\G$ (3 dB: 291,4 hoặc 8,58 Ω).}}\par\vspace{.2mm}
+\hbox to \hsize{\B{Chia R}: $S=\dfrac12\mtx{ccc}{0&1&1\\1&0&1\\1&1&0}$\hfil\parbox[c]{62mm}{\raggedright Y: $R=Z_0/3$; Δ: $R=Z_0$. Mỗi ngõ −6 dB, mất 50\,\%, \B{không} cách ly, rộng băng.}}\par\vspace{.2mm}
+\hbox to \hsize{\B{Chữ T}: $S=\dfrac13\mtx{ccc}{-1&2&2\\2&-1&2\\2&2&-1}$\hfil\parbox[c]{62mm}{\raggedright (ba dây $Z_0$). Phối hợp ngõ vào: $\dfrac1{Z_1}+\dfrac1{Z_2}=\dfrac1{Z_0}$; $P_1:P_2=Z_2:Z_1$. Không tổn hao, \B{không} cách ly.}}\par
+T bất kỳ: $S_{ii}=2Y_i/Y_T-1$, $S_{ij}=2\sqrt{Y_iY_j}/Y_T$, $Y_T=\sum Y$.\par
+}
+\Cot{2B}{\hopB}{
+\Hd{15}{File .s2p: ý (a), chép khi đề hỏi}
+Dòng \texttt{!} là chú thích (linh kiện, phân cực). \mbox{\texttt{\# GHz S MA R 50}}: $f$ theo GHz, tham số S, ghi mô-đun và góc (độ), $Z_0=50$ Ω.\par
+\B{Bảng S}: $f$, $S_{11}$, \Do{$S_{21}$, $S_{12}$}, $S_{22}$ (mỗi S hai cột), cổng kia gắn 50 Ω. $S_{11}$, $S_{22}$: phản xạ ở ngõ vào, ra. $S_{21}$, $S_{12}$: truyền thuận, ngược.\par
+\B{Bảng nhiễu}: $f$, $F_{\min}$ (dB), $\G_{opt}$ ($\G_S$ để có $F_{\min}$), $r_n=R_n/50$.\par
+\bay{$S_{21}$ đứng \B{trước} $S_{12}$; khoanh đúng hàng tần số trước khi bấm.}
+
+\Hd{16}{Công suất, độ lợi: ý (b)}
+\centerline{\HinhKD}\vspace{.2mm}
+$\G_S$, $\G_L$ nhìn ra ngoài. $\G_{in}$, $\G_{out}$ nhìn vào transistor; \Do{$\G_{in}$ đổi theo $\G_L$, $\G_{out}$ theo $\G_S$}.\par
+\buoc1{Cất $S_{11}$\cat{A}, \Do{$S_{12}$\cat{B}, $S_{21}$\cat{C}}, $S_{22}$\cat{D}. Nguồn, tải 50 Ω: $G_T=|S_{21}|^2$.}
+\buoc2{$\G_S=(Z_S-50)/(Z_S+50)$\cat{y}, $\;\G_L=(Z_L-50)/(Z_L+50)$\cat{z}.}
+\buoc3{$\G_{in}=S_{11}+\dfrac{S_{12}S_{21}\G_L}{1-S_{22}\G_L}$. \B{Máy}: A+B×C×z÷(1−D×z)\cat{x}}
+\buoc4{$G_T=\dfrac{P_L}{P_{avs}}=\dfrac{1-|\G_S|^2}{|1-\G_S\G_{in}|^2}\,|S_{21}|^2\,\dfrac{1-|\G_L|^2}{|1-S_{22}\G_L|^2}=G_SG_0G_L$, 10\,log ra dB.\newline\B{Máy}: (1−|y|²)|C|²(1−|z|²)÷(|1−x×y|²|1−D×z|²)}
+\buoc5{$P_{avs}=|V_s|^2/8R_s$; $P_L=G_TP_{avs}$; $P_L$(dBm) $=P_{avs}$(dBm) $+\,G_T$(dB).}
+$P_{in}=P_{avs}\dfrac{(1-|\G_S|^2)(1-|\G_{in}|^2)}{|1-\G_S\G_{in}|^2}$ \hfill $\G_{out}=S_{22}+\dfrac{S_{12}S_{21}\G_S}{1-S_{11}\G_S}$\hfill\null\par
+$G_P=\dfrac{P_L}{P_{in}}=\dfrac{|S_{21}|^2(1-|\G_L|^2)}{(1-|\G_{in}|^2)|1-S_{22}\G_L|^2}$ \hfill $G_A=\dfrac{P_{avn}}{P_{avs}}=\dfrac{|S_{21}|^2(1-|\G_S|^2)}{|1-S_{11}\G_S|^2(1-|\G_{out}|^2)}$\par
+
+\Hd{17}{Lợi lớn nhất: ý (c)}
+\Da{17A}{Tính $\G_{MS}$, $\G_{ML}$, $G_{T\max}$ (đã cất A, B, C, D ở mục 16)}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}p{3.5mm}p{51.5mm}p{42.5mm}@{}}
+\B{1.}&$\Delta=S_{11}S_{22}-S_{12}S_{21}$&A×D−B×C\cat{E}\\
+&$K=\dfrac{1-|S_{11}|^2-|S_{22}|^2+|\Delta|^2}{2|S_{12}S_{21}|}$&(1−|A|²−|D|²+|E|²)÷(2|B×C|)\cat{M}\\[0.9mm]
+\B{2.}&$B_1=1+|S_{11}|^2-|S_{22}|^2-|\Delta|^2$&1+|A|²−|D|²−|E|²\cat{x}\\
+&$C_1=S_{11}-\Delta S_{22}^*$&A−E×Conjg(D)\cat{F}\\
+&$\G_{MS}=\dfrac{B_1-\sqrt{B_1^2-4|C_1|^2}}{2C_1}$&(x−√(x²−4|F|²))÷(2F)\cat{y}\\[0.9mm]
+\B{3.}&$B_2=1+|S_{22}|^2-|S_{11}|^2-|\Delta|^2$&1+|D|²−|A|²−|E|²\cat{x}\\
+&$C_2=S_{22}-\Delta S_{11}^*$&D−E×Conjg(A)\cat{F}\\
+&$\G_{ML}$: như $\G_{MS}$, thay $B_2$, $C_2$&(x−√(x²−4|F|²))÷(2F)\cat{z}\\[0.5mm]
+\B{4.}&Kiểm $\G_{in}(\G_{ML})=\G_{MS}^*$&A+B×C×z÷(1−D×z) = Conjg(y)\\
+&$G_{T\max}=\dfrac{1}{1-|\G_{MS}|^2}|S_{21}|^2\dfrac{1-|\G_{ML}|^2}{|1-S_{22}\G_{ML}|^2}$&|C|²(1−|z|²)÷((1−|y|²)|1−D×z|²)\\[0.9mm]
+&Kiểm $=|S_{21}/S_{12}|\,(K-\sqrt{K^2-1})$&|C÷B|×(M−√(M²−1))
+\end{tabular}}\par
+\B{Phải ghi sau bước 1}: “K > 1 và |Δ| < 1: ổn định vô điều kiện, dùng được phối hợp liên hợp đồng thời”. K < 1: \B{có thể} mất ổn định, không có $\G_{MS}$, $\G_{ML}$.\par
+\B{Pha}: $C_1$, $C_2$ là số phức nên $\angle\G_{MS}=-\angle C_1$, $\angle\G_{ML}=-\angle C_2$.
+\Da{17B}{Các biến thể}
+\B{Khi $S_{12}=0$}: ổn định khi $|S_{11}|,|S_{22}|<1$ (không dùng K). $\G_S=S_{11}^*$, $\G_L=S_{22}^*$, $G_{\max}=|S_{21}|^2/[(1-|S_{11}|^2)(1-|S_{22}|^2)]$.\par
+\B{Cho sẵn $\G_S$}: $\G_{out}$ = D+B×C×y÷(1−A×y); $\G_L=\G_{out}^*$; $G_T=G_A$.\par
+\B{Cho sẵn $\G_L$}: $\G_S=\G_{in}^*$; $G_T=G_P$.\par
+\B{Bỏ qua $S_{12}$} (đề cho, hoặc U nhỏ): $\G_S=S_{11}^*$, $\G_L=S_{22}^*$, $G_{TU}$ là $G_T$ với $\G_{in}=S_{11}$; $(1+U)^{-2}<G_T/G_{TU}<(1-U)^{-2}$, $U=|S_{11}S_{12}S_{21}S_{22}|/[(1-|S_{11}|^2)(1-|S_{22}|^2)]$.
+
+\Hd{18}{Hai mạch phối hợp Net\_G, Net\_D}
+\buoc1{\B{Tải ảo} $\G_v=\Do{\G_{MS}^*}$ (Net\_G), $\Do{\G_{ML}^*}$ (Net\_D): giữ mô-đun, đổi dấu góc.}
+\buoc2{Coi $\G_v$ là tải, đưa về tâm: stub theo \B{7A}; L, C theo \B{8A} với $z_v=(1+\G_v)/(1-\G_v)$.}
+\buoc3{Vẽ sơ đồ, ghi $d$, $l$: 50 Ω – stub – dây $d$ – \B{G}; \B{D} – dây $d$ – stub – 50 Ω. Dây $d$ (hoặc linh kiện “sát tải”) luôn chạm transistor.}
+\buoc4{Kiểm đi xuôi: từ tâm cộng $jb_s$, quay thuận kim $d$, phải tới $\G_{MS}$ (đọc y).}
+\B{Nguồn, tải khác 50 Ω}: không dùng tải ảo. Đi từ $y=50/Z$ của đầu thật tới \B{đúng} $\G_S$, $\G_L$ (không liên hợp) theo \B{7B}; L, C theo \B{8B}.
+
+\Hd{19}{Nhiễu: ý (d)}
+\buoc1{Đổi $F_{\min}$ từ dB ra \Do{số lần}: $10^{\tw{dB}/10}$. $\G_S$ là cái đang dùng (sau ý c là $\G_{MS}$, ô \B{y}).}
+\buoc2{$F=F_{\min}+\dfrac{4r_n|\G_S-\G_{opt}|^2}{(1-|\G_S|^2)\,|1+\G_{opt}|^2}$, rồi NF $=10\log F$ (dB).}
+\buoc3{So sánh: $\G_{MS}\ne\G_{opt}$ nên NF $>F_{\min}$. Muốn thấp nhất: cực G phải thấy $\G_S=\G_{opt}$, tức $Z_{opt}=50(1+\G_{opt})/(1-\G_{opt})$, rồi $\G_L=\G_{out}^*$; khi đó lợi nhỏ hơn $G_{T\max}$. NF không phụ thuộc $\G_L$.}
+Friis: $F=F_1+(F_2-1)/G_1+(F_3-1)/G_1G_2$. Cáp hao L: $F=L$.
+}
+\Trang{MẶT 2 · CÂU 2: MA TRẬN S · CÂU 3: KHUẾCH ĐẠI}{$S_{ij}$: ra ở $i$, vào ở $j$ · cộng trừ dạng $a+jb$, nhân chia dạng \an}\null
+\end{document}

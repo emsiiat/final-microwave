@@ -1,0 +1,224 @@
+% 7 bai review cua thay Hieu (HK261), chep lai tu anh chup man chieu
+% (Review_Final_Thay_Hieu_261.pdf, tr. 2-8). Bien dich: xelatex Review_Final_Thay_Hieu_261_de.tex
+\documentclass[12pt]{article}
+\usepackage[a4paper,left=20mm,right=20mm,top=17mm,bottom=17mm]{geometry}
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Termes}
+\setmathfont{TeX Gyre Termes Math}
+\setmonofont{TeX Gyre Cursor}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[siunitx]{circuitikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks,bookmarksopen]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Review HK261 - Thầy Hiếu (bản chép lại)}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.1}
+\ctikzset{resistors/scale=0.85, bipoles/length=1.25cm}
+
+\newcommand{\Om}{\,\Omega}
+\newcommand{\Chuong}[1]{{\centering\Large\bfseries #1\par}\vspace{1mm}}
+% ten bai o le trai, trang anh goc o le phai
+\newcommand{\Bai}[3]{\pdfbookmark[1]{#1}{#3}\textbf{#1}\hfill{\footnotesize\color{black!55}ảnh gốc: tr.\,#2}\par}
+\newcommand{\Chuthich}[1]{{\centering\small\itshape #1\par}}
+\newcommand{\goc}[1]{\angle{#1}^\circ}
+\setlist[enumerate]{leftmargin=*, itemsep=4pt, topsep=3pt}
+\tikzset{
+  mui/.style={line width=1pt, -{Latex[length=2.4mm]}},
+  hop/.style={draw, line width=.7pt, fill=black!4, align=center},
+}
+
+\begin{document}
+
+% ============================================================ Ex1.4
+\Chuong{Chapter 1}
+\Bai{Ex1.4}{2}{ex14}
+A generator with $\tilde V_g=300$ V and $Z_g=50\Om$ is connected to a load $Z_L=75\Om$ through a 50-$\Omega$ lossless line of length $l=0.15\lambda$.
+\begin{enumerate}[label=(\alph*)]
+  \item Compute $Z_{\text{in}}$, the input impedance of the line at the generator end.
+  \item Compute $\tilde I_i$ and $\tilde V_i$.
+  \item Compute the time-average power delivered to the line, $P_{\text{in}}=\frac12\Re\mathrm{e}[\tilde V_i\tilde I_i^{\,*}]$.
+  \item Compute $\tilde V_L$, $\tilde I_L$, and the time-average power delivered to the load, $P_L=\frac12\Re\mathrm{e}[\tilde V_L\tilde I_L^{\,*}]$. How does $P_{\text{in}}$ compare to $P_L$? Explain.
+  \item Compute the time average power delivered by the generator, $P_g$, and the time average power dissipated in $Z_g$. Is conservation of power satisfied?
+\end{enumerate}
+
+\vspace{9mm}
+% ============================================================ Ex2.1
+\Chuong{Chapter 2}
+\Bai{Ex2.1}{3}{ex21}
+Use the Smith chart to find the normalized load impedance corresponding to a reflection coefficient:
+\begin{enumerate}[label=(\alph*)]
+  \item $\Gamma=0.5$,
+  \item $\Gamma=0.5\goc{60}$,
+  \item $\Gamma=-1$,
+  \item $\Gamma=0.3\goc{-30}$,
+  \item $\Gamma=0$,
+  \item $\Gamma=j$.
+\end{enumerate}
+
+\newpage
+% ============================================================ Ex3.1
+\Chuong{Chapter 3}
+\Bai{Ex3.1}{4}{ex31}
+Find the $S$-parameters and the resistive elements for the 3 dB attenuator network shown in Figure (a) assuming that the network is placed into a transmission line section with a characteristic line impedance of $Z_0=50\Om$.
+
+\begin{center}
+\begin{circuitikz}[scale=0.95]
+  \draw (0,0) node[ocirc]{} to[R, l=$R_1$] (2.4,0) node[circ]{} to[R, l=$R_2$] (4.8,0) node[ocirc]{};
+  \draw (2.4,0) to[R, l=$R_3$] (2.4,-2) node[circ]{};
+  \draw (0,-2) node[ocirc]{} -- (4.8,-2) node[ocirc]{};
+  \node at (0.3,-1) {Port 1};
+  \node at (4.5,-1) {Port 2};
+  \node at (2.4,-2.5) {(a)};
+\end{circuitikz}
+\end{center}
+
+% ============================================================ Question 2
+\Chuong{Exercises}
+\Bai{Question 2: Advanced Transmission Line Analysis with Specific Values}{5}{q2}
+
+\begin{center}
+\begin{circuitikz}[scale=0.92, transform shape]
+  \draw (0,-2.6) to[sV, l=${V_s=12\text{ V (peak)}}$] (0,0) to[R, l=${R_s=50\Om}$] (2.7,0) node[circ](A){};
+  \node[anchor=south west] at (2.55,0.1) {Node A};
+  \draw (A) to[R, l=${R_{shunt,A}=100\Om}$] (2.7,-2.6) node[circ]{};
+  \draw[mui, line width=.6pt] (2.15,-2.3) -- (2.15,-0.35) node[midway,left]{$V_A$};
+  \draw (A) -- (5.0,0);
+  \draw[fill=black!8, line width=.7pt] (5.0,-0.28) rectangle (9.0,0.28);
+  \draw (5.0,-0.17)--(9.0,-0.17) (5.0,0.17)--(9.0,0.17);
+  \node[anchor=south] at (7.0,0.34) {$Z_c=50\Om,\ \ell=\lambda/4$};
+  \draw (9.0,0) -- (10.2,0) node[circ](B){};
+  \node[anchor=south] at (10.2,0.1) {Node B};
+  \draw (B) to[R, l=${R_{shunt,B}=150\Om}$] (10.2,-2.6) -- (0,-2.6);
+  \draw[mui, line width=.6pt] (9.65,-2.3) -- (9.65,-0.35) node[midway,left]{$V_B$};
+  \draw (6.2,-2.6) node[circ]{} -- (6.2,-2.7) node[ground]{};
+\end{circuitikz}
+\end{center}
+\Chuthich{Figure 2: Detailed Microstrip Line Circuit with Shunt Terminations}
+
+Consider the microstrip circuit depicted in Figure 2, operating at a specific frequency where the transmission line length is exactly $\lambda/4$. The source has a peak voltage of 12 V and a series impedance of $50\Om$. The circuit components are: a lossless microstrip line with characteristic impedance $Z_c=50\Om$ and length $\ell=\lambda/4$, a shunt resistor at Node A of $100\Om$, and a shunt resistor at Node B of $150\Om$. Assume all connections are ideal.
+\begin{enumerate}[label=\alph*), itemsep=2pt]
+  \item Determine the voltage reflection coefficient $\Gamma_L$ at Node B, looking towards the $150\Om$ resistor.
+  \item Calculate the input impedance $Z_{in}$ looking into the transmission line at Node A (towards Node B).
+  \item Using $Z_{in}$, determine the phasor voltages $V_A$ and $V_B$ at the respective nodes.
+  \item Calculate the average power dissipated by the $100\Om$ shunt resistor ($P_{100\Omega}$) and the $150\Om$ shunt resistor ($P_{150\Omega}$).
+  \item If a small capacitor $C=2$ pF is added in parallel with the $150\Om$ resistor at Node B, explain qualitatively how the phasor voltage $V_B$ and the power $P_{150\Omega}$ would change at the operating frequency.
+\end{enumerate}
+
+\newpage
+% ============================================================ Question 5
+\Chuong{Exercises}
+\Bai{Question 5: Two-Port Stability \& Input Reflection Coefficient Analysis}{6}{q5}
+A microwave common-source FET amplifier stage operating at $f=4.0$ GHz is connected between a $50\Om$ signal source and a complex load impedance $Z_L=100+j50\Om$, as shown in Figure 5. At 4.0 GHz, the transistor scattering parameters (referenced to $Z_0=50\Om$) are:
+\[
+S_{11}=0.60\goc{-130},\quad S_{21}=3.20\goc{45},\quad S_{12}=0.08\goc{30},\quad\text{and}\quad S_{22}=0.45\goc{-75}.
+\]
+
+\begin{center}
+\begin{circuitikz}
+  \draw (0,-2.6) node[ground]{} to[sV] (0,0) to[R, l=${Z_S=50\Om}$] (2.6,0) -- (4.2,0);
+  \draw[hop] (4.2,-1.1) rectangle (7.4,1.1);
+  \node[align=center] at (5.8,0) {Microwave FET\\[2pt]$[S]$ ($Z_0=50\Om$)};
+  \draw (5.8,-1.1) -- (5.8,-2.6) node[ground]{};
+  \draw (7.4,0) -- (9.8,0) to[R, l=${Z_L=100+j50\Om}$] (9.8,-2.6) node[ground]{};
+  \draw[mui] (2.9,-0.95) |- (3.8,-0.55); \node at (3.4,-1.05) {$\Gamma_{in}$};
+  \draw[mui] (8.0,-0.95) |- (8.9,-0.55); \node at (8.5,-1.05) {$\Gamma_L$};
+\end{circuitikz}
+\end{center}
+\Chuthich{Figure 5: Two-port FET amplifier test circuit terminated with complex load $Z_L=100+j50\Om$.}
+
+\begin{enumerate}[label=\alph*)]
+  \item Calculate the Rollett stability factor $K$ and auxiliary stability parameter $|\Delta|$ at $f=4.0$ GHz. Determine whether the transistor is unconditionally stable or potentially unstable at this frequency.
+  \item Compute the load reflection coefficient $\Gamma_L$ corresponding to $Z_L=100+j50\Om$, and determine the resulting input reflection coefficient $\Gamma_{in}$ looking into the gate of the transistor.
+  \item Determine the transducer power gain $G_T$ (in dB) of the amplifier stage under this mismatched load condition ($Z_S=50\Om$, $Z_L=100+j50\Om$), and compare it with the unilateral transducer power gain $G_{TU}$.
+\end{enumerate}
+
+\newpage
+% ============================================================ Question 3
+\Chuong{Exercises}
+\Bai{Question 3: Amplifier Matching \& Noise Figure}{7}{q3}
+
+\begin{center}
+\footnotesize\ttfamily
+\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}r@{\hspace{7mm}}r@{\hspace{2.5mm}}r@{\hspace{7mm}}r@{\hspace{2.5mm}}r@{\hspace{7mm}}r@{\hspace{2.5mm}}r@{\hspace{7mm}}r@{\hspace{2.5mm}}r@{}}
+\hline
+! f(GHz) & \multicolumn{2}{c@{\hspace{7mm}}}{S11(MAG/ANG)} & \multicolumn{2}{c@{\hspace{7mm}}}{S21(MAG/ANG)} & \multicolumn{2}{c@{\hspace{7mm}}}{S12(MAG/ANG)} & \multicolumn{2}{c@{}}{S22(MAG/ANG)}\\
+3.0 & 0.460 & -142.0 & 3.850 & 31.5 & 0.108 & 27.0 & 0.275 & -86.5\\
+\hline
+\end{tabular}
+
+\vspace{2.5mm}
+\begin{tabular}{@{}r@{\hspace{9mm}}c@{\hspace{9mm}}r@{\hspace{2.5mm}}r@{\hspace{9mm}}c@{}}
+\hline
+! f(GHz) & Fmin(dB) & \multicolumn{2}{c@{\hspace{9mm}}}{Gamma\_opt(MAG/ANG)} & Rn/50\\
+3.0 & 0.58 & \hspace{8mm}0.380 & 122.0\hspace{4mm} & 0.055\\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{circuitikz}[scale=0.95, transform shape]
+  % nguon, Zs, Net_G
+  \draw (0,-2.6) node[ground]{} to[sV] (0,0) to[R, l=${Z_S=50\Om}$] (2.4,0) -- (2.8,0);
+  \draw[hop] (2.8,-0.7) rectangle (4.9,0.7); \node at (3.85,0) {Net\_G};
+  \draw (3.85,-0.7) -- (3.85,-2.6) node[ground]{};
+  % MOSFET
+  \draw (4.9,0) -- (6.7,0);
+  \draw[line width=1pt] (6.7,-0.65) -- (6.7,0.65) (6.88,-0.65) -- (6.88,0.65);
+  \node[font=\small] at (6.5,0.3) {G};
+  \draw (6.88,0.45) -- (7.6,0.45) -- (7.6,1.1) -- (9.0,1.1);
+  \draw (6.88,-0.45) -- (7.6,-0.45) -- (7.6,-2.6) node[ground]{};
+  \node[font=\small] at (7.85,0.75) {D}; \node[font=\small] at (7.85,-0.6) {S};
+  % Net_D, tai
+  \draw[hop] (9.0,0.4) rectangle (11.1,1.8); \node at (10.05,1.1) {Net\_D};
+  \draw (10.05,0.4) -- (10.05,-2.6) node[ground]{};
+  \draw (11.1,1.1) -- (12.3,1.1) -- (12.3,0.4) to[R, l=${R_L=50\Om}$] (12.3,-2.0) -- (12.3,-2.6) node[ground]{};
+  % Gamma
+  \draw[mui] (6.15,-0.85) |- (5.25,-0.45); \node at (5.7,-0.95) {$\Gamma_S$};
+  \draw[mui] (8.05,0.05) |- (8.8,0.4); \node at (8.5,-0.05) {$\Gamma_L$};
+\end{circuitikz}
+\end{center}
+\Chuthich{Figure 3: Common-source MOSFET RF amplifier with input matching network Net\_G and output matching network Net\_D.}
+
+\begin{enumerate}[label=\alph*)]
+  \item Explain the meaning of the Touchstone option line `\mbox{\texttt{\# GHz S MA R 50}}' and define each parameter column in both data tables.
+  \item Determine the source reflection coefficient $\Gamma_S$ and load reflection coefficient $\Gamma_L$ required to achieve maximum transducer power gain at $f=3.0$ GHz (check stability or apply simultaneous conjugate match / unilateral approximation as appropriate).
+  \item Using this transistor at 3.0 GHz between a $50\Om$ source ($Z_S=50\Om$) and a $50\Om$ load ($R_L=50\Om$), design a lumped-element (L, C) input matching network (Net\_G) and a distributed microstrip line + open-circuit shunt stub ($Z_0=50\Om$) output matching network (Net\_D). Present the step-by-step trajectory on a Smith chart.
+  \item Under the maximum-gain matching conditions obtained in parts (b) and (c), compute the amplifier Noise Figure (NF in dB) at 3.0 GHz and compare it with the minimum noise figure $F_{min}$.
+\end{enumerate}
+
+\newpage
+% ============================================================ Cau 1 (S Matrix)
+\Chuong{S Matrix}
+\Bai{Câu 1}{8}{cau1}
+Cho một mạch chia công suất Wilkinson 3 cửa lý tưởng có ma trận tán xạ $[S]$ cho bởi:
+\[
+[S]=\frac{-j}{\sqrt2}\begin{bmatrix}0&1&1\\1&0&0\\1&0&0\end{bmatrix}
+\]
+với trở kháng chuẩn tại các cửa là $Z_0=50\Om$.
+\begin{enumerate}[label=\alph*)]
+  \item Cửa $P_1$ được kích thích bởi một nguồn sóng tới có công suất tác dụng bằng 2 mW (nội trở nguồn phù hợp với trở kháng chuẩn $Z_0$). Cửa $P_2$ và cửa $P_3$ lần lượt được nối với các tải có trở kháng phức $Z_{L2}=50+j25\Om$ và $Z_{L3}=50-j25\Om$.
+  \begin{itemize}[itemsep=2pt, topsep=2pt]
+    \item Hãy tính hệ số phản xạ tại cửa $P_2$ ($\Gamma_2$) và cửa $P_3$ ($\Gamma_3$).
+    \item Xác định công suất phản xạ trở lại cửa $P_1$ do sự không phối hợp ở các tải $P_2$ và $P_3$.
+  \end{itemize}
+  \item Giữ nguyên mạch Wilkinson ban đầu. Người ta mắc thêm một đoạn đường dây truyền sóng có trở kháng đặc tính $Z_0=50\Om$ và chiều dài $L=\lambda/2$ nối tiếp vào cửa $P_1$.
+  \begin{itemize}[itemsep=2pt, topsep=2pt]
+    \item Hãy xác định ma trận tán xạ mới của toàn bộ hệ thống 3 cửa sau khi đã ghép thêm đoạn đường dây ở cửa $P_1$.
+    \item Từ đó, nhận xét xem tính chất cách ly giữa cửa $P_2$ và cửa $P_3$ có bị thay đổi hay không và giải thích ngắn gọn.
+  \end{itemize}
+\end{enumerate}
+
+\vfill
+{\footnotesize
+\textbf{Ghi chú khi chép lại} (không thuộc đề gốc):
+\begin{itemize}[leftmargin=*, itemsep=0pt, topsep=1pt]
+  \item Question 5: trên slide, ký hiệu góc của các tham số S bị lỗi font (hiện như chữ ``l''); ở đây ghi lại là $\angle$.
+  \item Question 3a: slide in dính ``MAR 50''; ở đây ghi đúng chuẩn Touchstone là \texttt{MA R 50}. Phần đầu chú thích Figure 3 bị nhòe, chép theo phần còn đọc được.
+\end{itemize}}
+
+\end{document}

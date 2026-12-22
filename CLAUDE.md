@@ -34,8 +34,8 @@ Cập nhật `TIEN_DO.md`: tick checklist, ghi **đã làm / còn vướng / l�
 ## Thư mục
 | Vị trí | Nội dung |
 |---|---|
-| `on-thi/` | Bài học `00`–`04`, `to-A4.pdf` (tờ mang vào phòng thi, nguồn `to-A4.tex`, biên dịch bằng xelatex; sửa công thức phải chạy lại `hinh/src/check_a4.py`), `hinh/`, `chua-de/` (lời giải đề thật), `thi-thu/` |
-| `Review_Final_Thay_Hieu_261.pdf` | 7 bài review của thầy Hiếu (tr. 2–9), dùng làm bài mẫu |
+| `on-thi/` | Bài học `00`–`04`, `to-A4-moi.pdf` (tờ mang vào phòng thi từ 22/12, nguồn `to-A4-moi.tex`, biên dịch bằng xelatex; sửa công thức phải chạy lại `hinh/src/check_a4_moi.py`), `to-A4.pdf` (tờ cũ, kiểm bằng `check_a4.py`), `hinh/`, `chua-de/` (lời giải đề thật), `thi-thu/` |
+| `Review_Final_Thay_Hieu_261.pdf` | 7 bài review của thầy Hiếu (tr. 2–9), dùng làm bài mẫu. Bản chép lại dễ đọc: `Review_Final_Thay_Hieu_261_de.pdf` (nguồn `.tex` cùng tên) |
 | `DCMH...pdf` | Đề cương: L.O. ở tr. 3–5, bảng đánh giá ở tr. 5–7 |
 | `lectures/` | Slide thầy Hiếu, chương 0–4 (bản rút gọn) |
 | `lectures/common/` | **Slide chung của cả môn, đầy đủ, chương 1–4. Nguồn chính về nội dung**, có nhiều ví dụ/bài tập (Ch2 Smith 102 tr.). Mỗi chặng phải đọc cả hai bộ slide và lấy bài tập từ đây vào phần tự làm. |

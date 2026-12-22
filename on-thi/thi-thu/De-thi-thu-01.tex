@@ -1,0 +1,183 @@
+% De thi thu 01 (EE3025), tu soan theo khuon HK242, HK253 va review HK261.
+% Bien dich: xelatex De-thi-thu-01.tex.  Kiem so: python -B on-thi/hinh/src/check_thi_thu_01.py
+\documentclass[12pt]{article}
+\usepackage[a4paper,left=19mm,right=19mm,top=14mm,bottom=13mm,footskip=6mm]{geometry}
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Termes}
+\setmathfont{TeX Gyre Termes Math}
+\setmathfont{TeX Gyre Termes Math}[version=bold, FakeBold=2.5]
+\usepackage{array,multirow}
+\usepackage{enumitem}
+\usepackage[siunitx]{circuitikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{fancyhdr,lastpage}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\small\thepage/\pageref*{LastPage}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\linespread{1.04}
+\setlist[enumerate]{label=\alph*), leftmargin=*, itemsep=2.5pt, topsep=2pt, parsep=0pt}
+\hyphenpenalty=10000 \tolerance=2000 \emergencystretch=2em
+
+\newcommand{\Om}{\,Ohm}
+\newcommand{\dam}[1]{{\bfseries\boldmath #1}}
+\newcommand{\Cau}[3]{\par\vspace{2.5mm}\textbf{\underline{Câu hỏi #1)}} \textbf{(#2 điểm)} (#3):\par}
+\ctikzset{resistors/scale=0.72, bipoles/length=1.15cm, sources/scale=0.95}
+\tikzset{
+  lb/.style={font=\footnotesize, align=center, inner sep=1pt},
+  mui/.style={line width=.9pt, -{Latex[length=2mm]}},
+  hop/.style={draw, line width=.7pt, fill=black!4, align=center},
+  % doan cap dong truc: loi net dut, vo hai net, vo noi dat hai dau
+  pics/cap/.style args={#1}{code={
+    \draw (-#1,0.24) -- (#1,0.24) (-#1,-0.24) -- (#1,-0.24);
+    \draw[fill=white] (-#1,0) ellipse (0.1 and 0.24);
+    \draw (#1,0.24) arc[start angle=90,end angle=-90,x radius=0.1,y radius=0.24];
+    \draw[dashed] (-#1,0) -- (#1,0);
+    \draw (-#1+0.25,-0.24) -- ++(0,-0.18) node[ground,scale=.6] {};
+    \draw (#1-0.25,-0.24) -- ++(0,-0.18) node[ground,scale=.6] {};
+    \coordinate (-t) at (-#1,0); \coordinate (-p) at (#1+0.1,0);
+  }}}
+
+\begin{document}
+% ===================================================================== tieu de
+{\renewcommand{\arraystretch}{1.18}\small
+\begin{tabular}{|>{\centering\arraybackslash}m{62mm}|>{\raggedright\arraybackslash}m{27mm}|>{\raggedright\arraybackslash}m{66mm}|}
+\hline
+\multirow{5}{62mm}{\centering{\Large\bfseries ĐỀ THI THỬ\\[1pt] CUỐI KỲ}\\[4pt] {\footnotesize\itshape Tự soạn để luyện tập,\\ không phải đề chính thức}}
+ & Môn học & Kỹ Thuật Siêu Cao Tần (EE3025)\\\cline{2-3}
+ & Học kỳ/năm học & 1 \;/\; 2026-2027\\\cline{2-3}
+ & Thời lượng & \textbf{90 phút}\\\cline{2-3}
+ & Mã đề & THỬ 01\\\cline{2-3}
+ & Giờ làm bài & Bắt đầu:\hspace{17mm} Kết thúc:\\\hline
+\multicolumn{3}{|l|}{\begin{minipage}{160mm}\vspace{2pt}\itshape Ghi chú:\ - Được sử dụng tài liệu in và đồ thị Smith hỗ trợ thiết kế.\ \ - Nộp đồ thị Smith cùng bài làm.\vspace{3pt}\end{minipage}}\\
+\hline
+\end{tabular}\par}
+
+% ===================================================================== Cau 1
+\Cau{1}{3}{L.O.1; L.O.2; L.O.3; L.O.5}
+Cho mạch điện với hai đoạn cáp đồng trục không tổn hao như hình. Tại tần số làm việc $f_0$: cáp 1 có trở kháng đặc tính 50\Om, chiều dài $l_1=\lambda/4$; cáp 2 có trở kháng đặc tính 75\Om, chiều dài $l_2=\lambda/2$, nối giữa hai điểm A và B. Tại A và B có hai điện trở tải $R_A=R_B=150$\Om. Nguồn có điện áp hở mạch $V_s=10\angle0^\circ$~V (biên độ), nội trở $R_s=50$\Om.
+
+\begin{center}
+\begin{circuitikz}[scale=1, transform shape]
+  \draw (0,-1.9) node[ground,scale=.8] {} to[sV] (0,0) to[R] (2.1,0) node[ocirc] (I) {};
+  \node[lb, anchor=east] at (-0.42,-0.95) {$V_s$};
+  \node[lb, anchor=south] at (1.05,0.24) {$R_s$ = 50\Om};
+  \node[lb, anchor=south] at (2.2,0.62) {Input};
+  \pic (C1) at (4.35,0) {cap=1.15};
+  \draw (I) -- (C1-t);
+  \node[lb, anchor=south] at (4.35,0.32) {Cáp 1: 50\Om\\$l_1=\lambda/4$};
+  \draw (C1-p) -- (7.0,0) node[circ] (A) {};
+  \node[font=\bfseries, anchor=south] at (7.0,0.1) {A};
+  \draw (A) to[R] (7.0,-1.75) node[ground,scale=.8] {};
+  \node[lb, anchor=west] at (7.22,-0.95) {$R_A$ = 150\Om};
+  \pic (C2) at (10.0,0) {cap=1.6};
+  \draw (A) -- (C2-t);
+  \node[lb, anchor=south] at (10.0,0.32) {Cáp 2: 75\Om\\$l_2=\lambda/2$};
+  \draw (C2-p) -- (13.1,0) node[circ] (B) {};
+  \node[font=\bfseries, anchor=south] at (13.1,0.1) {B};
+  \draw (B) to[R] (13.1,-1.75) node[ground,scale=.8] {};
+  \node[lb, anchor=west] at (13.32,-0.95) {$R_B$ = 150\Om};
+  \draw[mui] (2.35,-1.35) |- (2.95,-0.62); \node[lb, anchor=north] at (2.35,-1.38) {$Z_{in}$};
+  \draw[mui] (6.05,-1.35) |- (6.7,-0.62); \node[lb, anchor=north] at (6.05,-1.38) {$Z_A$};
+  \draw[mui] (12.15,-1.35) |- (12.8,-0.62); \node[lb, anchor=north] at (12.15,-1.38) {$\Gamma_B$};
+\end{circuitikz}
+\end{center}
+\vspace{-2mm}
+\begin{enumerate}
+  \item (1 điểm) \dam{Xác định hệ số phản xạ $\Gamma_B$ và tỉ số sóng đứng (VSWR) trên cáp 2, trở kháng $Z_A$} nhìn từ cuối cáp 1 về phía tải (gồm $R_A$ và cáp 2) \dam{và trở kháng $Z_{in}$} nhìn tại đầu vào cáp 1.
+  \item (1,5 điểm) \dam{Xác định điện áp tại Input, tại A và tại B. Tính công suất tiêu thụ trên $R_A$ và $R_B$. So sánh} với công suất nguồn cung cấp vào Input.
+  \item (0,5 điểm) Dựa trên những kết quả ở câu a và b, \dam{nêu một ứng dụng của mạch này.} Nếu tần số tín hiệu tăng gấp đôi ($2f_0$), mạch còn dùng được cho ứng dụng đó không? \dam{Giải thích ngắn gọn.}
+\end{enumerate}
+
+% ===================================================================== Cau 2
+\Cau{2}{3}{L.O.1; L.O.3; L.O.5; L.O.6}
+\begin{minipage}[t]{92mm}\vspace{0pt}
+Xét mạch Wilkinson lý tưởng có ma trận tán xạ
+\[[S]=\frac{-j}{\sqrt2}\begin{bmatrix}0&1&1\\1&0&0\\1&0&0\end{bmatrix},\]
+trở kháng chuẩn ở cả 3 cửa (port) là $Z_o=50$\Om. Mạch được dùng để gộp tín hiệu của hai nguồn: P2 nối nguồn $V_2$, P3 nối nguồn $V_3$, mỗi nguồn có nội trở 50\Om; P1 nối tải $R_L=50$\Om.
+\end{minipage}\hfill
+\begin{minipage}[t]{74mm}\vspace{0pt}\raggedleft
+\begin{circuitikz}[scale=.93, transform shape]
+  \draw[line width=3pt] (180:1.45) arc[start angle=180,end angle=48,radius=1.45];
+  \draw[line width=3pt] (180:1.45) arc[start angle=180,end angle=312,radius=1.45];
+  \coordinate (P1) at (-1.45,0); \coordinate (P2) at (48:1.45); \coordinate (P3) at (-48:1.45);
+  \draw (P2) to[R] (P3); \node[lb, anchor=east] at (0.72,0) {2·$Z_o$};
+  \node[lb] at (-1.72,1.35) {$\lambda/4$\\$\sqrt2$·$Z_o$}; \node[lb] at (-1.72,-1.35) {$\lambda/4$\\$\sqrt2$·$Z_o$};
+  \draw (P1) -- (-2.1,0) node[ocirc] {} -- (-2.75,0) to[R] (-2.75,-1.55) node[ground,scale=.7] {};
+  \node[lb, anchor=south] at (-2.1,0.12) {P1}; \node[lb, anchor=east] at (-2.98,-0.78) {$R_L$};
+  \foreach \p/\n in {P2/2,P3/3} {
+    \draw (\p) -- ++(0.75,0) node[ocirc] (Q) {} to[R] ++(1.75,0) coordinate (E);
+    \node[lb, anchor=south] at ($(Q)+(0,0.12)$) {P\n};
+    \node[lb, anchor=south] at ($(Q)+(0.9,0.2)$) {50\Om};
+    \draw (E) to[sV] ++(0,-1.35) node[ground,scale=.7] {};
+    \node[lb, anchor=west] at ($(E)+(0.36,-0.68)$) {$V_\n$};
+  }
+\end{circuitikz}
+\end{minipage}
+\begin{enumerate}
+  \item (1 điểm) \dam{Giải thích ý nghĩa các hệ số tán xạ $S_{22}$, $S_{12}$ và $S_{23}$} của mạch này. Từ $[S]$, \dam{cho biết mạng có thuận nghịch không, có tổn hao không}, vì sao.
+  \item (1 điểm) Cho $V_2=4\angle0^\circ$~V (biên độ, hở mạch). \dam{Xác định điện áp và công suất trên tải $R_L$} trong hai trường hợp: $V_3=4\angle0^\circ$~V và $V_3=4\angle180^\circ$~V. Phần công suất không ra tải được tiêu tán ở đâu?
+  \item (1 điểm) P3 được nối thêm một đoạn đường dây truyền sóng không tổn hao, trở kháng đặc tính 50\Om, chiều dài $\lambda/4$; nguồn $V_3$ được dời ra đầu còn lại của đoạn dây (cửa mới P3$'$). \dam{Xác định ma trận tán xạ $[S']$ của mạng 3 cửa mới} (P1, P2, P3$'$) \dam{và công suất trên $R_L$} khi $V_2=V_3=4\angle0^\circ$~V.
+\end{enumerate}
+
+\newpage
+% ===================================================================== Cau 3
+\Cau{3}{4}{L.O.4; L.O.5; L.O.6; L.O.7}
+Dữ liệu trong file (*.s2p) của một MOSFET mắc cực S chung có các thông tin như ở bảng dưới.
+
+\begin{center}
+\setlength{\tabcolsep}{4.5pt}\renewcommand{\arraystretch}{1.12}\small
+\begin{tabular}{|l c cc cc cc cc|}
+\hline
+\multicolumn{10}{|l|}{! N-channel MOSFET \quad ! Vds = 2.0 V \; Id = 10 mA}\\
+\multicolumn{10}{|l|}{\# GHz S MA R 50}\\
+! & f & \multicolumn{2}{c}{S11} & \multicolumn{2}{c}{S21} & \multicolumn{2}{c}{S12} & \multicolumn{2}{c|}{S22}\\
+! & GHz & MAG & ANG(deg.) & MAG & ANG(deg.) & MAG & ANG(deg.) & MAG & ANG(deg.)\\
+  & 2.0 & 0.641 & $-116.2$ & 4.025 & 61.4 & 0.048 & 44.1 & 0.588 & $-22.3$\\
+  & 2.4 & 0.602 & $-130.5$ & 3.550 & 52.0 & 0.052 & 40.5 & 0.561 & $-26.0$\\
+  & 2.8 & 0.573 & $-143.1$ & 3.162 & 43.6 & 0.055 & 37.3 & 0.540 & $-29.4$\\
+! & f & Fmin & \multicolumn{2}{c}{Gammaopt} & Rn/50 & & & & \\
+! & GHz & dB & MAG & ANG(deg.) & -- & & & & \\
+  & 2.0 & 0.640 & 0.455 & 82.0 & 0.150 & & & & \\
+  & 2.4 & 0.720 & 0.420 & 96.0 & 0.130 & & & & \\
+  & 2.8 & 0.810 & 0.388 & 110.5 & 0.112 & & & & \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{enumerate}
+  \item (0,5 điểm) \dam{Cho biết ý nghĩa các thành phần} trong bảng dữ liệu này.
+  \item (1 điểm) \dam{Kiểm tra tính ổn định} của transistor tại 2.4 GHz, từ đó \dam{xác định hệ số phản xạ $\Gamma_S$ và $\Gamma_L$} để độ lợi công suất $G_T$ đạt tối đa.
+  \item (1,5 điểm) Transistor được dùng trong mạch khuếch đại tại tần số 2.4 GHz, giữa nguồn có nội trở 50\Om{} và tải 50\Om{} như hình dưới. Để đạt tối đa độ lợi công suất, sử dụng đoạn đường truyền vi dải và dây chêm (stub) đầu cuối hở mạch, trở kháng đặc tính 50\Om, \dam{thiết kế mạch phối hợp trở kháng ngõ vào (Net\_G)}; sử dụng các phần tử L, C \dam{thiết kế mạch phối hợp trở kháng ngõ ra (Net\_D)}. Kết hợp đồ thị Smith trong trình bày quá trình thiết kế và vẽ sơ đồ mạch hoàn chỉnh.
+\end{enumerate}
+
+\begin{center}
+\begin{circuitikz}[scale=0.95, transform shape]
+  \draw (0,-2.3) node[ground,scale=.8]{} to[sV] (0,0) to[R] (2.2,0) -- (2.8,0);
+  \node[lb, anchor=south] at (1.1,0.24) {50\Om}; \node[lb, anchor=east] at (-0.42,-1.15) {$V_s$};
+  \draw[hop] (2.8,-0.6) rectangle (4.9,0.6); \node at (3.85,0) {Net\_G};
+  \draw (3.85,-0.6) -- (3.85,-2.3) node[ground,scale=.8]{};
+  \draw (4.9,0) -- (6.7,0);
+  \draw[line width=1pt] (6.7,-0.65) -- (6.7,0.65) (6.88,-0.65) -- (6.88,0.65);
+  \node[font=\small] at (6.48,0.28) {G};
+  \draw (6.88,0.45) -- (7.6,0.45) -- (7.6,1.0) -- (9.0,1.0);
+  \draw (6.88,-0.45) -- (7.6,-0.45) -- (7.6,-2.3) node[ground,scale=.8]{};
+  \node[font=\small] at (7.85,0.68) {D}; \node[font=\small] at (7.85,-0.6) {S};
+  \draw[hop] (9.0,0.4) rectangle (11.1,1.6); \node at (10.05,1.0) {Net\_D};
+  \draw (10.05,0.4) -- (10.05,-2.3) node[ground,scale=.8]{};
+  \draw (11.1,1.0) -- (12.4,1.0) -- (12.4,0.2) to[R] (12.4,-1.6) -- (12.4,-2.3) node[ground,scale=.8]{};
+  \node[lb, anchor=west] at (12.66,-0.7) {50\Om};
+  \draw[mui] (6.15,-0.95) |- (5.25,-0.45); \node at (5.75,-1.0) {$\Gamma_S$};
+  \draw[mui] (8.15,-0.05) |- (8.85,0.45); \node at (8.55,-0.12) {$\Gamma_L$};
+\end{circuitikz}
+\end{center}
+
+\begin{enumerate}[start=4]
+  \item (1 điểm) Trong điều kiện đạt tối đa độ lợi công suất như ở câu b và c, \dam{tính độ lợi $G_T$ và hệ số nhiễu NF} của mạch khuếch đại (dB). \dam{So sánh} độ lợi này với trường hợp nối trực tiếp transistor vào nguồn và tải 50\Om, và so sánh NF với hệ số nhiễu thấp nhất có thể đạt được tại 2.4 GHz.
+\end{enumerate}
+
+\begin{center}-{}-{}- HẾT -{}-{}-\end{center}
+\vfill
+{\footnotesize\itshape Số liệu transistor là số giả định, đặt theo dạng bảng của đề thật.}
+\end{document}

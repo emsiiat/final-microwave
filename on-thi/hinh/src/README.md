@@ -50,4 +50,21 @@ Chạy từ thư mục này, ví dụ `python check_03c.py`. Trên Windows nên 
 ## Tờ A4 và HK231 Câu 1
 
 - `check_a4.py`: kiểm mọi công thức, trình tự bấm máy và số mẫu trên `on-thi/to-A4.pdf`. Dòng cuối phải là `SO LOI: 0`. Sửa `to-A4.tex` thì sửa và chạy lại file này.
+- `check_a4_moi.py`: như trên cho `on-thi/to-A4-moi.pdf` (tờ mang vào phòng thi). Đọc thẳng `to-A4-moi.tex`: bấm lại các dãy phím in trên tờ, so với lời giải mạch độc lập, và đòi mọi số mẫu có nguyên văn trong tờ.
+- `viet-tay/`: font chữ viết tay của người học và script sinh `on-thi/to-A4-viet-tay.pdf` từ `to-A4-moi.tex` (cùng nội dung, chỉ khác kiểu chữ). Cách dựng lại và kiểm: `viet-tay/README.md`.
 - `check_hk231_c1.py`: kiểm số của `chua-de/HK231-C1.md` (KCL tại nút, bảo toàn công suất).
+
+## HK253
+
+- `check_hk253.py`: kiểm số của `chua-de/HK253.md`. `fig_hk253.py`: vẽ `hk253-c1.png`; truyền thêm ảnh trang 1 của đề (render bằng `pdftoppm -r 220`) thì cắt lại `hk253-c1-de.png`; thêm ảnh trang 2 thì cắt lại `hk253-c2-de-a.png`, `hk253-c2-de-c.png`.
+- `fig_hk253_c3.py`: vẽ `hk253-c3.png` (Net_G bằng L, C; Net_D bằng dây + stub hở; sơ đồ mạch).
+
+## Review HK261
+
+- `check_review.py`: kiểm số của `chua-de/Review-HK261.md` (thêm dần từng bài). `fig_review.py`: vẽ các hình `review-*.png`, trừ `review-q3.png` do `fig_review_q3.py` vẽ (dùng chung hàm `ve` của `fig_hk253_c3.py`).
+- `md_pdf.py review`: dựng `chua-de/Review-HK261.pdf` từ file `.md` cùng tên (cần xelatex). Sửa `.md` thì chạy lại.
+
+## Đề thi thử 01
+
+- `check_thi_thu_01.py`: kiểm số của đề và đáp án trong `thi-thu/`. `fig_thi_thu_01.py`: vẽ `thi-thu-01-c1.png`, `thi-thu-01-c3.png`.
+- Đề: biên dịch `thi-thu/De-thi-thu-01.tex` bằng xelatex (2 lần). Đáp án: `md_pdf.py thi-thu-01`.
